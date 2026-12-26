@@ -1,0 +1,4 @@
+-keep class org.vosk.** { *; }
+-keep class com.sun.jna.** { *; }
+-keep interface app.calmcast.data.DirectoryApi { *; }
+-keepattributes Signature,InnerClasses,EnclosingMethod,*Annotation*

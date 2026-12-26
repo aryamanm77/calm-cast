@@ -1,0 +1,376 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites tests="71" skipped="1" failures="0">
+  <testsuite name="app.calmcast.AutomaticTextTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:19:13.920Z" time="26.209">
+    <properties />
+    <testcase name="disabledAndManualModesDoNotGenerate" classname="app.calmcast.AutomaticTextTest" time="21.903" />
+    <testcase name="failedPublisherUsesWifiPolicy" classname="app.calmcast.AutomaticTextTest" time="1.145" />
+    <testcase name="savedWhilePausedAndCancelledLookupSkipRecognition" classname="app.calmcast.AutomaticTextTest" time="1.34" />
+    <testcase name="missingTrackStartsOnceWhenPlayBegins" classname="app.calmcast.AutomaticTextTest" time="0.622" />
+    <testcase name="publisherAndStoredTracksSkipRecognition" classname="app.calmcast.AutomaticTextTest" time="0.948" />
+    <testcase name="uniqueWorkAndOfflineConstraints" classname="app.calmcast.AutomaticTextTest" time="0.241" />
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.CollocationHostTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:19:40.282Z" time="49.67">
+    <properties />
+    <testcase name="searchAndPlayer[30]" classname="app.calmcast.CollocationHostTest" time="14.723" />
+    <testcase name="landingVerbAndCategory[30]" classname="app.calmcast.CollocationHostTest" time="1.295" />
+    <testcase name="shadowingSettingsAndPreviousEntry[30]" classname="app.calmcast.CollocationHostTest" time="1.602" />
+    <testcase name="searchAndPlayer" classname="app.calmcast.CollocationHostTest" time="22.952" />
+    <testcase name="landingVerbAndCategory" classname="app.calmcast.CollocationHostTest" time="3.509" />
+    <testcase name="shadowingSettingsAndPreviousEntry" classname="app.calmcast.CollocationHostTest" time="5.568" />
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.DeviceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:20:30.016Z" time="7.62">
+    <properties />
+    <testcase name="focusedPlayerAndNamedOptions" classname="app.calmcast.DeviceTest" time="3.686" />
+    <testcase name="navigationAndAccessibility" classname="app.calmcast.DeviceTest" time="3.934" />
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.DirectoryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:20:37.666Z" time="0.393">
+    <properties />
+    <testcase name="applePaginationDoesNotDependOnOffset" classname="app.calmcast.DirectoryTest" time="0.393" />
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.EngineTest" tests="13" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:20:38.080Z" time="3.921">
+    <properties />
+    <testcase name="timerAndFade" classname="app.calmcast.EngineTest" time="0.004" />
+    <testcase name="rssAndMetadata" classname="app.calmcast.EngineTest" time="0.088" />
+    <testcase name="deduplicationAndIncrementalRefresh" classname="app.calmcast.EngineTest" time="0.014" />
+    <testcase name="pagesStopAtEndAndRejectCycles" classname="app.calmcast.EngineTest" time="0.012" />
+    <testcase name="sanitizationAndFiltering" classname="app.calmcast.EngineTest" time="0.022" />
+    <testcase name="boundedNoise" classname="app.calmcast.EngineTest" time="0.051" />
+    <testcase name="srtAndJson" classname="app.calmcast.EngineTest" time="0.023" />
+    <testcase name="archiveMetadata" classname="app.calmcast.EngineTest" time="0.042" />
+    <testcase name="noDocumentTypes" classname="app.calmcast.EngineTest" time="0.004" />
+    <testcase name="mockedFeedAndTranscript" classname="app.calmcast.EngineTest" time="0.296" />
+    <testcase name="recommendationSettings" classname="app.calmcast.EngineTest" time="0.001" />
+    <testcase name="timingUsesPositionWithGaps" classname="app.calmcast.EngineTest" time="0.001" />
+    <testcase name="suppliedPublicFeedSmoke" classname="app.calmcast.EngineTest" time="3.358" />
+    <system-out>podcasts.files.bbci.co.uk_p02pc9tn.rss • 355 indexed
+feeds.megaphone.fm_darknetdiaries • 185 indexed
+feeds.simplecast.com_JGE3yC0V • 1000 indexed
+Timed cues • 888
+</system-out>
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.InsetTest" tests="12" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:20:42.085Z" time="37.661">
+    <properties />
+    <testcase name="threeButtonPlayer[30]" classname="app.calmcast.InsetTest" time="4.427" />
+    <testcase name="gestureFilters[30]" classname="app.calmcast.InsetTest" time="1.038" />
+    <testcase name="gestureLandscape[30]" classname="app.calmcast.InsetTest" time="3.124" />
+    <testcase name="gesturePlayer[30]" classname="app.calmcast.InsetTest" time="1.701" />
+    <testcase name="threeButtonFilters[30]" classname="app.calmcast.InsetTest" time="0.668" />
+    <testcase name="threeButtonLandscape[30]" classname="app.calmcast.InsetTest" time="1.968" />
+    <testcase name="threeButtonPlayer" classname="app.calmcast.InsetTest" time="6.516" />
+    <testcase name="gestureFilters" classname="app.calmcast.InsetTest" time="3.706" />
+    <testcase name="gestureLandscape" classname="app.calmcast.InsetTest" time="3.666" />
+    <testcase name="gesturePlayer" classname="app.calmcast.InsetTest" time="7.048" />
+    <testcase name="threeButtonFilters" classname="app.calmcast.InsetTest" time="1.815" />
+    <testcase name="threeButtonLandscape" classname="app.calmcast.InsetTest" time="1.954" />
+    <system-out>API 30 Device 320x480, bars Insets{left=0, top=24, right=0, bottom=48}, safe viewport Rect.fromLTRB(0.0, 24.0, 320.0, 432.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 432.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 432.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+Episode options after scroll: Rect.fromLTRB(22.0, 332.0, 298.0, 432.0)
+Close episode options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 432.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 432.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+New collection after scroll: Rect.fromLTRB(22.0, 366.0, 298.0, 432.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 432.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 432.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+On-device subtitles after scroll: Rect.fromLTRB(22.0, 366.0, 298.0, 432.0)
+API 30 Device 320x480, bars Insets{left=0, top=24, right=0, bottom=24}, safe viewport Rect.fromLTRB(0.0, 24.0, 320.0, 456.0)
+Close sort &amp; filter before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 456.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 124.0), Rect.fromLTRB(0.0, 137.0, 320.0, 456.0), Rect.fromLTRB(256.0, 74.0, 304.0, 122.0)
+Reset filters after scroll: Rect.fromLTRB(22.0, 404.0, 80.0, 456.0)
+API 30 Device 480x320, bars Insets{left=0, top=24, right=0, bottom=24}, safe viewport Rect.fromLTRB(0.0, 24.0, 480.0, 296.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 480.0, 296.0), Rect.fromLTRB(224.0, 24.0, 256.0, 72.0), Rect.fromLTRB(0.0, 72.0, 480.0, 120.0), Rect.fromLTRB(0.0, 133.0, 480.0, 296.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+Episode options after scroll: Rect.fromLTRB(22.0, 196.0, 458.0, 296.0)
+Close episode options before drag: Rect.fromLTRB(0.0, 24.0, 480.0, 296.0), Rect.fromLTRB(224.0, 24.0, 256.0, 72.0), Rect.fromLTRB(0.0, 72.0, 480.0, 120.0), Rect.fromLTRB(0.0, 133.0, 480.0, 296.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+New collection after scroll: Rect.fromLTRB(22.0, 230.0, 458.0, 296.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 480.0, 296.0), Rect.fromLTRB(224.0, 24.0, 256.0, 72.0), Rect.fromLTRB(0.0, 72.0, 480.0, 120.0), Rect.fromLTRB(0.0, 133.0, 480.0, 296.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+On-device subtitles after scroll: Rect.fromLTRB(22.0, 230.0, 458.0, 296.0)
+API 30 Device 320x480, bars Insets{left=0, top=24, right=0, bottom=24}, safe viewport Rect.fromLTRB(0.0, 24.0, 320.0, 456.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 456.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 456.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+Episode options after scroll: Rect.fromLTRB(22.0, 356.0, 298.0, 456.0)
+Close episode options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 456.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 456.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+New collection after scroll: Rect.fromLTRB(22.0, 390.0, 298.0, 456.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 456.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 456.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+On-device subtitles after scroll: Rect.fromLTRB(22.0, 390.0, 298.0, 456.0)
+API 30 Device 320x480, bars Insets{left=0, top=24, right=0, bottom=48}, safe viewport Rect.fromLTRB(0.0, 24.0, 320.0, 432.0)
+Close sort &amp; filter before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 432.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 124.0), Rect.fromLTRB(0.0, 137.0, 320.0, 432.0), Rect.fromLTRB(256.0, 74.0, 304.0, 122.0)
+Reset filters after scroll: Rect.fromLTRB(22.0, 380.0, 80.0, 432.0)
+API 30 Device 480x320, bars Insets{left=42, top=24, right=0, bottom=0}, safe viewport Rect.fromLTRB(42.0, 24.0, 480.0, 320.0)
+Close player options before drag: Rect.fromLTRB(42.0, 24.0, 480.0, 320.0), Rect.fromLTRB(245.0, 24.0, 277.0, 72.0), Rect.fromLTRB(42.0, 72.0, 480.0, 120.0), Rect.fromLTRB(42.0, 133.0, 480.0, 320.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+Episode options after scroll: Rect.fromLTRB(64.0, 220.0, 458.0, 320.0)
+Close episode options before drag: Rect.fromLTRB(42.0, 24.0, 480.0, 320.0), Rect.fromLTRB(245.0, 24.0, 277.0, 72.0), Rect.fromLTRB(42.0, 72.0, 480.0, 120.0), Rect.fromLTRB(42.0, 133.0, 480.0, 320.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+New collection after scroll: Rect.fromLTRB(64.0, 254.0, 458.0, 320.0)
+Close player options before drag: Rect.fromLTRB(42.0, 24.0, 480.0, 320.0), Rect.fromLTRB(245.0, 24.0, 277.0, 72.0), Rect.fromLTRB(42.0, 72.0, 480.0, 120.0), Rect.fromLTRB(42.0, 133.0, 480.0, 320.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+On-device subtitles after scroll: Rect.fromLTRB(64.0, 254.0, 458.0, 320.0)
+API 36 Device 320x480, bars Insets{left=0, top=24, right=0, bottom=48}, safe viewport Rect.fromLTRB(0.0, 24.0, 320.0, 432.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 432.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 432.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+Episode options after scroll: Rect.fromLTRB(22.0, 332.0, 298.0, 432.0)
+Close episode options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 432.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 432.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+New collection after scroll: Rect.fromLTRB(22.0, 366.0, 298.0, 432.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 432.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 432.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+On-device subtitles after scroll: Rect.fromLTRB(22.0, 366.0, 298.0, 432.0)
+API 36 Device 320x480, bars Insets{left=0, top=24, right=0, bottom=24}, safe viewport Rect.fromLTRB(0.0, 24.0, 320.0, 456.0)
+Close sort &amp; filter before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 456.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 124.0), Rect.fromLTRB(0.0, 137.0, 320.0, 456.0), Rect.fromLTRB(256.0, 74.0, 304.0, 122.0)
+Reset filters after scroll: Rect.fromLTRB(22.0, 404.0, 80.0, 456.0)
+API 36 Device 480x320, bars Insets{left=0, top=24, right=0, bottom=24}, safe viewport Rect.fromLTRB(0.0, 24.0, 480.0, 296.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 480.0, 296.0), Rect.fromLTRB(224.0, 24.0, 256.0, 72.0), Rect.fromLTRB(0.0, 72.0, 480.0, 120.0), Rect.fromLTRB(0.0, 133.0, 480.0, 296.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+Episode options after scroll: Rect.fromLTRB(22.0, 196.0, 458.0, 296.0)
+Close episode options before drag: Rect.fromLTRB(0.0, 24.0, 480.0, 296.0), Rect.fromLTRB(224.0, 24.0, 256.0, 72.0), Rect.fromLTRB(0.0, 72.0, 480.0, 120.0), Rect.fromLTRB(0.0, 133.0, 480.0, 296.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+New collection after scroll: Rect.fromLTRB(22.0, 230.0, 458.0, 296.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 480.0, 296.0), Rect.fromLTRB(224.0, 24.0, 256.0, 72.0), Rect.fromLTRB(0.0, 72.0, 480.0, 120.0), Rect.fromLTRB(0.0, 133.0, 480.0, 296.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+On-device subtitles after scroll: Rect.fromLTRB(22.0, 230.0, 458.0, 296.0)
+API 36 Device 320x480, bars Insets{left=0, top=24, right=0, bottom=24}, safe viewport Rect.fromLTRB(0.0, 24.0, 320.0, 456.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 456.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 456.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+Episode options after scroll: Rect.fromLTRB(22.0, 356.0, 298.0, 456.0)
+Close episode options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 456.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 456.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+New collection after scroll: Rect.fromLTRB(22.0, 390.0, 298.0, 456.0)
+Close player options before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 456.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 120.0), Rect.fromLTRB(0.0, 133.0, 320.0, 456.0), Rect.fromLTRB(256.0, 72.0, 304.0, 120.0)
+On-device subtitles after scroll: Rect.fromLTRB(22.0, 390.0, 298.0, 456.0)
+API 36 Device 320x480, bars Insets{left=0, top=24, right=0, bottom=48}, safe viewport Rect.fromLTRB(0.0, 24.0, 320.0, 432.0)
+Close sort &amp; filter before drag: Rect.fromLTRB(0.0, 24.0, 320.0, 432.0), Rect.fromLTRB(144.0, 24.0, 176.0, 72.0), Rect.fromLTRB(0.0, 72.0, 320.0, 124.0), Rect.fromLTRB(0.0, 137.0, 320.0, 432.0), Rect.fromLTRB(256.0, 74.0, 304.0, 122.0)
+Reset filters after scroll: Rect.fromLTRB(22.0, 380.0, 80.0, 432.0)
+API 36 Device 480x320, bars Insets{left=42, top=24, right=0, bottom=0}, safe viewport Rect.fromLTRB(42.0, 24.0, 480.0, 320.0)
+Close player options before drag: Rect.fromLTRB(42.0, 24.0, 480.0, 320.0), Rect.fromLTRB(245.0, 24.0, 277.0, 72.0), Rect.fromLTRB(42.0, 72.0, 480.0, 120.0), Rect.fromLTRB(42.0, 133.0, 480.0, 320.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+Episode options after scroll: Rect.fromLTRB(64.0, 220.0, 458.0, 320.0)
+Close episode options before drag: Rect.fromLTRB(42.0, 24.0, 480.0, 320.0), Rect.fromLTRB(245.0, 24.0, 277.0, 72.0), Rect.fromLTRB(42.0, 72.0, 480.0, 120.0), Rect.fromLTRB(42.0, 133.0, 480.0, 320.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+New collection after scroll: Rect.fromLTRB(64.0, 254.0, 458.0, 320.0)
+Close player options before drag: Rect.fromLTRB(42.0, 24.0, 480.0, 320.0), Rect.fromLTRB(245.0, 24.0, 277.0, 72.0), Rect.fromLTRB(42.0, 72.0, 480.0, 120.0), Rect.fromLTRB(42.0, 133.0, 480.0, 320.0), Rect.fromLTRB(416.0, 72.0, 464.0, 120.0)
+On-device subtitles after scroll: Rect.fromLTRB(64.0, 254.0, 458.0, 320.0)
+</system-out>
+    <system-err>System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+</system-err>
+  </testsuite>
+  <testsuite name="app.calmcast.IntegrationTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:21:19.760Z" time="0.47">
+    <properties />
+    <testcase name="followLinksRefreshAndRetrieveCaptions" classname="app.calmcast.IntegrationTest" time="0.47" />
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.MediaSessionTest" tests="1" skipped="1" failures="0" errors="0" timestamp="2026-12-26T14:21:20.272Z" time="0.196">
+    <properties />
+    <testcase name="controllerPausesAndSeeksSavedFile" classname="app.calmcast.MediaSessionTest" time="0.196">
+      <skipped />
+    </testcase>
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.ModelTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:21:20.483Z" time="3.233">
+    <properties />
+    <testcase name="unpackReuseAndRestoreOffline" classname="app.calmcast.ModelTest" time="3.233" />
+    <system-out />
+    <system-err>System.logW: A resource failed to call close. 
+System.logW: A resource failed to call SQLiteConnection.close. 
+System.logW: A resource failed to call SQLiteConnection.close. 
+System.logW: A resource failed to call SQLiteConnection.close. 
+System.logW: A resource failed to call SQLiteConnection.close. 
+System.logW: A resource failed to call SQLiteConnectionPool.close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+</system-err>
+  </testsuite>
+  <testsuite name="app.calmcast.NarrationTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:21:23.743Z" time="4.983">
+    <properties />
+    <testcase name="unavailableNetworkVoiceAndDeniedFocus" classname="app.calmcast.NarrationTest" time="0.231" />
+    <testcase name="fullRoundTripAndSearch" classname="app.calmcast.NarrationTest" time="0.211" />
+    <testcase name="staleEventsFocusAndResume" classname="app.calmcast.NarrationTest" time="0.121" />
+    <testcase name="sampleAndBoundedRetry" classname="app.calmcast.NarrationTest" time="0.794" />
+    <testcase name="repeatAndTimers" classname="app.calmcast.NarrationTest" time="0.084" />
+    <testcase name="defaultGapsAndCallbacks" classname="app.calmcast.NarrationTest" time="3.541" />
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.NotificationTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:21:28.793Z" time="24.175">
+    <properties />
+    <testcase name="grantedDoesNotPrompt" classname="app.calmcast.NotificationTest" time="6.466" />
+    <testcase name="firstOpenAndReopen" classname="app.calmcast.NotificationTest" time="0.814" />
+    <testcase name="firstOpenAndReopen[30]" classname="app.calmcast.NotificationTest" time="16.888" />
+    <system-out />
+    <system-err>System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+</system-err>
+  </testsuite>
+  <testsuite name="app.calmcast.ProgressTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:21:53.022Z" time="0.822">
+    <properties />
+    <testcase name="broadProgress[30]" classname="app.calmcast.ProgressTest" time="0.371" />
+    <testcase name="broadProgress" classname="app.calmcast.ProgressTest" time="0.444" />
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.ShadowingTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:21:53.852Z" time="1.149">
+    <properties />
+    <testcase name="roundSelectionAndReplay" classname="app.calmcast.ShadowingTest" time="0.017" />
+    <testcase name="allSoloModesAndManualContinue" classname="app.calmcast.ShadowingTest" time="0.026" />
+    <testcase name="previousEntryAndGuidedSequence" classname="app.calmcast.ShadowingTest" time="0.048" />
+    <testcase name="responseChoicesAndCacheLimits" classname="app.calmcast.ShadowingTest" time="0.007" />
+    <testcase name="automaticHandsFreeResponse" classname="app.calmcast.ShadowingTest" time="1.05" />
+    <system-out />
+    <system-err />
+  </testsuite>
+  <testsuite name="app.calmcast.StorageTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:21:55.020Z" time="0.651">
+    <properties />
+    <testcase name="persistenceAndFts" classname="app.calmcast.StorageTest" time="0.421" />
+    <testcase name="migrationAndEviction" classname="app.calmcast.StorageTest" time="0.229" />
+    <system-out />
+    <system-err>System.logW: A resource failed to call close. 
+</system-err>
+  </testsuite>
+  <testsuite name="app.calmcast.VoiceServiceTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:21:55.704Z" time="5.423">
+    <properties />
+    <testcase name="serviceHandsOffAndShutsDown[30]" classname="app.calmcast.VoiceServiceTest" time="1.768" />
+    <testcase name="serviceHandsOffAndShutsDown" classname="app.calmcast.VoiceServiceTest" time="3.633" />
+    <system-out />
+    <system-err>Exception in thread "DefaultDispatcher-worker-4 @coroutine#8235" android.database.sqlite.SQLiteConstraintException: FOREIGN KEY constraint failed (code 787 SQLITE_CONSTRAINT_FOREIGNKEY)
+	at org.robolectric.nativeruntime.SQLiteConnectionNatives.nativeExecute(Native Method)
+	at org.robolectric.shadows.ShadowNativeSQLiteConnection.lambda$nativeExecute$9(ShadowNativeSQLiteConnection.java:123)
+	at org.robolectric.util.PerfStatsCollector.measure(PerfStatsCollector.java:83)
+	at org.robolectric.shadows.ShadowNativeSQLiteConnection.nativeExecute(ShadowNativeSQLiteConnection.java:121)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(SQLiteConnection.java)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:707)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:621)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:46)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insert(EntityInsertAdapter.kt:59)
+	at androidx.room.EntityUpsertAdapter.upsert(EntityUpsertAdapter.kt:46)
+	at app.calmcast.data.WordStore_Impl.heard$lambda$0(WordStore_Impl.kt:236)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invokeSuspend(DBUtil.kt:61)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(DBUtil.kt)
+	at androidx.room.coroutines.PassthroughConnection.transaction(PassthroughConnectionPool.kt:127)
+	at androidx.room.coroutines.PassthroughConnection.access$transaction(PassthroughConnectionPool.kt:77)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invokeSuspend(PassthroughConnectionPool.kt:103)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(PassthroughConnectionPool.kt)
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt.compatTransactionCoroutineExecute(RoomDatabase.android.kt:2187)
+	at androidx.room.RoomDatabaseKt.compatTransactionCoroutineExecute(Unknown Source)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.coroutines.PassthroughConnection.withTransaction(PassthroughConnectionPool.kt:103)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:59)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(DBUtil.kt)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(PassthroughConnectionPool.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndspatched(Undispatched.kt:66)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:165)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:619)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1.invokeSuspend(DBUtil.android.kt:261)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [CoroutineId(8235), "coroutine#8235":StandaloneCoroutine{Cancelling}@37e56e7c, Dispatchers.IO.limitedParallelism(1)]
+android.os.ServiceManager$ServiceNotFoundException: No service published for: media_metrics
+	at android.os.ServiceManager.getServiceOrThrow(ServiceManager.java:203)
+	at android.app.SystemServiceRegistry$131.createService(SystemServiceRegistry.java:1608)
+	at android.app.SystemServiceRegistry$131.createService(SystemServiceRegistry.java:1603)
+	at android.app.SystemServiceRegistry$CachedServiceFetcher.getService(SystemServiceRegistry.java:2343)
+	at android.app.SystemServiceRegistry.getSystemService(SystemServiceRegistry.java:1918)
+	at android.app.ContextImpl.getSystemService(ContextImpl.java:2315)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at org.robolectric.shadows.ShadowContextImpl$ContextImplReflector$$Reflector76.getSystemService(Unknown Source)
+	at org.robolectric.shadows.ShadowContextImpl.getSystemService(ShadowContextImpl.java:83)
+	at android.app.ContextImpl.getSystemService(ContextImpl.java)
+	at android.content.ContextWrapper.getSystemService(ContextWrapper.java:964)
+	at androidx.media3.exoplayer.analytics.MediaMetricsListener.create(MediaMetricsListener.java:107)
+	at androidx.media3.exoplayer.ExoPlayerImpl$Api31.lambda$registerMediaMetricsListener$0(ExoPlayerImpl.java:3712)
+	at android.os.Handler.handleCallback(Handler.java:995)
+	at android.os.Handler.dispatchMessage(Handler.java:103)
+	at android.os.Looper.loopOnce(Looper.java:248)
+	at android.os.Looper.loop(Looper.java:338)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at org.robolectric.shadows.ShadowPausedLooper$LooperReflector$$Reflector72.loop(Unknown Source)
+	at org.robolectric.shadows.ShadowPausedLooper.loop(ShadowPausedLooper.java:509)
+	at android.os.Looper.loop(Looper.java)
+	at android.os.HandlerThread.run(HandlerThread.java:85)
+Exception in thread "DefaultDispatcher-worker-9 @coroutine#6650" android.database.sqlite.SQLiteConstraintException: FOREIGN KEY constraint failed (code 787 SQLITE_CONSTRAINT_FOREIGNKEY)
+	at android.database.sqlite.SQLiteConnection.nativeBinding(Native Method)
+	at android.database.sqlite.SQLiteConnection.nativeExecute(SQLiteConnection.java)
+	at android.database.sqlite.SQLiteConnection.execute(SQLiteConnection.java:754)
+	at android.database.sqlite.SQLiteSession.execute(SQLiteSession.java:656)
+	at android.database.sqlite.SQLiteStatement.execute(SQLiteStatement.java:47)
+	at androidx.sqlite.db.framework.FrameworkSQLiteStatement.execute(FrameworkSQLiteStatement.android.kt:30)
+	at androidx.sqlite.driver.SupportSQLiteStatement$OtherSQLiteStatement.step(SupportSQLiteStatement.android.kt:588)
+	at androidx.room.EntityInsertAdapter.insert(EntityInsertAdapter.kt:59)
+	at androidx.room.EntityUpsertAdapter.upsert(EntityUpsertAdapter.kt:46)
+	at app.calmcast.data.WordStore_Impl.heard$lambda$0(WordStore_Impl.kt:236)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invokeSuspend(DBUtil.kt:61)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1$1.invoke(DBUtil.kt)
+	at androidx.room.coroutines.PassthroughConnection.transaction(PassthroughConnectionPool.kt:127)
+	at androidx.room.coroutines.PassthroughConnection.access$transaction(PassthroughConnectionPool.kt:77)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invokeSuspend(PassthroughConnectionPool.kt:103)
+	at androidx.room.coroutines.PassthroughConnection$withTransaction$2.invoke(PassthroughConnectionPool.kt)
+	at androidx.room.RoomDatabaseKt__RoomDatabase_androidKt.compatTransactionCoroutineExecute(RoomDatabase.android.kt:2187)
+	at androidx.room.RoomDatabaseKt.compatTransactionCoroutineExecute(Unknown Source)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.RoomDatabase$createConnectionManager$3.invoke(RoomDatabase.android.kt:338)
+	at androidx.room.coroutines.PassthroughConnection.withTransaction(PassthroughConnectionPool.kt:103)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invokeSuspend(DBUtil.kt:59)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$lambda$1$$inlined$internalPerform$1.invoke(DBUtil.kt)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invokeSuspend(PassthroughConnectionPool.kt:59)
+	at androidx.room.coroutines.PassthroughConnectionPool$useConnection$2.invoke(PassthroughConnectionPool.kt)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndspatched(Undispatched.kt:66)
+	at kotlinx.coroutines.intrinsics.UndispatchedKt.startUndispatchedOrReturn(Undispatched.kt:43)
+	at kotlinx.coroutines.BuildersKt__Builders_commonKt.withContext(Builders.common.kt:165)
+	at kotlinx.coroutines.BuildersKt.withContext(Unknown Source)
+	at androidx.room.coroutines.PassthroughConnectionPool.useConnection(PassthroughConnectionPool.kt:59)
+	at androidx.room.RoomConnectionManager.useConnection(RoomConnectionManager.android.kt:138)
+	at androidx.room.RoomDatabase.useConnection(RoomDatabase.android.kt:619)
+	at androidx.room.util.DBUtil__DBUtil_androidKt$performSuspending$$inlined$compatCoroutineExecute$DBUtil__DBUtil_androidKt$1.invokeSuspend(DBUtil.android.kt:261)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:34)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:100)
+	at androidx.room.TransactionExecutor.execute$lambda$1$lambda$0(TransactionExecutor.android.kt:38)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+	Suppressed: kotlinx.coroutines.internal.DiagnosticCoroutineContextException: [CoroutineId(6650), "coroutine#6650":StandaloneCoroutine{Cancelling}@4e6703c6, Dispatchers.IO.limitedParallelism(1)]
+</system-err>
+  </testsuite>
+  <testsuite name="app.calmcast.WidgetTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:22:02.171Z" time="14.32">
+    <properties />
+    <testcase name="fullPlayerAndProgress" classname="app.calmcast.WidgetTest" time="13.846" />
+    <testcase name="transportRespectsSettingsAndBounds" classname="app.calmcast.WidgetTest" time="0.057" />
+    <testcase name="fourDeepLinks" classname="app.calmcast.WidgetTest" time="0.266" />
+    <testcase name="miniAndEmptyState" classname="app.calmcast.WidgetTest" time="0.15" />
+    <system-out />
+    <system-err>System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+</system-err>
+  </testsuite>
+  <testsuite name="app.calmcast.WordStoreTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-26T14:22:16.503Z" time="2.11">
+    <properties />
+    <testcase name="mediaCommandsAndLifecycle[30]" classname="app.calmcast.WordStoreTest" time="0.247" />
+    <testcase name="roomImportLinksHistoryAndResume[30]" classname="app.calmcast.WordStoreTest" time="0.981" />
+    <testcase name="mediaCommandsAndLifecycle" classname="app.calmcast.WordStoreTest" time="0.339" />
+    <testcase name="roomImportLinksHistoryAndResume" classname="app.calmcast.WordStoreTest" time="0.475" />
+    <system-out />
+    <system-err>System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+System.logW: A resource failed to call close. 
+</system-err>
+  </testsuite>
+</testsuites>

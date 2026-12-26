@@ -1,0 +1,15 @@
+# Subtitles and local speech
+
+The app checks publisher text links in the feed. It supports WebVTT, SRT and JSON segments with start and end times in seconds or clock format and text in body or text fields. English and unlabelled links are accepted. Untimed HTML is not converted to invented timings. The reader compares timestamps with ExoPlayer media position in milliseconds. A speed change does not multiply the caption clock. Word emphasis only appears when time pairs match the displayed tokens.
+
+Start playback. With **Fetch transcripts → Automatic** and subtitles enabled, the player uses saved text first, then checks publisher links. If neither provides a track, local generation starts in the background. It waits for actual playback when restoring a paused episode. It does not start in Audio only mode. Changing episodes stops automatic work on the previous episode. Progress is visible in the player and on the **⋮ → Generate subtitles** page. Generated lines appear together after the job finishes.
+
+Choose **Fetch transcripts → Manual** to opt out. The same page allows cancellation, manual generation and retries. Use **Wi-Fi only** to require an unmetered connection for temporary audio downloads. CalmCast includes Vosk small US English 0.15 in the APK. There is no separate model download. For fully offline use, save the episode audio in advance.
+
+The bundled archive is 41,205,931 bytes. First use automatically unpacks a working copy of about 71 MB. The bundled asset must match SHA-256 `30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498`. The app checks extraction paths and promotes the staged directory only on success. Under **Settings → Subtitles → On-device subtitles**, you can cancel a job or delete the working copy. Completed text remains in the library. The next job recreates the working copy offline.
+
+The worker reuses a saved episode or creates a temporary copy. MediaExtractor and MediaCodec decode a supported audio track into PCM16. The worker mixes channels to mono and uses a sample-rate accumulator to supply 16 kHz audio in short blocks. Vosk emits local word timestamps. Groups of up to ten words form readable cues. The temporary copy is removed on ordinary completion, error or cancellation. Android can defer work. Force-stopping the process can leave temporary files until the next attempt or storage cleanup.
+
+A small Vosk model was selected for its ready-to-use Android native library, streaming decoder and compact archive. English Whisper tiny and base models, including quantized variants, would require a separate native inference integration and device measurements. No comparative accuracy or latency benchmark has been run. Only one model and quality setting are included.
+
+Speaker overlap, music, accents, injected ads, pauses and model errors can cause omissions or drift. Recognition output is labelled. A low-memory or high-temperature check can stop the job. Let the device cool, free storage or retry with a saved episode. The app does not listen to the microphone.

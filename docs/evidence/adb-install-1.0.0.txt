@@ -1,0 +1,3 @@
+../CalmCast-debug.apk: 1 file pushed, 0 skipped. 0.4 MB/s (64485199 bytes in 143.789s)
+cmd: Can't find service: package
+Performing Push Install

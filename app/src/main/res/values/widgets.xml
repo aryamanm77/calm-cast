@@ -1,0 +1,8 @@
+<resources>
+    <string name="widget_player_label">CalmCast · Dusk player</string>
+    <string name="widget_player_desc">See episode progress, play or pause, and skip back or ahead.</string>
+    <string name="widget_mini_label">CalmCast · Mint mini</string>
+    <string name="widget_mini_desc">Play or pause your current podcast in a single row.</string>
+    <string name="widget_shortcuts_label">CalmCast · Quick access</string>
+    <string name="widget_shortcuts_desc">Open Explore, Queue, Downloads or Library.</string>
+</resources>

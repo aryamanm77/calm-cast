@@ -1,0 +1,14 @@
+buildscript {
+    repositories {
+        google { content { includeGroupByRegex "androidx.*"; includeGroupByRegex "com.android.*"; includeGroupByRegex "com.google.testing.*"; includeGroupByRegex "com.google.android.*" } }
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.11.1"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:2.2.21"
+        classpath "org.jetbrains.kotlin:compose-compiler-gradle-plugin:2.2.21"
+        classpath "org.jetbrains.kotlin:kotlin-serialization:2.2.21"
+        classpath "com.google.devtools.ksp:symbol-processing-gradle-plugin:2.2.21-2.0.4"
+        classpath "com.google.dagger:hilt-android-gradle-plugin:2.57.2"
+    }
+}

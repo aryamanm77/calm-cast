@@ -1,0 +1,23 @@
+<?xml version="1.0" ?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/widget_base" android:padding="6dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:id="@+id/widget_explore" android:gravity="center" android:layout_margin="3dp" android:orientation="vertical" android:background="@drawable/widget_sky">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/widget_explore"/>
+            <TextView android:id="@+id/label_explore" android:layout_width="match_parent" android:layout_height="15dp" android:text="Explore" android:textSize="11sp" android:textColor="#17243A" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:gravity="center" android:layout_marginTop="4dp" android:autoSizeTextType="uniform" android:paddingHorizontal="4dp" android:autoSizeMinTextSize="7sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:id="@+id/widget_queue" android:gravity="center" android:layout_margin="3dp" android:orientation="vertical" android:background="@drawable/widget_melon">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/widget_queue"/>
+            <TextView android:id="@+id/label_queue" android:layout_width="match_parent" android:layout_height="15dp" android:text="Queue" android:textSize="11sp" android:textColor="#17243A" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:gravity="center" android:layout_marginTop="4dp" android:autoSizeTextType="uniform" android:paddingHorizontal="4dp" android:autoSizeMinTextSize="7sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp"/>
+        </LinearLayout>
+    </LinearLayout>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:id="@+id/widget_offline" android:gravity="center" android:layout_margin="3dp" android:orientation="vertical" android:background="@drawable/widget_glass">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/widget_offline"/>
+            <TextView android:id="@+id/label_offline" android:layout_width="match_parent" android:layout_height="15dp" android:text="Downloads" android:textSize="11sp" android:textColor="#17243A" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:gravity="center" android:layout_marginTop="4dp" android:autoSizeTextType="uniform" android:paddingHorizontal="4dp" android:autoSizeMinTextSize="7sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:id="@+id/widget_library" android:gravity="center" android:layout_margin="3dp" android:orientation="vertical" android:background="@drawable/widget_blue">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/widget_library"/>
+            <TextView android:id="@+id/label_library" android:layout_width="match_parent" android:layout_height="15dp" android:text="Library" android:textSize="11sp" android:textColor="#17243A" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFamily="sans-serif-medium" android:gravity="center" android:layout_marginTop="4dp" android:autoSizeTextType="uniform" android:paddingHorizontal="4dp" android:autoSizeMinTextSize="7sp" android:autoSizeMaxTextSize="11sp" android:autoSizeStepGranularity="1sp"/>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
