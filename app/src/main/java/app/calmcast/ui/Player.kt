@@ -6,8 +6,6 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -35,14 +33,17 @@ fun PlayerScreen() {
     var panel by rememberSaveable(e?.id) { mutableStateOf("") }
     val mode = p["Player mode"] ?: "Standard"
     val dim = mode == "Audio only"
+    val palette = coverTone(e?.art.orEmpty())
+    val base = if (dim) Finish.audioOnly else colors.background
+    val tint = tone(lerp(base, if (mode == "Standard") palette?.color ?: base else base, .19f), Finish.artwork)
     val reading = !dim && p["Subtitles"] != "Off"
     Column(
         Modifier.fillMaxSize()
-            .background(if (dim) Color(0xFF060909) else colors.background)
+            .mediaWash(base, tint)
             .padding(horizontal = pageInset)
     ) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Action(Icons.Rounded.KeyboardArrowDown, "Minimize player") { nav.popBackStack() }
+            Action(Symbols.KeyboardArrowDown, "Minimize player") { nav.popBackStack() }
             Text(
                 if (mode == "Standard") "Now playing" else mode,
                 Modifier.weight(1f),
@@ -52,7 +53,7 @@ fun PlayerScreen() {
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )
-            Action(Icons.Rounded.MoreVert, "Player options", enabled = e != null) {
+            Action(Symbols.MoreVert, "Player options", enabled = e != null) {
                 panel = "Player options"
             }
         }
@@ -84,6 +85,7 @@ fun PlayerScreen() {
                         horizontalAlignment = Alignment.CenterHorizontally,
                     ) {
                         PlayingInfo(
+                            palette,
                             e,
                             mode,
                             if (reading) 52.dp else minOf(280.dp, playerHeight * .48f),
@@ -108,7 +110,7 @@ fun PlayerScreen() {
                     else Modifier.fillMaxSize()
                 Column(body, horizontalAlignment = Alignment.CenterHorizontally) {
                     if (reading) {
-                        PlayingInfo(e, mode, if (small) 44.dp else 62.dp, true)
+                        PlayingInfo(palette, e, mode, if (small) 44.dp else 62.dp, true)
                         val room =
                             if (small) Modifier.height(maxOf(210.dp, playerHeight - 280.dp))
                             else Modifier.weight(1f)
@@ -119,7 +121,7 @@ fun PlayerScreen() {
                             else Modifier.weight(1f).verticalScroll(rememberScrollState()),
                             contentAlignment = Alignment.Center,
                         ) {
-                            PlayingInfo(e, mode, minOf(288.dp, playerHeight * .44f), false)
+                            PlayingInfo(palette, e, mode, minOf(288.dp, playerHeight * .44f), false)
                         }
                     }
                     controls()
@@ -132,7 +134,7 @@ fun PlayerScreen() {
 }
 
 @Composable
-private fun PlayingInfo(e: Episode, mode: String, artSize: Dp, compact: Boolean) {
+private fun PlayingInfo(palette: CoverTone?, e: Episode, mode: String, artSize: Dp, compact: Boolean) {
     val nav = Nav.current
     val art = mode == "Standard"
     val info: @Composable () -> Unit = {
@@ -172,13 +174,13 @@ private fun PlayingInfo(e: Episode, mode: String, artSize: Dp, compact: Boolean)
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            if (art) Art(e.art, e.show, artSize)
+            if (art) Art(e.art, e.show, artSize, palette)
             Column(Modifier.weight(1f)) { info() }
         }
     } else
         Column(link, horizontalAlignment = Alignment.CenterHorizontally) {
             if (art) {
-                Art(e.art, e.show, artSize)
+                Art(e.art, e.show, artSize, palette)
                 Spacer(Modifier.height(24.dp))
             }
             info()
@@ -211,31 +213,31 @@ private fun PlayerMenu(
     ) {
         when (panel) {
             main -> {
-                ItemAction("Full transcript", Icons.Rounded.Article) { go("transcript") }
-                ItemAction("Subtitle settings", Icons.Rounded.Subtitles, p["Subtitles"] ?: "On") {
+                ItemAction("Full transcript", Symbols.Article) { go("transcript") }
+                ItemAction("Subtitle settings", Symbols.Subtitles, p["Subtitles"] ?: "On") {
                     open("Subtitle settings")
                 }
-                ItemAction("Generate subtitles", Icons.Rounded.GraphicEq, "English") { go("model") }
+                ItemAction("Generate subtitles", Symbols.GraphicEq, "English") { go("model") }
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), color = colors.outlineVariant)
-                ItemAction("Playback speed", Icons.Rounded.Timer, (p["Speed"] ?: "0.85") + "×") {
+                ItemAction("Playback speed", Symbols.Timer, (p["Speed"] ?: "0.85") + "×") {
                     open("Playback speed")
                 }
-                ItemAction("Player mode", Icons.Rounded.Headphones, mode) { open("Player mode") }
-                ItemAction("Session & sleep timers", Icons.Rounded.History) {
+                ItemAction("Player mode", Symbols.Headphones, mode) { open("Player mode") }
+                ItemAction("Session & sleep timers", Symbols.History) {
                     open("Session & sleep timers")
                 }
-                ItemAction("Ambient sound", Icons.Rounded.Air, p["Ambience"] ?: "Off") {
+                ItemAction("Ambient sound", Symbols.Air, p["Ambience"] ?: "Off") {
                     open("Ambient sound")
                 }
                 HorizontalDivider(Modifier.padding(vertical = 8.dp), color = colors.outlineVariant)
                 ItemAction(
                     "Queue & chapters",
-                    Icons.Rounded.QueueMusic,
+                    Symbols.QueueMusic,
                     detail = "Previous, next and repeat",
                 ) {
                     open("Queue & chapters")
                 }
-                ItemAction("Bookmark position", Icons.Rounded.BookmarkAdd, state.position.time()) {
+                ItemAction("Bookmark position", Symbols.BookmarkAdd, state.position.time()) {
                     vm.launch {
                         vm.dao.bookmark(Bookmark(e.id, state.position, e.title))
                         vm.message("Bookmark saved.")
@@ -244,7 +246,7 @@ private fun PlayerMenu(
                 }
                 ItemAction(
                     "Episode options",
-                    Icons.Rounded.MoreHoriz,
+                    Symbols.MoreHoriz,
                     detail = "Download, favourite, collections and more",
                 ) {
                     close()
@@ -281,15 +283,15 @@ private fun PlayerMenu(
             "Subtitle settings" -> SubtitleOptions(close)
             "Queue & chapters" -> {
                 val player = vm.sound.service?.player
-                ItemAction("Queue", Icons.Rounded.QueueMusic) { go("shelf/Queue") }
-                ItemAction("Previous episode", Icons.Rounded.SkipPrevious) {
+                ItemAction("Queue", Symbols.QueueMusic) { go("shelf/Queue") }
+                ItemAction("Previous episode", Symbols.SkipPrevious) {
                     if (player?.hasPreviousMediaItem() == true) player.seekToPreviousMediaItem()
                     else vm.sound.seek(0)
                     close()
                 }
                 ItemAction(
                     "Next episode",
-                    Icons.Rounded.SkipNext,
+                    Symbols.SkipNext,
                     if (player?.hasNextMediaItem() == true) "" else "End of queue",
                 ) {
                     if (player?.hasNextMediaItem() == true) {
@@ -299,7 +301,7 @@ private fun PlayerMenu(
                 }
                 ItemAction(
                     "Repeat episode",
-                    if (state.repeating) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                    if (state.repeating) Symbols.RepeatOne else Symbols.Repeat,
                     if (state.repeating) "On" else "Off",
                 ) {
                     vm.sound.repeat()
@@ -327,6 +329,11 @@ private fun Timeline(n: Now) {
         drag ?: (n.position.toFloat() / total).coerceIn(0f, 1f),
         { drag = it },
         enabled = n.total > 0,
+        colors = SliderDefaults.colors(
+            activeTrackColor = colors.primary,
+            inactiveTrackColor = colors.outlineVariant,
+            thumbColor = tone(if (drag == null) colors.primary else colors.onSurface, Finish.press),
+        ),
         onValueChangeFinished = {
             drag?.let { vm.sound.seek((it * total).toLong()) }
             drag = null
@@ -337,9 +344,9 @@ private fun Timeline(n: Now) {
         Modifier.fillMaxWidth().padding(horizontal = 5.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Small((drag?.let { (it * total).toLong() } ?: n.position).time())
+        ClockText((drag?.let { (it * total).toLong() } ?: n.position).time(), drag != null)
         if (n.buffering) Small("Buffering…", color = colors.primary)
-        Small(if (n.total > 0) n.total.time() else "–:––")
+        ClockText(if (n.total > 0) n.total.time() else "–:––")
     }
 }
 
@@ -369,16 +376,14 @@ private fun Transport(n: Now) {
 fun Skip(amount: Long, forward: Boolean, action: () -> Unit) {
     IconButton(action, Modifier.size(50.dp)) {
         Box(contentAlignment = Alignment.Center) {
+            // Keep the original accessibility bounds inside the larger painted ring.
+            Spacer(Modifier.size(33.dp).semantics {
+                contentDescription = if (forward) "Forward $amount seconds" else "Back $amount seconds"
+            })
             Icon(
-                if (forward) Icons.Rounded.Forward else Icons.Rounded.Replay,
-                if (forward) "Forward $amount seconds" else "Back $amount seconds",
-                Modifier.size(33.dp),
-                tint = Color.Transparent,
-            )
-            Icon(
-                if (forward) Icons.Rounded.RotateRight else Icons.Rounded.RotateLeft,
+                if (forward) Symbols.RotateRight else Symbols.RotateLeft,
                 null,
-                Modifier.size(38.dp),
+                Modifier.size(Finish.skip),
             )
             Text(
                 amount.toString(),
@@ -398,7 +403,7 @@ fun TimerPanel() {
     Section("Listening session")
     Small("Minutes of playing time, starting here. Playback fades gently at the end.", lines = 4)
     Choice(chosen, sessions) { length = it }
-    Button(
+    PrimaryButton(
         { vm.sound.session(if (t.duration > 0) 0 else chosen.toIntOrNull() ?: 0) },
         enabled = t.duration > 0 || chosen != "Unlimited",
     ) {

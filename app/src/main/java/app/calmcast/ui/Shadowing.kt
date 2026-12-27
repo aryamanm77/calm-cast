@@ -2,9 +2,6 @@ package app.calmcast.ui
 
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -22,10 +19,17 @@ internal fun PracticeOptions() {
     val p = Pref.current
     val coaching = Coaching.from(p)
     var custom by rememberSaveable { mutableStateOf(false) }
-    Pick("Practice mode", PracticeMode.entries.map { it.title }, "Listening", "Practice mode")
+    Pick("Practice mode", PracticeMode.entries.map { it.title }, coaching.mode.title, "Practice mode")
     if (coaching.enabled) {
         Text(
-            when (coaching.mode) {
+            if ((p[READ_FORMAT] ?: PHRASE_STATEMENT) == PHRASE_STATEMENT)
+                when (coaching.mode) {
+                    PracticeMode.Guided, PracticeMode.Continuous ->
+                        "Listen to the phrase and statement. Speak during your turn. Each selected round repeats the pair."
+                    PracticeMode.Together -> "Speak along with the phrase and statement."
+                    else -> "Repeat the phrase during the first pause and the statement during the second."
+                }
+            else when (coaching.mode) {
                 PracticeMode.Together ->
                     "Speak along with the voice. The next line follows without a response cue."
                 PracticeMode.Echo -> "Repeat the phrase, then repeat the example."
@@ -105,6 +109,7 @@ internal fun PracticeOptions() {
                 OutlinedTextField(
                     value,
                     { value = it.filter(Char::isDigit).take(3) },
+                    colors = fieldInk(),
                     label = { Text("Seconds (1–120)") },
                     singleLine = true,
                 )
@@ -135,17 +140,23 @@ internal fun PracticeStart(index: WordIndex, open: () -> Unit) {
     val rows = if (n.item != null) n.list else saved
     val at = if (n.item != null) n.index else resume?.offset ?: 0
     val config = Coaching.from(Pref.current)
-    Surface(color = colors.surfaceContainerHigh, shape = RoundedCornerShape(18.dp)) {
+    Surface(color = colors.surfaceContainerHigh, shape = Finish.panel) {
         Column(Modifier.fillMaxWidth().padding(20.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             ItemAction(
                 config.mode.title,
-                Icons.Rounded.Headphones,
-                detail = "Rounds, response time and studio",
+                Symbols.Headphones,
+                detail = if ((Pref.current[READ_FORMAT] ?: PHRASE_STATEMENT) == PHRASE_STATEMENT)
+                    when {
+                        !config.allowsResponse -> "Phrase & statement · 2 seconds to repeat"
+                        config.response == "Automatic" -> "Phrase & statement · Automatic pauses"
+                        config.response == "Manual continue" -> "Phrase & statement · Manual continue"
+                        else -> "Phrase & statement · ${config.interval(0) / 1000} seconds to repeat"
+                    } else "Rounds, response time and studio",
             ) {
                 open()
             }
             rows.getOrNull(at)?.let { word ->
-                ItemAction("Resume practice", Icons.Rounded.PlayArrow, detail = word.phrase) {
+                ItemAction("Resume practice", Symbols.PlayArrow, detail = word.phrase) {
                     vm.controlWords {
                         if (n.item != null) {
                             if (!n.active && n.phase != Phase.Waiting) toggle()
@@ -157,7 +168,7 @@ internal fun PracticeStart(index: WordIndex, open: () -> Unit) {
             rows.getOrNull(at - 1)?.let { previous ->
                 ItemAction(
                     "Practise previous collocation",
-                    Icons.Rounded.SkipPrevious,
+                    Symbols.SkipPrevious,
                     detail = previous.phrase,
                 ) {
                     vm.controlWords {
@@ -166,7 +177,7 @@ internal fun PracticeStart(index: WordIndex, open: () -> Unit) {
                     }
                 }
             }
-            Button(
+            PrimaryButton(
                 {
                     vm.controlWords {
                         play(index.rows)
@@ -175,7 +186,7 @@ internal fun PracticeStart(index: WordIndex, open: () -> Unit) {
                 },
                 Modifier.fillMaxWidth().heightIn(min = 60.dp),
             ) {
-                Text("Play all 990")
+                Text("Play all ${index.rows.size}")
             }
         }
     }
@@ -188,6 +199,7 @@ internal fun RoundBar(n: Narration, open: () -> Unit) {
         when {
             n.phase == Phase.Finished -> "Finished"
             n.phase == Phase.Paused -> "Paused"
+            n.paired && (n.stage == Stage.Cue || n.phase in listOf(Phase.PhrasePause, Phase.Responding, Phase.Waiting)) -> "Your turn"
             n.phase == Phase.Waiting ||
                 n.phase == Phase.Responding && n.training != PracticeMode.Together -> "Your turn"
             n.training == PracticeMode.Together -> "Speak along"
@@ -200,12 +212,14 @@ internal fun RoundBar(n: Narration, open: () -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f).clickable(onClick = open)) {
-            Text(message, color = colors.primary, style = style.titleMedium)
+            val response = n.phase == Phase.Waiting || n.phase == Phase.Responding
+            Text(message, color = tone(if (response) colors.onSurface else colors.primary),
+                style = style.titleMedium)
             Small(roundNames[n.round], lines = 1)
         }
-        if (n.phase == Phase.Waiting || n.phase == Phase.Responding)
+        if (n.phase == Phase.Waiting || n.phase == Phase.Responding || (n.paired && n.phase == Phase.PhrasePause))
             TextButton({ vm.controlWords { proceed() } }) { Text("Continue") }
-        Action(Icons.Rounded.MoreHoriz, "Practice controls", onClick = open)
+        Action(Symbols.MoreHoriz, "Practice controls", onClick = open)
     }
 }
 
@@ -219,16 +233,30 @@ internal fun RoundControls(n: Narration, dismiss: () -> Unit) {
     if (n.index > 0)
         ItemAction(
             "Practise previous collocation",
-            Icons.Rounded.SkipPrevious,
+            Symbols.SkipPrevious,
             detail = n.list[n.index - 1].phrase,
         ) {
             act { previousPractice() }
         }
-    ItemAction("Repeat phrase", Icons.Rounded.Replay) { act { repeatLine(false) } }
-    ItemAction("Repeat sentence", Icons.Rounded.Replay) { act { repeatLine(true) } }
-    ItemAction("Repeat round", Icons.Rounded.RepeatOne) { act { repeatRound() } }
-    ItemAction("Skip round", Icons.Rounded.SkipNext) { act { skipRound() } }
-    ItemAction("Stop practice", Icons.Rounded.Close) {
+    if (n.paired) {
+        ItemAction("Play phrase", Symbols.Replay) { act { repeatLine(false) } }
+        ItemAction("Play statement", Symbols.Replay) { act { repeatLine(true) } }
+        ItemAction("Repeat both lines", Symbols.Replay) { act { repeatRound() } }
+        ItemAction("Repeat this pair on a loop", Symbols.Replay) {
+            vm.set("Words Repeat", "One")
+            act { repeatRound() }
+        }
+        ItemAction("Turn off pair looping", Symbols.RepeatOne) {
+            vm.set("Words Repeat", "Off")
+            dismiss()
+        }
+    } else {
+        ItemAction("Repeat phrase", Symbols.Replay) { act { repeatLine(false) } }
+        ItemAction("Repeat sentence", Symbols.Replay) { act { repeatLine(true) } }
+        ItemAction("Repeat round", Symbols.RepeatOne) { act { repeatRound() } }
+    }
+    ItemAction("Skip round", Symbols.SkipNext) { act { skipRound() } }
+    ItemAction("Stop practice", Symbols.Close) {
         act { pause() }
         vm.sound.service?.usePodcast()
     }

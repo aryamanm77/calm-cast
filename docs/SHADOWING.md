@@ -1,12 +1,25 @@
-# Shadowing Practice · CalmCast 1.1.0 build 11
+# Shadowing Practice · CalmCast 1.1.0 build 22
 
-Open **Collocation → Shadowing Practice**. Pick a verb and tap **Play all** or select a category or phrase. You can also start from all 990 entries, a search, your favourites, queue or a custom collection. Your practice choice applies to Collocation playback across these lists. Select **Listening** in the practice mode picker to return to plain narration.
+Tap **Collocation** to open Shadowing Practice. Pick a verb and tap **Play all** or select a category or phrase. You can also start from all 1,000 entries, a search, your favourites, queue or a custom collection. Your practice choice applies to Collocation playback across these lists. Select **Listening** in the practice mode picker to return to plain narration.
 
 ## Repeat the previous collocation
 
 Tap the previous button in the player to start the preceding entry again from its first selected round. The practice page and the practice controls also show **Practise previous collocation** with the phrase. This action follows the current playlist order, including a shuffled sequence. At the first entry there is no preceding item. To retrieve something from another session, open **Recent listening**.
 
-## Practise aloud
+## Phrase & statement
+
+Guided Shadowing is the default for phrase and statement pairs when no practice mode has been selected. In Guided Shadowing and Continuous Hands-Free Practice, each entry runs through every selected round before the next entry starts. The standard speeds are 0.75×, 1.0× and 1.10×. Set Practice speed to override those speeds. Continuous practice repeats the queue.
+
+Guided Shadowing and Continuous Hands-Free Practice play the phrase immediately followed by the statement. Repeat aloud in the pause at the end of each round. Both lines stay visible in Standard view. Enable Spoken guidance to hear “Your turn” before the pause starts. Automatic adjusts the pause to the length of the statement. You can also use fixed or custom intervals, or select Manual continue to wait for a tap. With all three rounds enabled, you get three turns per entry.
+
+Listen and Repeat keeps a separate turn after each line. Plain Listening and Simultaneous Shadowing keep the two-second gaps and play each pair once unless you set extra repetitions.
+
+Tap a phrase or statement to start at that line. Choose Repeat both lines to restart the round. Replay entry begins the same pair at the first selected round. Next skips directly to the next entry. Pause saves the active line or remaining interval. The second voice is an installed English voice, preferably with the same locale. If there is no other local voice or it fails, the statement uses the primary voice.
+
+## Classic phrase and example drills
+
+Select the earlier reading options from Listening preferences → Read aloud to use the original drills and their existing timing and guidance preferences.
+
 
 The coach introduces the phrase and reads its complete example. Repeat the example when you hear “Your turn”. In the next selected rounds the coach reads the same example at a new pace. The player then advances. The default speeds are 0.75×, 1.0× and 1.10×. Tap the practice mode on the practice page to select rounds and turn off spoken guidance. Keep at least one round enabled in guided mode or select Listening.
 

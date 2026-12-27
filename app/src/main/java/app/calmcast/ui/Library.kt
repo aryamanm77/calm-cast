@@ -5,8 +5,6 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.lazy.grid.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -27,14 +25,14 @@ fun Library() {
     var create by remember { mutableStateOf(false) }
     val links =
         listOf(
-            "Continue listening" to Icons.Rounded.Headphones,
-            "Queue" to Icons.Rounded.QueueMusic,
-            "Favourite episodes" to Icons.Rounded.FavoriteBorder,
-            "Downloads" to Icons.Rounded.Download,
-            "Recently played" to Icons.Rounded.History,
-            "Saved transcripts" to Icons.Rounded.Subtitles,
-            "Bookmarks" to Icons.Rounded.BookmarkBorder,
-            "Completed" to Icons.Rounded.CheckCircleOutline,
+            "Continue listening" to Symbols.Headphones,
+            "Queue" to Symbols.QueueMusic,
+            "Favourite episodes" to Symbols.FavoriteBorder,
+            "Downloads" to Symbols.Download,
+            "Recently played" to Symbols.History,
+            "Saved transcripts" to Symbols.Subtitles,
+            "Bookmarks" to Symbols.BookmarkBorder,
+            "Completed" to Symbols.CheckCircleOutline,
         )
     LazyVerticalGrid(
         GridCells.Adaptive(280.dp),
@@ -47,14 +45,14 @@ fun Library() {
         items(links.drop(4)) { (name, icon) -> ItemAction(name, icon) { nav.go("shelf/$name") } }
         item(span = { GridItemSpan(maxLineSpan) }) { Section("Collections") }
         items(folders) { folder ->
-            ItemAction(folder.name, Icons.Rounded.FolderOpen) {
+            ItemAction(folder.name, Symbols.FolderOpen) {
                 nav.go("shelf/" + Uri.encode("folder:" + folder.name))
             }
         }
-        item { ItemAction("New collection", Icons.Rounded.Add) { create = true } }
+        item { ItemAction("New collection", Symbols.Add) { create = true } }
         item(span = { GridItemSpan(maxLineSpan) }) { Section("Followed podcasts") }
         if (subs.isEmpty())
-            item { ItemAction("Find a podcast", Icons.Rounded.Explore) { nav.go("Explore") } }
+            item { ItemAction("Find a podcast", Symbols.Explore) { nav.go("Explore") } }
         items(shows.filter { Subscription(it.id) in subs }) { PodcastRow(it) }
     }
     if (create) NewFolder { create = false }
@@ -71,6 +69,7 @@ fun NewFolder(e: Episode? = null, close: () -> Unit) {
             OutlinedTextField(
                 name,
                 { name = it.take(55) },
+                colors = fieldInk(),
                 label = { Text("Name") },
                 singleLine = true,
             )
@@ -114,7 +113,7 @@ fun Shelf(name: String) {
         item {
             Heading(folder.ifBlank { name }, true) {
                 if (folder != "")
-                    Action(Icons.Rounded.DeleteOutline, "Delete collection") { deleting = true }
+                    Action(Symbols.DeleteOutline, "Delete collection") { deleting = true }
             }
         }
         if (name == "Bookmarks") {
@@ -122,11 +121,11 @@ fun Shelf(name: String) {
             items(marks) { b ->
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        ItemAction(b.label, Icons.Rounded.Bookmark, b.position.time()) {
+                        ItemAction(b.label, Symbols.Bookmark, b.position.time()) {
                             vm.playId(b.id, b.position) { nav.go("player") }
                         }
                     }
-                    Action(Icons.Rounded.DeleteOutline, "Remove bookmark") {
+                    Action(Symbols.DeleteOutline, "Remove bookmark") {
                         vm.launch { dao.removeBookmark(b) }
                     }
                 }
@@ -145,17 +144,17 @@ fun Shelf(name: String) {
                     "Queue" ->
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                             val index = q.indexOfFirst { it.id == e.id }
-                            Action(Icons.Rounded.ArrowUpward, "Move up", index > 0) {
+                            Action(Symbols.ArrowUpward, "Move up", index > 0) {
                                 vm.launch { dao.swap(q[index], q[index - 1]) }
                             }
                             Action(
-                                Icons.Rounded.ArrowDownward,
+                                Symbols.ArrowDownward,
                                 "Move down",
                                 index >= 0 && index < q.lastIndex,
                             ) {
                                 vm.launch { dao.swap(q[index], q[index + 1]) }
                             }
-                            Action(Icons.Rounded.Close, "Remove from queue") {
+                            Action(Symbols.Close, "Remove from queue") {
                                 vm.launch { dao.dequeue(PlaybackQueue(e.id)) }
                             }
                         }
@@ -196,7 +195,7 @@ fun DownloadOptions(e: Episode) {
     val vm = VM.current
     val downloads by vm.downloads.collectAsStateWithLifecycle()
     val d = downloads.find { it.id == e.id }
-    if (d == null) ItemAction("Download episode", Icons.Rounded.Download) { vm.download(e) }
+    if (d == null) ItemAction("Download episode", Symbols.Download) { vm.download(e) }
     else
         Row(verticalAlignment = Alignment.CenterVertically) {
             Small(
@@ -214,7 +213,7 @@ fun DownloadOptions(e: Episode) {
                 }
             }
             Action(
-                if (d.state == "Saved") Icons.Rounded.DeleteOutline else Icons.Rounded.Close,
+                if (d.state == "Saved") Symbols.DeleteOutline else Symbols.Close,
                 if (d.state == "Saved") "Delete download" else "Cancel download",
             ) {
                 vm.stopDownload(e.id, true)
@@ -247,7 +246,7 @@ fun EpisodeMenu(e: Episode, close: () -> Unit) {
                 nav.listen(vm, e)
             }
         }
-        ItemAction(e.show, Icons.Rounded.Podcasts) {
+        ItemAction(e.show, Symbols.Podcasts) {
             close()
             nav.go("show/" + e.showId)
         }
@@ -255,7 +254,7 @@ fun EpisodeMenu(e: Episode, close: () -> Unit) {
             var expanded by rememberSaveable(e.id) { mutableStateOf(false) }
             ItemAction(
                 "Episode description",
-                Icons.Rounded.Article,
+                Symbols.Article,
                 if (expanded) "Hide" else "Read",
             ) {
                 expanded = !expanded
@@ -271,22 +270,22 @@ fun EpisodeMenu(e: Episode, close: () -> Unit) {
         HorizontalDivider(Modifier.padding(vertical = 8.dp), color = colors.outlineVariant)
         ItemAction(
             if (saved) "Remove favourite" else "Save favourite",
-            Icons.Rounded.FavoriteBorder,
+            Symbols.FavoriteBorder,
         ) {
             vm.star(e, saved)
         }
-        ItemAction(if (queued) "Remove from queue" else "Add to queue", Icons.Rounded.QueueMusic) {
+        ItemAction(if (queued) "Remove from queue" else "Add to queue", Symbols.QueueMusic) {
             vm.launch {
                 if (queued) dao.dequeue(PlaybackQueue(e.id)) else dao.enqueue(PlaybackQueue(e.id))
             }
         }
         DownloadOptions(e)
         HorizontalDivider(Modifier.padding(vertical = 8.dp), color = colors.outlineVariant)
-        ItemAction("More like this", Icons.Rounded.ThumbUpOffAlt) {
+        ItemAction("More like this", Symbols.ThumbUpOffAlt) {
             vm.launch { dao.feedback(Feedback(e.id, e.showId, true)) }
             close()
         }
-        ItemAction("Not interested", Icons.Rounded.ThumbDownOffAlt) {
+        ItemAction("Not interested", Symbols.ThumbDownOffAlt) {
             vm.launch { dao.feedback(Feedback(e.id, e.showId, false)) }
             close()
         }
@@ -295,12 +294,12 @@ fun EpisodeMenu(e: Episode, close: () -> Unit) {
             val member = CollectionEpisode(folder.name, e.id)
             ItemAction(
                 folder.name,
-                if (member in members) Icons.Rounded.Check else Icons.Rounded.Add,
+                if (member in members) Symbols.Check else Symbols.Add,
             ) {
                 vm.launch { if (member in members) dao.unlink(member) else dao.add(member) }
             }
         }
-        ItemAction("New collection", Icons.Rounded.CreateNewFolder) { create = true }
+        ItemAction("New collection", Symbols.CreateNewFolder) { create = true }
     }
     if (create) NewFolder(e) { create = false }
 }

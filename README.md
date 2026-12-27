@@ -4,15 +4,23 @@
 
 CalmCast is a native Android podcast player for English listening. It streams directly from publishers, indexes public feeds, follows available timed text and offers optional on-device recognition. There is no login or API key. Audio, transcripts and artwork remain subject to their publishers’ terms.
 
-## CalmCast 1.1.0 · Build 11
+## CalmCast 1.1.0 · Build 23
+
+See the [visual comparison, test results and device limits](docs/VISUAL_AUDIT.md).
+
+Phrase & statement is the default. Guided Shadowing reads the phrase and then the statement in each selected round. Repeat aloud during your turn. Select Automatic or a fixed interval under Response time. Playback advances automatically. The earlier phrase and example drills are available under Listening preferences → Read aloud.
 
 Start with [Shadowing Practice](docs/SHADOWING.md). Choose a verb, then Play all. Tap Previous to practise the preceding collocation from the first selected round.
 
-Open **Collocation** for 990 original phrases and examples in 10 verbs and 98 categories. Select a verb and tap **Play all**. Android reads the text aloud, with an installed English voice preferred by default. See the [listening and implementation guide](docs/COLLOCATION.md) and [dataset audit](docs/COLLOCATION_IMPORT.md).
+Open **Collocation** to go directly to Shadowing Practice and browse 1,000 phrases with short everyday statements across 10 verbs and 99 categories. Select a verb and tap **Play all**. Android reads the text aloud, with an installed English voice preferred by default. See the [listening and implementation guide](docs/COLLOCATION.md) and [dataset audit](docs/COLLOCATION_IMPORT.md).
 
 Long-press your home screen and choose **Widgets → CalmCast**. Select Dusk player, Mint mini or Quick access. The subtitle progress bar now spans the player. On Android 13 and later, CalmCast requests optional notification access on first open if needed. You can change this through **Settings → Notifications**.
 
-This build restores the 1.1.0 source, player and bundled model. The Android version code is 11 to permit installation over builds through 1.3.1. Room retains schema 4 for existing libraries and migrates older databases. The inset fix covers the app, all sheets and all dialogs. See the [inset audit](docs/INSET_AUDIT.md).
+In **Settings → Appearance → App icon**, Automatic cycles through 20 designs starting with Original. Pick any design and tap Apply to keep it. Open the app once on a new installation. WorkManager checks the icon every three hours offline, including while the activity is closed. Automatic changes wait until a background check finds the screen off. A delayed change can skip a design. Android may defer work on sleeping devices or after a force stop. Launcher caching and shortcut retention depend on the phone.
+
+The notification settings let you manage download and subtitle progress, task results and new episodes from followed shows. Open an episode from its alert without starting playback. The media card includes the current position in the practice queue. See [build 13 notes](docs/ICONS_AND_ALERTS.md).
+
+This build restores the 1.1.0 source, player and bundled model. The Android version code is 16 to permit installation over builds through 1.3.1. Room retains schema 4 for existing libraries and migrates older databases. The inset fix covers the app, all sheets and all dialogs. See the [inset audit](docs/INSET_AUDIT.md).
 
 The 1.1.0 interface predates the CC badges, CC-first sorting and subtitle file import features. The app does not expose those later controls.
 

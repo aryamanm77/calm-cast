@@ -308,6 +308,14 @@ abstract class Store {
     @Query("DELETE FROM PlaybackProgress WHERE id=:id OR :id=''")
     abstract suspend fun forget(id: String)
 
+    @Query(
+        """SELECT e.* FROM Subscription AS s JOIN Episode AS e ON e.id = (
+            SELECT id FROM Episode WHERE showId = s.showId
+            ORDER BY published DESC, id DESC LIMIT 1
+        )"""
+    )
+    abstract suspend fun latestFollowed(): List<Episode>
+
     @Upsert abstract suspend fun subscribe(v: Subscription)
 
     @Delete abstract suspend fun unsubscribe(v: Subscription)

@@ -3,18 +3,11 @@ package app.calmcast.ui
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
-import androidx.compose.foundation.shape.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.geometry.*
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.*
 import androidx.compose.ui.text.style.*
@@ -23,7 +16,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavHostController
 import app.calmcast.*
 import app.calmcast.data.*
-import coil.compose.SubcomposeAsyncImage
 import java.text.DateFormat
 import java.util.*
 import kotlinx.coroutines.flow.Flow
@@ -57,58 +49,6 @@ val themes =
         "Soft Slate",
         "Eye Comfort",
     )
-
-@Composable
-fun scheme(p: Map<String, String>): ColorScheme {
-    if (
-        p["Dynamic colour"] == "On" &&
-            android.os.Build.VERSION.SDK_INT >= 31 &&
-            p["High contrast"] != "On"
-    )
-        return dynamicDarkColorScheme(LocalContext.current)
-    val (bg, s, a) =
-        when (p["Theme"]) {
-            "Deep Charcoal" -> listOf(0xFF151515, 0xFF262627, 0xFFBABAC7)
-            "Midnight OLED" -> listOf(0xFF000000, 0xFF14181E, 0xFF9EBFDC)
-            "Forest Calm" -> listOf(0xFF0D1914, 0xFF1A2A22, 0xFF9AC5A3)
-            "Warm Sepia" -> listOf(0xFF211A16, 0xFF352B24, 0xFFE1BA90)
-            "Soft Slate" -> listOf(0xFF171E2A, 0xFF253143, 0xFFA6C6DC)
-            "Eye Comfort" -> listOf(0xFF1D1B17, 0xFF2A2820, 0xFFCABA99)
-            else -> listOf(0xFF101619, 0xFF1B2428, 0xFF8CB3A5)
-        }
-    val high = p["High contrast"] == "On"
-    val ink =
-        if (high) Color.White
-        else if (p["Theme"] in listOf("Warm Sepia", "Eye Comfort")) Color(0xFFE3D9C5)
-        else Color(0xFFD1D8D6)
-    val muted =
-        if (high) Color(0xFFEAEAEA)
-        else if (p["Theme"] in listOf("Warm Sepia", "Eye Comfort")) Color(0xFFBFB6AA)
-        else Color(0xFFA3B0AE)
-    val base = Color(bg)
-    val panel = Color(s)
-    return darkColorScheme(
-        primary = Color(a),
-        secondary = Color(0xFFA8BDB2),
-        onPrimary = Color(0xFF10221D),
-        primaryContainer = Color(a).copy(alpha = .19f).compositeOver(base),
-        onPrimaryContainer = ink,
-        background = base,
-        onBackground = ink,
-        surface = base,
-        surfaceContainerLowest = base,
-        surfaceContainerLow = lerp(base, panel, .48f),
-        surfaceContainer = panel,
-        surfaceContainerHigh = lerp(panel, ink, .06f),
-        surfaceContainerHighest = lerp(panel, ink, .12f),
-        onSurface = ink,
-        surfaceVariant = panel,
-        onSurfaceVariant = muted,
-        error = Color(0xFFC78C8C),
-        outlineVariant = lerp(panel, muted, .17f),
-        outline = muted,
-    )
-}
 
 fun String.initials() =
     split(" ").filter { it.isNotBlank() }.take(2).joinToString("") { it.take(1) }.uppercase()
@@ -152,38 +92,13 @@ fun Action(
     onClick: () -> Unit,
 ) {
     IconButton(onClick, enabled = enabled, modifier = Modifier.size(48.dp)) {
-        Icon(icon, label, tint = if (enabled) tint else colors.outlineVariant)
+        Glyph(icon, label, if (enabled) tint else colors.onSurface.copy(alpha = Finish.disabled))
     }
 }
 
 @Composable
 fun PlayButton(playing: Boolean = false, large: Boolean = false, click: () -> Unit) {
-    FilledIconButton(onClick = click, modifier = Modifier.size(if (large) 74.dp else 50.dp)) {
-        Icon(
-            if (playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
-            if (playing) "Pause" else "Play",
-            Modifier.size(if (large) 40.dp else 29.dp),
-        )
-    }
-}
-
-@Composable
-fun Art(url: String, name: String, size: Dp = 64.dp) {
-    val box =
-        Modifier.size(size)
-            .clip(RoundedCornerShape(if (size > 110.dp) 14.dp else 9.dp))
-            .background(colors.primaryContainer)
-    SubcomposeAsyncImage(
-        url,
-        null,
-        box,
-        contentScale = ContentScale.Crop,
-        error = {
-            Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text(name.initials(), color = colors.primary, style = style.titleMedium)
-            }
-        },
-    )
+    TransportButton(playing, large, click)
 }
 
 @Composable
@@ -213,7 +128,7 @@ fun Section(title: String, onClick: (() -> Unit)? = null) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Text(title, Modifier.weight(1f), style = style.titleLarge, fontWeight = FontWeight.Medium)
-        if (onClick != null) Icon(Icons.Rounded.ChevronRight, "See all", tint = colors.primary)
+        if (onClick != null) Icon(Symbols.ChevronRight, "See all", tint = colors.primary)
     }
 }
 
@@ -224,7 +139,7 @@ fun Heading(title: String, back: Boolean = false, actions: @Composable RowScope.
         Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 18.dp).heightIn(min = 48.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (back) Action(Icons.Rounded.ArrowBack, "Back") { nav.popBackStack() }
+        if (back) Action(Symbols.ArrowBack, "Back") { nav.popBackStack() }
         Text(
             title,
             Modifier.weight(1f),
@@ -253,7 +168,7 @@ fun ItemAction(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        if (icon != null) Icon(icon, null, Modifier.size(24.dp), tint = colors.primary)
+        if (icon != null) Icon(icon, null, Modifier.size(Finish.action), tint = colors.onSurfaceVariant)
         Column(Modifier.weight(1f)) {
             Text(label, style = style.bodyLarge)
             if (detail.isNotEmpty()) Small(detail, Modifier.padding(top = 4.dp), lines = 5)
@@ -267,7 +182,7 @@ fun ItemAction(
                 color = colors.primary,
                 modifier = Modifier.widthIn(max = 144.dp),
             )
-        Icon(Icons.Rounded.ChevronRight, null, Modifier.size(18.dp), tint = colors.outline)
+        Icon(Symbols.ChevronRight, null, Modifier.size(Finish.metadata), tint = colors.outline)
     }
 }
 
@@ -284,7 +199,7 @@ fun Choice(value: String, items: List<String>, select: (String) -> Unit) {
                 { Text(s) },
                 leadingIcon =
                     if (s == value) {
-                        { Icon(Icons.Rounded.Check, null, Modifier.size(16.dp)) }
+                        { Icon(Symbols.Check, null, Modifier.size(16.dp)) }
                     } else null,
             )
         }
@@ -314,7 +229,7 @@ fun EpisodeRow(e: Episode, extra: @Composable (RowScope.() -> Unit)? = null) {
             Small(e.info(), Modifier.padding(top = 3.dp), 1)
         }
         if (extra != null) extra()
-        else Action(Icons.Rounded.MoreHoriz, "Episode options") { show(e) }
+        else Action(Symbols.MoreHoriz, "Episode options") { show(e) }
     }
 }
 
@@ -331,7 +246,7 @@ fun PodcastRow(p: Podcast) {
             Text(p.title, style = style.titleMedium)
             Small(p.publisher, Modifier.padding(top = 5.dp))
         }
-        Icon(Icons.Rounded.ChevronRight, null, tint = colors.outline)
+        Icon(Symbols.ChevronRight, null, tint = colors.outline)
     }
 }
 

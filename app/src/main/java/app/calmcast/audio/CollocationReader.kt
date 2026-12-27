@@ -4,6 +4,11 @@ import app.calmcast.data.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 
+const val PHRASE_STATEMENT = "Phrase & statement"
+const val READ_FORMAT = "Words Reading format"
+private const val LISTENING_GAP_MS = 2_000L
+private const val PAIR_RESUME = "ps:"
+
 enum class Phase {
     Coaching,
     Responding,
@@ -35,6 +40,7 @@ data class Narration(
     val training: PracticeMode = PracticeMode.Listening,
     val speed: Float = .85f,
     val sleepUntil: Long = 0L,
+    val paired: Boolean = true,
 ) {
     val item
         get() = list.getOrNull(index)
@@ -53,8 +59,11 @@ data class Narration(
                     Phase.Repeating,
                 )
 
+    fun line(word: Collocation, second: Boolean): String =
+        if (second) word.example else word.phrase
+
     val text
-        get() = if (example) item?.example else item?.phrase
+        get() = item?.let { line(it, example) }
 }
 
 data class SpeechOptions(
@@ -63,7 +72,7 @@ data class SpeechOptions(
     val pitch: Float = 1f,
     val phraseGap: Long = 1500,
     val sentenceGap: Long = 2000,
-    val mode: String = "Both",
+    val mode: String = PHRASE_STATEMENT,
     val repeats: Int = 1,
     val loop: String = "Off",
     val minutes: Int = 0,
@@ -79,7 +88,7 @@ data class SpeechOptions(
                 value("Pitch")?.toFloatOrNull() ?: 1f,
                 value("Phrase pause")?.toFloatOrNull()?.let { (it * 1000).toLong() } ?: 1500L,
                 value("Example pause")?.toFloatOrNull()?.let { (it * 1000).toLong() } ?: 2000L,
-                value("Read") ?: "Both",
+                p[READ_FORMAT] ?: PHRASE_STATEMENT,
                 when (val n = value("Repetitions")) {
                     "Unlimited" -> 0
                     else -> n?.toIntOrNull() ?: 1
@@ -133,6 +142,7 @@ internal class CollocationReader(
     private val own: () -> Unit,
     private val save: (WordResume) -> Unit,
     private val heard: (Collocation) -> Unit,
+    private val waitForResponse: suspend (Long) -> Unit = { delay(it) },
 ) : CollocationPlaybackController {
     private var n: Narration
         get() = state.value
@@ -140,7 +150,7 @@ internal class CollocationReader(
             state.value = value
         }
 
-    private var options = SpeechOptions()
+    private var options = SpeechOptions.from(emptyMap())
     private var serial = 0L
     private var initSerial = 0L
     private var wait: Job? = null
@@ -155,6 +165,8 @@ internal class CollocationReader(
     private val coach
         get() = options.coach
 
+    private val paired get() = options.mode == PHRASE_STATEMENT
+    private var lastLineMs = 0L
     private var remaining = 0L
     private var deadline = 0L
     private var sampleState: Narration? = null
@@ -165,9 +177,10 @@ internal class CollocationReader(
         n =
             n.copy(
                 round = round,
-                stage = coach.first(round),
+                stage = if (paired) Stage.Phrase else coach.first(round),
+                paired = paired,
                 training = coach.mode,
-                example = coach.content(round) == Stage.Sentence,
+                example = !paired && coach.content(round) == Stage.Sentence,
                 highlight = null,
             )
     }
@@ -185,6 +198,13 @@ internal class CollocationReader(
                 highlight = null,
             )
         line()
+    }
+
+    private fun responseLength(): Long =
+        if (coach.allowsResponse) coach.interval(lastLineMs) else LISTENING_GAP_MS
+
+    private fun pairPause() {
+        silence(if (n.example) Stage.Response else Stage.Gap, remaining)
     }
 
     private fun silence(stage: Stage, millis: Long) {
@@ -207,12 +227,13 @@ internal class CollocationReader(
                 highlight = null,
             )
         checkpoint()
-        if (!manual)
-            wait =
-                scope.launch {
-                    delay(millis)
-                    proceed()
-                }
+        if (!manual) {
+            val token = serial
+            wait = scope.launch {
+                waitForResponse(millis)
+                if (serial == token && n.active && n.stage == stage) proceed()
+            }
+        }
     }
 
     override fun proceed() {
@@ -278,6 +299,38 @@ internal class CollocationReader(
 
     override fun restore(rows: List<Collocation>, saved: WordResume) {
         if (saved.offset !in rows.indices) return
+        if (paired) {
+            // Restart legacy conversation checkpoints at the phrase of the same entry.
+            if (!saved.practice.startsWith(PAIR_RESUME)) {
+                play(rows, saved.offset, cycle = saved.cycle)
+                return
+            }
+            pause()
+            resetSession()
+            lastHeard = null
+            resetRound(saved.round.takeIf { it in coach.rounds } ?: coach.rounds.first())
+            val stage = when (saved.stage) {
+                Stage.Gap.name -> if (coach.respondAfterPair) Stage.Sentence else Stage.Gap
+                Stage.Sentence.name -> Stage.Sentence
+                Stage.Response.name -> Stage.Response
+                Stage.Cue.name -> when {
+                    !saved.example && coach.respondAfterPair -> Stage.Sentence
+                    coach.allowsResponse && coach.cues -> Stage.Cue
+                    saved.example -> Stage.Response
+                    else -> Stage.Gap
+                }
+                else -> Stage.Phrase
+            }
+            // A manual turn is -1. A timed turn may have up to 120 seconds left.
+            remaining = saved.remaining.coerceIn(-1L, 120_000L)
+            if (!coach.allowsResponse) remaining = remaining.coerceIn(0L, LISTENING_GAP_MS)
+            else if (remaining == -1L && coach.response != "Manual continue") remaining = responseLength()
+            n = n.copy(list = rows, index = saved.offset, cycle = saved.cycle, stage = stage,
+                example = stage == Stage.Sentence || stage == Stage.Response ||
+                    (stage == Stage.Cue && saved.example), phase = Phase.Paused)
+            resume()
+            return
+        }
         if (saved.practice != coach.mode.title || !coach.enabled || saved.round !in coach.rounds) {
             play(rows, saved.offset, saved.example, saved.cycle)
             return
@@ -294,6 +347,7 @@ internal class CollocationReader(
                 cycle = saved.cycle,
                 round = saved.round,
                 stage = Stage.entries.find { it.name == saved.stage } ?: coach.first(saved.round),
+                paired = false,
                 training = coach.mode,
                 phase = Phase.Paused,
             )
@@ -304,6 +358,7 @@ internal class CollocationReader(
         pause()
         if (n.item == null) n = n.copy(list = listOf(word), phase = Phase.Paused)
         sampleState = n
+        if (paired) n = n.copy(paired = true, example = false, stage = Stage.Phrase)
         sample = true
         resume()
     }
@@ -311,6 +366,49 @@ internal class CollocationReader(
     fun configure(value: SpeechOptions) {
         val old = options
         options = value
+        if (old.minutes != value.minutes || old.limit != value.limit) resetSession()
+        if (n.item != null && !sample && (paired || n.paired)) {
+            val changed = n.paired != paired
+            val active = n.active
+            val speaking = n.stage !in listOf(Stage.Gap, Stage.Response)
+            // A phrase-only turn can still be active when switching from Listen and Repeat.
+            if (!changed && paired && coach.respondAfterPair && !n.example &&
+                (n.stage == Stage.Gap || n.stage == Stage.Cue)) {
+                val shouldPlay = active || n.phase == Phase.Waiting
+                pause()
+                resetRound(n.round.takeIf { it in coach.rounds } ?: coach.rounds.first())
+                n = n.copy(stage = Stage.Sentence, example = true, phase = Phase.Paused)
+                if (shouldPlay) resume() else checkpoint()
+                return
+            }
+            val timingChanged = old.coach.response != coach.response ||
+                old.coach.custom != coach.custom || old.coach.allowsResponse != coach.allowsResponse
+            if (!changed && paired && (n.stage == Stage.Cue || !speaking) && timingChanged) {
+                remaining = responseLength()
+                if (!speaking && (active || n.phase == Phase.Waiting)) {
+                    if (!active) since = clock()
+                    invalidate()
+                    n = n.copy(training = coach.mode,
+                        round = n.round.takeIf { it in coach.rounds } ?: coach.rounds.first())
+                    if (!active && remaining >= 0) {
+                        n = n.copy(phase = Phase.Preparing)
+                        own()
+                    }
+                    pairPause()
+                    return
+                }
+            }
+            val restart = changed || (speaking && (
+                old.rate != value.rate || old.pitch != value.pitch || old.voice != value.voice ||
+                    old.coach.pace != coach.pace || old.coach.mode != coach.mode ||
+                    n.round !in coach.rounds))
+            if (restart) pause()
+            if (changed) resetRound()
+            else n = n.copy(training = coach.mode,
+                round = n.round.takeIf { it in coach.rounds } ?: coach.rounds.first())
+            if (restart && active) resume()
+            return
+        }
         if (old.coach != value.coach && n.item != null && !sample) {
             val active = n.active
             val restart = old.coach.mode != coach.mode || n.round !in coach.rounds
@@ -329,7 +427,6 @@ internal class CollocationReader(
                 return
             }
         }
-        if (old.minutes != value.minutes || old.limit != value.limit) resetSession()
         if (
             n.active &&
                 !n.checking &&
@@ -367,7 +464,7 @@ internal class CollocationReader(
                     round = n.round,
                     stage = n.stage.name,
                     remaining = remaining,
-                    practice = n.training.title,
+                    practice = if (n.paired) PAIR_RESUME + n.training.title else n.training.title,
                 )
             )
     }
@@ -411,7 +508,8 @@ internal class CollocationReader(
                 phase = Phase.Paused,
             )
         resetRound()
-        if (!coach.enabled) n = n.copy(example = example)
+        if (paired && example) n = n.copy(stage = Stage.Sentence, example = true)
+        else if (!paired && !coach.enabled) n = n.copy(example = example)
         resume()
     }
 
@@ -434,9 +532,14 @@ internal class CollocationReader(
             prepare()
             return
         }
-        val chosen =
+        val primary =
             if (options.voice.isEmpty()) n.voices.firstOrNull { !it.network }
             else n.voices.find { it.id == options.voice }
+        // Never opt into a network voice for the second speaker. Retry with the primary.
+        val chosen = if (paired && n.stage == Stage.Sentence && attempt == 0 && primary != null) {
+            val local = n.voices.filter { !it.network && it.id != primary.id }
+            local.firstOrNull { it.locale == primary.locale } ?: local.firstOrNull() ?: primary
+        } else primary
         if (chosen == null) {
             fail("Choose an available English voice or install one for offline listening.")
             return
@@ -445,14 +548,14 @@ internal class CollocationReader(
             fail("Audio is busy. Tap play to try again.")
             return
         }
-        val guided = coach.enabled && !sample
-        if (guided && n.stage in listOf(Stage.Gap, Stage.Response)) {
+        val guided = coach.enabled && !sample && !paired
+        if (!sample && (paired || guided) && n.stage in listOf(Stage.Gap, Stage.Response)) {
             silence(n.stage, remaining)
             return
         }
-        val cue = guided && n.stage in listOf(Stage.Intro, Stage.Cue)
+        val cue = !sample && (n.stage == Stage.Cue || (guided && n.stage == Stage.Intro))
         val example =
-            if (guided) n.example
+            if (paired || guided) n.example
             else
                 when (options.mode) {
                     "Phrase only" -> false
@@ -462,7 +565,7 @@ internal class CollocationReader(
         val speed =
             when {
                 cue -> .95f
-                guided -> coach.speed(n.round)
+                guided || (paired && coach.enabled) -> coach.speed(n.round)
                 else -> options.rate
             }
         n = n.copy(phase = Phase.Preparing, example = example, highlight = null, speed = speed)
@@ -489,6 +592,21 @@ internal class CollocationReader(
             }
             if (sample) {
                 pause()
+                return
+            }
+            if (paired) {
+                if (cue) {
+                    pairPause()
+                } else if (!example && coach.respondAfterPair) {
+                    // Start the statement only after the phrase has finished speaking.
+                    go(Stage.Sentence)
+                } else {
+                    // Measure only the completed line. The learner gets the entire interval
+                    // after any optional spoken prompt, even when the voice is slow.
+                    lastLineMs = startedAt?.let { (clock() - it).coerceAtLeast(0L) } ?: 0L
+                    remaining = responseLength()
+                    if (coach.allowsResponse && coach.cues) go(Stage.Cue) else pairPause()
+                }
                 return
             }
             if (guided) {
@@ -587,6 +705,7 @@ internal class CollocationReader(
                 example = false,
                 cycle = if (repeat) n.cycle + 1 else 1,
             )
+        // Repetitions, loops and the next entry always start at the first enabled round.
         resetRound()
         if (end || timed) {
             sleep(0)

@@ -45,7 +45,7 @@ fun AmbientListening() {
             }
         }
     }
-    OutlinedButton({
+    SecondaryButton({
         if (active) active = false
         else {
             vm.sound.service?.reader?.pause()

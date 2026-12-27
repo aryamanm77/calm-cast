@@ -343,7 +343,7 @@ class ListeningService : MediaSessionService() {
             try {
                 sound.narration
                     .distinctUntilChangedBy {
-                        Triple(it.item?.id, it.phase, it.index to it.list.size)
+                        Triple(it.item?.id, it.phase to it.round, it.index to it.list.size)
                     }
                     .collect { n ->
                         if (n.active) wake.acquire(180000L) else if (wake.isHeld) wake.release()

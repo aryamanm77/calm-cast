@@ -3,13 +3,10 @@ package app.calmcast.ui
 import android.content.Intent
 import android.os.SystemClock
 import android.speech.tts.TextToSpeech
-import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -45,18 +42,18 @@ internal fun WordMini() {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Icon(Icons.Rounded.Headphones, null, tint = colors.primary)
+        Icon(Symbols.Headphones, null, tint = colors.primary)
         Column(Modifier.weight(1f)) {
             Text(item.phrase, maxLines = 1, overflow = TextOverflow.Ellipsis)
             Small(if (n.problem == null) "Collocation" else "Check voice settings", lines = 1)
         }
         Action(
-            if (n.active) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+            if (n.active) Symbols.Pause else Symbols.PlayArrow,
             if (n.active) "Pause narration" else "Play narration",
         ) {
             vm.controlWords { toggle() }
         }
-        Action(Icons.Rounded.SkipNext, "Next collocation", n.index < n.list.lastIndex) {
+        Action(Symbols.SkipNext, "Next collocation", n.index < n.list.lastIndex) {
             vm.controlWords { skip(1) }
         }
     }
@@ -70,6 +67,7 @@ internal fun WordDetail(word: Collocation, dismiss: () -> Unit, start: () -> Uni
     val links =
         watch(dao, emptyList()) { dao.memberships() }.filter { it.entry == word.id }.map { it.name }
     var new by rememberSaveable { mutableStateOf(false) }
+    val paired = (Pref.current[READ_FORMAT] ?: PHRASE_STATEMENT) == PHRASE_STATEMENT
     CalmSheet("Phrase options", dismiss) {
         Small(word.category, color = colors.primary)
         Text(
@@ -78,7 +76,7 @@ internal fun WordDetail(word: Collocation, dismiss: () -> Unit, start: () -> Uni
             modifier = Modifier.padding(vertical = 10.dp),
         )
         Text(word.example, style = style.bodyLarge)
-        Button(
+        PrimaryButton(
             {
                 dismiss()
                 start()
@@ -87,7 +85,7 @@ internal fun WordDetail(word: Collocation, dismiss: () -> Unit, start: () -> Uni
         ) {
             Text("Play from here")
         }
-        ItemAction("Repeat this phrase & example", Icons.Rounded.RepeatOne) {
+        ItemAction(if (paired) "Repeat both lines" else "Repeat this phrase & example", Symbols.RepeatOne) {
             vm.set("Words Repeat", "One")
             dismiss()
             start()
@@ -103,9 +101,9 @@ internal fun WordDetail(word: Collocation, dismiss: () -> Unit, start: () -> Uni
             ItemAction(
                 label,
                 when (key) {
-                    FAV -> Icons.Rounded.FavoriteBorder
-                    MARK -> Icons.Rounded.Bookmark
-                    else -> Icons.Rounded.QueueMusic
+                    FAV -> Symbols.FavoriteBorder
+                    MARK -> Symbols.Bookmark
+                    else -> Symbols.QueueMusic
                 },
             ) {
                 vm.launch { dao.toggle(word.id, key) }
@@ -117,25 +115,31 @@ internal fun WordDetail(word: Collocation, dismiss: () -> Unit, start: () -> Uni
             .forEach { list ->
                 ItemAction(
                     list.name,
-                    if (list.name in links) Icons.Rounded.Check else Icons.Rounded.Add,
+                    if (list.name in links) Symbols.Check else Symbols.Add,
                 ) {
                     vm.launch { dao.toggle(word.id, list.name) }
                 }
             }
-        ItemAction("New collection", Icons.Rounded.CreateNewFolder) { new = true }
+        ItemAction("New collection", Symbols.CreateNewFolder) { new = true }
     }
     if (new) NewCollection(lists, word.id) { new = false }
 }
 
 @Composable
-private fun SpokenLine(n: Narration, example: Boolean, word: Collocation, focus: Boolean) {
+private fun SpokenLine(
+    n: Narration,
+    example: Boolean,
+    word: Collocation,
+    focus: Boolean,
+) {
     val p = Pref.current
     val vm = VM.current
     val current = word.id == n.item?.id && n.example == example
     val active = current && n.phase != Phase.Preparing && n.phase != Phase.Error
-    val content = if (example) word.example else word.phrase
+    val content = n.line(word, example)
     val mark = n.highlight?.takeIf { active && it.last < content.length }
-    val font = (p["Words Font"]?.toIntOrNull() ?: 24) + (if (!example || focus) 5 else 0)
+    val font = (p["Words Font"]?.toIntOrNull() ?: 24) +
+        (if (focus || !example) 5 else 0)
     val spacing = p["Words Spacing"]?.toFloatOrNull() ?: 1.45f
     val line = buildAnnotatedString {
         append(content)
@@ -150,26 +154,25 @@ private fun SpokenLine(n: Narration, example: Boolean, word: Collocation, focus:
         if (mark != null)
             addStyle(
                 SpanStyle(
-                    color = colors.onPrimary,
-                    background = colors.primary,
-                    fontWeight = FontWeight.SemiBold,
+                    color = colors.onPrimaryContainer,
+                    background = colors.primaryContainer,
+                    textDecoration = TextDecoration.Underline,
                 ),
                 mark.first,
                 mark.last + 1,
             )
     }
-    val tint by
-        animateColorAsState(
-            if (active) colors.primary
-            else if (current) colors.onSurface else colors.onSurfaceVariant,
-            animationSpec = tween(if (p["Reduced motion"] == "On") 0 else 160),
-            label = "Spoken line",
-        )
+    val tint = tone(when {
+        active && (n.phase == Phase.Responding || n.phase == Phase.Waiting) -> colors.onSurface
+        active -> colors.primary
+        current -> colors.onSurface
+        else -> colors.onSurfaceVariant
+    })
     Text(
         line,
         Modifier.fillMaxWidth().clickable(
             enabled = word.id == n.item?.id,
-            onClickLabel = if (example) "Repeat sentence" else "Repeat phrase",
+            onClickLabel = if (example) "Play statement" else "Play phrase",
         ) {
             vm.controlWords { repeatLine(example) }
         },
@@ -177,7 +180,11 @@ private fun SpokenLine(n: Narration, example: Boolean, word: Collocation, focus:
         fontSize = font.sp,
         lineHeight = (font * spacing).sp,
         fontWeight = if (active) FontWeight.Medium else FontWeight.Normal,
-        textAlign = if (p["Words Alignment"] == "Left") TextAlign.Start else TextAlign.Center,
+        textAlign = when (p["Words Alignment"]) {
+            "Left" -> TextAlign.Start
+            "Center" -> TextAlign.Center
+            else -> TextAlign.Center
+        },
     )
 }
 
@@ -215,7 +222,7 @@ private fun ColumnScope.WordLines(n: Narration, view: String) {
                 when (view) {
                     "Audio only" -> {
                         Icon(
-                            Icons.Rounded.Headphones,
+                            Symbols.Headphones,
                             null,
                             Modifier.size(58.dp),
                             tint = colors.primary,
@@ -230,7 +237,7 @@ private fun ColumnScope.WordLines(n: Narration, view: String) {
                     else -> {
                         if (Pref.current["Sentence context"] == "On")
                             n.list.getOrNull(n.index - 1)?.let {
-                                Small(it.example, Modifier.padding(bottom = 20.dp), lines = 6)
+                                Small(n.line(it, true), Modifier.padding(bottom = 20.dp), lines = 6)
                             }
                         SpokenLine(n, false, word, false)
                         HorizontalDivider(
@@ -240,7 +247,7 @@ private fun ColumnScope.WordLines(n: Narration, view: String) {
                         SpokenLine(n, true, word, false)
                         if (Pref.current["Sentence context"] == "On")
                             n.list.getOrNull(n.index + 1)?.let {
-                                Small(it.example, Modifier.padding(top = 20.dp), lines = 6)
+                                Small(n.line(it, true), Modifier.padding(top = 20.dp), lines = 6)
                             }
                     }
                 }
@@ -276,18 +283,11 @@ fun WordPlayer() {
     val quiet = p["Distraction-free view"] == "On"
     Box(Modifier.fillMaxSize()) {
         if (p["Studio"] in listOf("Warm studio", "Still studio")) {
-            val light =
-                if (p["Studio"] == "Warm studio" && p["Reduced motion"] != "On" && n.active) {
-                    val ambience = rememberInfiniteTransition(label = "Studio lighting")
-                    ambience
-                        .animateFloat(
-                            .93f,
-                            1f,
-                            infiniteRepeatable(tween(9000), RepeatMode.Reverse),
-                            label = "Lamp",
-                        )
-                        .value
-                } else 1f
+            val warm = p["Studio"] == "Warm studio"
+            val light by animateFloatAsState(
+                if (warm && !n.active) .93f else 1f,
+                tween(motion(Finish.artwork)), label = "Studio light",
+            )
             Image(
                 painterResource(app.calmcast.R.drawable.studio),
                 null,
@@ -297,7 +297,7 @@ fun WordPlayer() {
             Box(
                 Modifier.fillMaxSize()
                     .background(
-                        Color.Black.copy(
+                        Color(0xFF080C0A).copy(
                             alpha =
                                 if (p["High contrast"] == "On") .9f
                                 else (p["Studio dim"]?.toFloatOrNull() ?: 65f) / 100f
@@ -310,7 +310,7 @@ fun WordPlayer() {
                 Modifier.fillMaxWidth().heightIn(min = 64.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Action(Icons.Rounded.KeyboardArrowDown, "Minimise player") { nav.popBackStack() }
+                Action(Symbols.KeyboardArrowDown, "Minimise player") { nav.popBackStack() }
                 Column(Modifier.weight(1f).padding(horizontal = 6.dp)) {
                     Text(
                         "Collocation",
@@ -321,15 +321,15 @@ fun WordPlayer() {
                     Small(word.category, lines = 1)
                 }
                 Action(
-                    if (fav) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
+                    if (fav) Symbols.Favorite else Symbols.FavoriteBorder,
                     if (fav) "Remove from favourites" else "Add to favourites",
                     tint = if (fav) colors.primary else colors.onSurface,
                 ) {
                     vm.launch { vm.words.dao.toggle(word.id, FAV) }
                 }
                 if (quiet)
-                    Action(Icons.Rounded.Tune, "Listening preferences") { panel = "Listening" }
-                Action(Icons.Rounded.MoreVert, "Phrase options") { panel = "Detail" }
+                    Action(Symbols.Tune, "Listening preferences") { panel = "Listening" }
+                Action(Symbols.MoreVert, "Phrase options") { panel = "Detail" }
             }
             if (training) {
                 HorizontalDivider(color = colors.outlineVariant)
@@ -338,31 +338,28 @@ fun WordPlayer() {
             val error = n.problem
             if (error != null) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                    Text(word.phrase, style = style.headlineSmall)
-                    Text(word.example, Modifier.padding(vertical = 12.dp))
+                    Text(n.line(word, false), style = style.headlineSmall)
+                    Text(n.line(word, true), Modifier.padding(vertical = 12.dp))
                     Text(error, color = colors.onSurfaceVariant)
-                    Button({ panel = "Voice" }, Modifier.padding(top = 14.dp)) {
+                    PrimaryButton({ panel = "Voice" }, Modifier.padding(top = 14.dp)) {
                         Text("Voice settings")
                     }
                 }
             } else WordLines(n, view)
-            if (n.phase == Phase.Preparing || n.phase == Phase.Finished)
-                Small(
-                    if (n.phase == Phase.Preparing) "Preparing voice…" else "End of group",
-                    Modifier.align(Alignment.CenterHorizontally),
-                )
+            if (n.phase == Phase.Finished)
+                Small("End of group", Modifier.align(Alignment.CenterHorizontally))
             Row(
                 Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceEvenly,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Action(Icons.Rounded.Replay, "Replay entry") {
+                Action(Symbols.Replay, "Replay entry") {
                     control {
                         skip(0)
                         if (!n.active) toggle()
                     }
                 }
-                Action(Icons.Rounded.SkipPrevious, "Previous collocation", n.index > 0) {
+                Action(Symbols.SkipPrevious, "Previous collocation", n.index > 0) {
                     control { if (training) previousPractice() else skip(-1) }
                 }
                 PlayButton(
@@ -375,10 +372,10 @@ fun WordPlayer() {
                 ) {
                     control { toggle() }
                 }
-                Action(Icons.Rounded.SkipNext, "Next collocation", n.index < n.list.lastIndex) {
+                Action(Symbols.SkipNext, "Next collocation", n.index < n.list.lastIndex) {
                     control { skip(1) }
                 }
-                Action(Icons.Rounded.QueueMusic, "Open queue") { nav.browse("list:" + QUEUE) }
+                Action(Symbols.QueueMusic, "Open queue") { nav.browse("list:" + QUEUE) }
             }
             if (!quiet)
                 Row(
@@ -397,22 +394,22 @@ fun WordPlayer() {
                         )
                     }
                     Action(
-                        Icons.Rounded.Subtitles,
+                        if (view == "Audio only") Symbols.SubtitlesOff else Symbols.SubtitlesSelected,
                         if (view == "Audio only") "Show subtitles" else "Hide subtitles",
                         tint = if (view == "Audio only") colors.outline else colors.primary,
                     ) {
                         vm.set("Words Subtitles", if (view == "Audio only") "On" else "Off")
                         if (p["Words View"] == "Audio only") vm.set("Words View", "Standard")
                     }
-                    Action(Icons.Rounded.Headphones, "Voice") { panel = "Voice" }
+                    Action(Symbols.Headphones, "Voice") { panel = "Voice" }
                     Action(
-                        Icons.Rounded.Timer,
+                        if (n.sleepUntil != 0L) Symbols.TimerSelected else Symbols.Timer,
                         "Sleep timer",
                         tint = if (n.sleepUntil != 0L) colors.primary else colors.onSurface,
                     ) {
                         panel = "Timer"
                     }
-                    Action(Icons.Rounded.Tune, "Listening preferences") { panel = "Listening" }
+                    Action(Symbols.Tune, "Listening preferences") { panel = "Listening" }
                 }
         }
     }
@@ -459,7 +456,7 @@ internal fun WordSettings(initial: String, dismiss: () -> Unit) {
                                 (if (Coaching.from(p).enabled) p["Practice speed"] ?: "By round"
                                 else p["Words Speed"] ?: "0.85")
                         )
-                            Icons.Rounded.Check
+                            Symbols.Check
                         else null,
                     ) {
                         vm.set(
@@ -497,7 +494,7 @@ internal fun WordSettings(initial: String, dismiss: () -> Unit) {
                 minutes.forEach { v ->
                     ItemAction(
                         if (v == "Unlimited") "Turn off" else v + " minutes",
-                        Icons.Rounded.Timer,
+                        Symbols.Timer,
                     ) {
                         vm.controlWords { sleep(v.toIntOrNull() ?: 0) }
                         dismiss()
@@ -505,14 +502,14 @@ internal fun WordSettings(initial: String, dismiss: () -> Unit) {
                 }
             }
             else -> {
-                ItemAction(SHADOW, Icons.Rounded.GraphicEq) { panel = SHADOW }
-                ItemAction("Voice", Icons.Rounded.Headphones) { panel = "Voice" }
-                ItemAction("Speed", Icons.Rounded.GraphicEq, (p["Words Speed"] ?: "0.85") + "×") {
+                ItemAction(SHADOW, Symbols.GraphicEq) { panel = SHADOW }
+                ItemAction("Voice", Symbols.Headphones) { panel = "Voice" }
+                ItemAction("Speed", Symbols.GraphicEq, (p["Words Speed"] ?: "0.85") + "×") {
                     panel = "Speed"
                 }
-                ItemAction("Sessions & sleep", Icons.Rounded.Timer) { panel = "Timer" }
+                ItemAction("Sessions & sleep", Symbols.Timer) { panel = "Timer" }
                 if (n.item != null)
-                    ItemAction("Shuffle remaining entries", Icons.Rounded.QueueMusic) {
+                    ItemAction("Shuffle remaining entries", Symbols.Shuffle) {
                         vm.controlWords { shuffle() }
                         dismiss()
                     }
@@ -524,9 +521,9 @@ internal fun WordSettings(initial: String, dismiss: () -> Unit) {
                     "Repetitions",
                 )
                 Pick(
-                    "Words Read",
-                    listOf("Both", "Phrase only", "Example only"),
-                    "Both",
+                    READ_FORMAT,
+                    listOf(PHRASE_STATEMENT, "Both", "Phrase only", "Example only"),
+                    PHRASE_STATEMENT,
                     "Read aloud",
                 )
                 val gaps = listOf("0", "0.5", "1", "1.5", "2", "3", "4", "5", "8", "10")
@@ -588,7 +585,7 @@ private fun Voices(n: Narration) {
         Text(
             "No installed English voice found. Install voice data or select an available network voice."
         )
-    ItemAction("Android voice settings", Icons.Rounded.Tune) {
+    ItemAction("Android voice settings", Symbols.Tune) {
         val opened =
             listOf(
                     Intent("com.android.settings.TTS_SETTINGS"),
@@ -598,12 +595,12 @@ private fun Voices(n: Narration) {
                 .any { runCatching { context.startActivity(it) }.isSuccess }
         if (!opened) vm.message("Open Android settings and search for Text-to-speech.")
     }
-    ItemAction("Check voices again", Icons.Rounded.Refresh) { vm.controlWords { prepare(true) } }
+    ItemAction("Check voices again", Symbols.Refresh) { vm.controlWords { prepare(true) } }
     val sample = n.item ?: index?.rows?.firstOrNull()
     if (sample != null && selected != null) {
         Text(sample.phrase, style = style.titleMedium)
         Text(sample.example, style = style.bodyMedium)
-        OutlinedButton(
+        SecondaryButton(
             { vm.controlWords { if (n.active) pause() else preview(sample) } },
             Modifier.padding(vertical = 8.dp).heightIn(min = 48.dp),
         ) {

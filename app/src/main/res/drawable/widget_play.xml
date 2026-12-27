@@ -1,3 +1,5 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-<path android:pathData="M7,5 Q7,3 9,4 L20,10.5 Q22.5,12 20,13.5 L9,20 Q7,21 7,19Z" android:fillColor="#17243A" android:fillAlpha="1"/>
+<!-- Google Material Symbols Rounded, Apache 2.0. Converted to VectorDrawable. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="960" android:viewportHeight="960">
+    <path android:fillColor="#101713" android:pathData="M318 688V272Q318 255 331 243Q343 231 359 231Q365 231 370 233Q376 234 381 237L709 445Q718 451 722 460Q727 470 727 480Q727 490 722 500Q718 509 709 515L381 723Q376 726 370 727Q365 729 359 729Q343 729 331 717Q318 705 318 688ZM401 347 609 480 401 613ZM401 613 609 480 401 347Z"/>
 </vector>

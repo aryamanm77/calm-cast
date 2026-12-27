@@ -6,8 +6,6 @@ import android.view.Window
 import androidx.compose.foundation.*
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -55,7 +53,7 @@ fun CalmSheet(
     action: (@Composable () -> Unit)? = null,
     content: @Composable ColumnScope.() -> Unit,
 ) {
-    val scrim = BottomSheetDefaults.ScrimColor
+    val scrim = colors.scrim.copy(alpha = .52f)
     val barColor = scrim.compositeOver(colors.background)
     val dark = darkIcons(barColor)
     ModalBottomSheet(
@@ -74,9 +72,10 @@ fun CalmSheet(
                 isAppearanceLightStatusBars = dark,
                 isAppearanceLightNavigationBars = dark,
             ),
+        shape = Finish.sheet,
         containerColor = colors.surfaceContainer,
         scrimColor = scrim,
-        dragHandle = { BottomSheetDefaults.DragHandle(Modifier.testTag("Sheet handle")) },
+        dragHandle = { BottomSheetDefaults.DragHandle(Modifier.testTag("Sheet handle"), color = colors.outline) },
     ) {
         OverlayBars(barColor)
         Row(
@@ -84,7 +83,7 @@ fun CalmSheet(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (onBack != null)
-                Action(Icons.Rounded.ArrowBack, "Back to player options", onClick = onBack)
+                Action(Symbols.ArrowBack, "Back to player options", onClick = onBack)
             Text(
                 title,
                 Modifier.weight(1f).padding(start = 6.dp).semantics { heading() },
@@ -93,7 +92,7 @@ fun CalmSheet(
                 overflow = TextOverflow.Ellipsis,
             )
             action?.invoke()
-            Action(Icons.Rounded.Close, closeLabel, onClick = onDismiss)
+            Action(Symbols.Close, closeLabel, onClick = onDismiss)
         }
         HorizontalDivider(
             Modifier.padding(horizontal = 22.dp, vertical = 6.dp),
@@ -141,8 +140,8 @@ fun CalmDialog(
                 val compact = maxHeight < 280.dp * LocalDensity.current.fontScale
                 Surface(
                     Modifier.widthIn(max = 560.dp).fillMaxWidth().testTag("Dialog card"),
-                    shape = AlertDialogDefaults.shape,
-                    color = AlertDialogDefaults.containerColor,
+                    shape = Finish.dialog,
+                    color = colors.surfaceContainerHigh,
                 ) {
                     // When the keyboard or large type leaves little height, allow the actions
                     // to scroll into view too, rather than squeezing the input to zero height.

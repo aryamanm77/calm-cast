@@ -43,6 +43,12 @@ data class Coaching(
                 else -> listOf(1)
             }
 
+    val respondAfterPair: Boolean
+        get() = mode == PracticeMode.Guided || mode == PracticeMode.Continuous
+
+    val allowsResponse: Boolean
+        get() = enabled && mode != PracticeMode.Together
+
     fun speed(round: Int) = pace ?: listOf(.75f, 1f, 1.1f)[round]
 
     fun first(round: Int): Stage =
@@ -82,7 +88,8 @@ data class Coaching(
             val rounds = (0..2).filter { p["Round $it"] != "Off" }
             return Coaching(
                 PracticeMode.entries.find { it.title == p["Practice mode"] }
-                    ?: PracticeMode.Listening,
+                    ?: if ((p[READ_FORMAT] ?: PHRASE_STATEMENT) == PHRASE_STATEMENT) PracticeMode.Guided
+                    else PracticeMode.Listening,
                 rounds,
                 p["Spoken guidance"] != "Off",
                 p["Response time"] ?: "Automatic",

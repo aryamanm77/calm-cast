@@ -16,7 +16,7 @@ class ShadowingTest {
  private var now=10000L
  private val reader=CollocationReader(state,voice,CoroutineScope(Dispatchers.Unconfined+SupervisorJob()),{now},{},{saved.add(it)},{})
  private fun choose(coach:Coaching){
- reader.configure(SpeechOptions(coach=coach,phraseGap=0,sentenceGap=0))
+ reader.configure(SpeechOptions(mode="Both",coach=coach,phraseGap=0,sentenceGap=0))
  }
  private fun speak(text:String,duration:Long=4000){
  assertEquals(text,voice.spoken.last())
@@ -84,7 +84,7 @@ class ShadowingTest {
  }
  @Test fun roundSelectionAndReplay(){
  choose(Coaching(PracticeMode.Continuous,listOf(0,2),false))
- reader.play(rows,989)
+ reader.play(rows,rows.lastIndex)
  reader.skipRound()
  assertEquals(2,state.value.round)
  reader.repeatLine(false)
@@ -105,8 +105,10 @@ class ShadowingTest {
  reader.play(rows)
  speak(rows[0].example)
  assertEquals(Phase.Responding,state.value.phase)
- withTimeout(5000){while(state.value.index==0)delay(25)}
- assertEquals(rows[1].example,voice.spoken.last())
+ // The reader advances the index before dispatching the next speech request.
+ withTimeout(5000){while(voice.spoken.size < 2)delay(25)}
+ assertEquals(1,state.value.index)
+ assertEquals(listOf(rows[0].example,rows[1].example),voice.spoken)
  reader.close()
  }
  @Test fun responseChoicesAndCacheLimits(){

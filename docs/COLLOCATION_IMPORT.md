@@ -1,31 +1,32 @@
 # Collocation import audit
 
-Version 1 · 990 distinct IDs · 98 categories · 990 exact round trips.
+1,000 distinct IDs · 99 categories · 100 per verb · 1,000 phrases and statements
 
-All verb, category, ID, phrase and example fields are nonempty. Every ID matches its expected position.
+Each statement has at most eight words. Each phrase and statement is unique.
 
-TSV SHA-256 `1182561b207a98aea5d479e5aa68a8bd16492de13d085f1585ec83b921493ba3`
+v1.tsv SHA-256 `2bd0cde9ce2c8d12ae04071449785fb646a349fbad2cf9564700caef91403b8b`
 
-JSON SHA-256 `737b7bd85ad71b13015fdc30ca296145d29ff2cf94cf17d46b62d3138ade29e5`
+v1.json SHA-256 `ddf44d79e896b718c34e212ae485b98869ae4cf5608cf11353ace2b71edaa671`
 
-## MAKE · 90
+## MAKE · 100
 
 - MAKE + Decisions and Plans · 10
 - MAKE + Communication Expressions · 20
 - MAKE + Money and Business · 10
 - MAKE + Creation and Production · 10
-- MAKE + Relationships · 10
+- MAKE + Everyday Opportunities · 10
 - MAKE + Effort and Achievement · 10
 - MAKE + Changes and Actions · 10
 - MAKE + Phrasal Verbs and Idioms · 10
+- MAKE + Everyday Expressions · 10
 
 ## DO · 100
 
 - DO + Work and Chores · 10
 - DO + Body, Health, and Care · 10
 - DO + Specific Tasks · 10
-- DO + Good, Bad, and Evaluation · 10
-- DO + Vague Actions · 10
+- DO + Positive Actions · 10
+- DO + Everyday Habits · 10
 - DO + Phrasal Verbs · 10
 - DO + Business and Administration · 10
 - DO + Arts and Entertainment · 10
@@ -51,10 +52,10 @@ JSON SHA-256 `737b7bd85ad71b13015fdc30ca296145d29ff2cf94cf17d46b62d3138ade29e5`
 - HAVE + Events and Experiences · 10
 - HAVE + Communication · 10
 - HAVE + Thoughts and Ideas · 10
-- HAVE + Problems and Issues · 10
-- HAVE + Health and Body · 10
+- HAVE + Everyday Essentials · 10
+- HAVE + Health and Rest · 10
 - HAVE + Emotions and States · 10
-- HAVE + Personal Life and Relationships · 10
+- HAVE + Purpose and Direction · 10
 - HAVE + Time and Effort · 10
 - HAVE + Idioms and Expressions · 10
 
@@ -75,12 +76,12 @@ JSON SHA-256 `737b7bd85ad71b13015fdc30ca296145d29ff2cf94cf17d46b62d3138ade29e5`
 
 - GET + Adjectives (Changes of State) · 10
 - GET + Comparatives (Gradual Changes) · 10
-- GET + Relationships · 10
+- GET + Learning and Participation · 10
 - GET + Receive and Obtain · 10
 - GET + Communication and Feedback · 10
 - GET + Travel and Movement (Informal Arrive) · 10
 - GET + Past Participle (Passive Actions) · 10
-- GET + Negative States · 10
+- GET + Daily Activities · 10
 - GET + Idioms and Expressions 1 · 10
 - GET + Idioms and Expressions 2 · 10
 
@@ -94,7 +95,7 @@ JSON SHA-256 `737b7bd85ad71b13015fdc30ca296145d29ff2cf94cf17d46b62d3138ade29e5`
 - PUT IN + Professional Actions · 10
 - PUT + Order and Arrangement · 10
 - PUT + Communication · 10
-- PUT + Life, Law, and Danger · 10
+- PUT + Practical Activities · 10
 - PUT + Idioms and Phrasal Verbs · 10
 
 ## SET · 100
@@ -102,7 +103,7 @@ JSON SHA-256 `737b7bd85ad71b13015fdc30ca296145d29ff2cf94cf17d46b62d3138ade29e5`
 - SET + Time and Limits · 10
 - SET + Goals and Standards · 10
 - SET + Fix and Arrange · 10
-- SET + Fire and Destruction · 10
+- SET + Motivation and Change · 10
 - SET + Movement and Start · 10
 - SET + Abstract Conditions (Adjectives) · 10
 - SET + Mind and Abstract Concepts · 10
@@ -114,10 +115,10 @@ JSON SHA-256 `737b7bd85ad71b13015fdc30ca296145d29ff2cf94cf17d46b62d3138ade29e5`
 
 - GO TO + Places and Destinations · 10
 - GO + Activities (V-ing) · 10
-- GO + Changes of State (Usually Negative) · 10
-- GO + Colors and Conditions · 10
+- GO + Everyday Outings · 10
+- GO + Places and Activities · 10
 - GO + Phrasal Directions · 10
-- GO + Business and Status · 10
+- GO + Work and Leisure · 10
 - GO + Transportation and Travel · 10
 - GO + Time and Events · 10
 - GO + Idioms 1 · 10
@@ -132,6 +133,6 @@ JSON SHA-256 `737b7bd85ad71b13015fdc30ca296145d29ff2cf94cf17d46b62d3138ade29e5`
 - COME + Events and Attendance · 10
 - COME + Time and Order · 10
 - COME + From and With · 10
-- COME + Money, Business, and Pressure · 10
+- COME + Shopping and Work · 10
 - COME + Idioms 1 · 10
 - COME + Idioms 2 · 10

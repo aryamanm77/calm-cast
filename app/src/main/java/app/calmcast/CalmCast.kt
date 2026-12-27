@@ -1,5 +1,7 @@
 package app.calmcast
 
+import app.calmcast.audio.PHRASE_STATEMENT
+import app.calmcast.audio.READ_FORMAT
 import android.app.Application
 import android.content.Context
 import androidx.datastore.preferences.core.*
@@ -22,7 +24,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import okhttp3.OkHttpClient
 
-private val Context.settings by preferencesDataStore("calmcast")
+internal val Context.settings by preferencesDataStore("calmcast")
 
 @Singleton
 class Preferences @Inject constructor(@ApplicationContext val context: Context) {
@@ -30,7 +32,14 @@ class Preferences @Inject constructor(@ApplicationContext val context: Context) 
     val values =
         store.data
             .catch { if (it is IOException) emit(emptyPreferences()) else throw it }
-            .map { p -> p.asMap().entries.associate { it.key.name to it.value.toString() } }
+            .map { p ->
+                p.asMap().entries.associate { (key, value) ->
+                    val text = value.toString()
+                    key.name to if (key.name == READ_FORMAT &&
+                        (text == "Question & answer" || text == "Statement & question")
+                    ) PHRASE_STATEMENT else text
+                }
+            }
 
     suspend fun set(key: String, value: String) {
         store.edit { it[stringPreferencesKey(key)] = value }
@@ -72,6 +81,7 @@ object Providers {
 
 @HiltAndroidApp
 class CalmCast : Application(), ImageLoaderFactory, Configuration.Provider {
+    internal val launcherIcons by lazy { LauncherIcons(this) }
     override val workManagerConfiguration: Configuration by lazy { Configuration.Builder().build() }
     @Inject lateinit var sound: app.calmcast.audio.Sound
     @Inject lateinit var catalog: Catalog
@@ -82,6 +92,8 @@ class CalmCast : Application(), ImageLoaderFactory, Configuration.Provider {
     override fun onCreate() {
         super.onCreate()
         val work = WorkManager.getInstance(this)
+        Alerts.register(this)
+        DailyIconWorker.schedule(work)
         work.enqueueUniquePeriodicWork(
             "feeds",
             ExistingPeriodicWorkPolicy.KEEP,
@@ -98,7 +110,7 @@ class CalmCast : Application(), ImageLoaderFactory, Configuration.Provider {
 
 class Refresh(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
     override suspend fun doWork() =
-        if ((applicationContext as CalmCast).catalog.refresh() || runAttemptCount >= 3)
+        if ((applicationContext as CalmCast).refreshWithAlerts() || runAttemptCount >= 3)
             Result.success()
         else Result.retry()
 }

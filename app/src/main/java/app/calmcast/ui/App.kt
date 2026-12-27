@@ -7,8 +7,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
@@ -23,11 +21,11 @@ import app.calmcast.data.*
 
 val tabs =
     listOf(
-        "Home" to Icons.Rounded.Home,
-        "Explore" to Icons.Rounded.Explore,
-        "Collocation" to Icons.Rounded.Headphones,
-        "Library" to Icons.Rounded.LibraryMusic,
-        "Settings" to Icons.Rounded.Tune,
+        "Home" to Symbols.Home,
+        "Explore" to Symbols.Explore,
+        "Collocation" to Symbols.Headphones,
+        "Library" to Symbols.LibraryMusic,
+        "Settings" to Symbols.Tune,
     )
 
 @Composable
@@ -41,7 +39,7 @@ fun CalmApp(vm: ListeningModel) {
     var episode by remember { mutableStateOf<Episode?>(null) }
     val density = LocalDensity.current
     val scale = prefs["Text scale"]?.toFloatOrNull() ?: 1f
-    val ms = if (prefs["Reduced motion"] == "On") 0 else 170
+    val ms = if (prefs["Reduced motion"] == "On") 0 else Finish.screen
     val view = LocalView.current
     val window = androidx.activity.compose.LocalActivity.current?.window ?: return
     DisposableEffect(route, prefs["Keep awake"], prefs["Dimming"]) {
@@ -61,7 +59,7 @@ fun CalmApp(vm: ListeningModel) {
         Sheet provides { episode = it },
         LocalDensity provides Density(density.density, density.fontScale * scale),
     ) {
-        MaterialTheme(colorScheme = scheme(prefs)) {
+        MaterialTheme(colorScheme = scheme(prefs), typography = Finish.typography, shapes = Finish.shapes) {
             val start = remember { if (prefs["Welcome"] == "Done") "Home" else "welcome" }
             val full = route in listOf("welcome", "player", "breathing", "transcript", "wordPlayer")
             LaunchedEffect(vm, prefs["Welcome"]) {
@@ -69,6 +67,13 @@ fun CalmApp(vm: ListeningModel) {
                     for (destination in vm.widgetRoutes) {
                         episode = null
                         nav.go(destination.route)
+                    }
+                }
+            }
+            LaunchedEffect(vm, prefs["Welcome"]) {
+                if (prefs["Welcome"] == "Done") {
+                    for (id in vm.alertEpisodes) {
+                        vm.dao.episode(id)?.let { episode = it }
                     }
                 }
             }
@@ -100,11 +105,19 @@ fun CalmApp(vm: ListeningModel) {
                                     LocalDensity.current.fontScale > 1.15f && width < 500 ||
                                         width < 310
                                 tabs.forEach { (name, icon) ->
-                                    NavigationBarItem(
-                                        selected =
+                                    val selected =
                                             route == name ||
                                                 (name == "Collocation" &&
-                                                    route?.startsWith("words/") == true),
+                                                    route?.startsWith("words/") == true)
+                                    val symbol = when (name) {
+                                        "Home" -> Symbols.HomeSelected
+                                        "Explore" -> Symbols.ExploreSelected
+                                        "Library" -> Symbols.LibraryMusicSelected
+                                        "Collocation" -> Symbols.HeadphonesSelected
+                                        else -> Symbols.TuneSelected
+                                    }
+                                    NavigationBarItem(
+                                        selected = selected,
                                         onClick = {
                                             nav.navigate(name) {
                                                 popUpTo("Home") { saveState = true }
@@ -112,7 +125,10 @@ fun CalmApp(vm: ListeningModel) {
                                                 restoreState = true
                                             }
                                         },
-                                        icon = { Icon(icon, if (compact) name else null) },
+                                        icon = {
+                                            Glyph(if (selected) symbol else icon,
+                                                if (compact) name else null, LocalContentColor.current)
+                                        },
                                         label =
                                             if (compact) null
                                             else
@@ -130,6 +146,8 @@ fun CalmApp(vm: ListeningModel) {
                                             NavigationBarItemDefaults.colors(
                                                 selectedIconColor = colors.primary,
                                                 indicatorColor = colors.primaryContainer,
+                                                unselectedIconColor = colors.onSurfaceVariant,
+                                                unselectedTextColor = colors.onSurfaceVariant,
                                                 selectedTextColor = colors.primary,
                                             ),
                                     )
@@ -189,8 +207,11 @@ fun MiniPlayer() {
     val nav = Nav.current
     val n by vm.sound.now.collectAsStateWithLifecycle()
     val e = n.episode ?: return
+    val palette = coverTone(e.art)
+    val base = colors.surfaceContainerHigh
+    val panel = tone(lerp(base, palette?.color ?: base, .13f), Finish.artwork)
     Column(
-        Modifier.fillMaxWidth().background(colors.surfaceContainerHigh).clickable {
+        Modifier.fillMaxWidth().background(panel).clickable {
             nav.go("player")
         }
     ) {
@@ -199,7 +220,7 @@ fun MiniPlayer() {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Art(e.art, e.show, 44.dp)
+            Art(e.art, e.show, 44.dp, palette)
             Column(Modifier.weight(1f)) {
                 Text(
                     e.title,
@@ -210,7 +231,7 @@ fun MiniPlayer() {
                 Small(if (n.error != null) "Tap to retry" else e.show, Modifier.padding(top = 4.dp), lines = 1)
             }
             Action(
-                if (n.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                if (n.playing) Symbols.Pause else Symbols.PlayArrow,
                 if (n.playing) "Pause" else "Play",
             ) {
                 vm.sound.toggle()
@@ -220,6 +241,8 @@ fun MiniPlayer() {
             progress = { if (n.total > 0) n.position.toFloat() / n.total else 0f },
             modifier = Modifier.fillMaxWidth().height(2.dp),
             trackColor = colors.outlineVariant,
+            gapSize = 0.dp,
+            drawStopIndicator = {},
         )
     }
 }
@@ -246,7 +269,7 @@ fun Welcome() {
                 tint = colors.primary,
             )
             Text("CalmCast", style = style.titleLarge, modifier = Modifier.weight(1f))
-            OutlinedButton({ done() }) { Text("Skip") }
+            SecondaryButton({ done() }) { Text("Skip") }
         }
         Spacer(Modifier.height(30.dp))
         Text("Listen naturally.\nLearn effortlessly.", style = style.headlineLarge)
@@ -255,7 +278,7 @@ fun Welcome() {
             Modifier.padding(vertical = 14.dp),
             color = colors.onSurfaceVariant,
         )
-        Button({ done() }, Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
+        PrimaryButton({ done() }, Modifier.fillMaxWidth().heightIn(min = 54.dp)) {
             Text("Start listening")
         }
         Section("Your English level")
@@ -270,7 +293,7 @@ fun Welcome() {
         Section("Subtitles")
         Choice(p["Subtitles"] ?: "On", listOf("On", "Off")) { vm.set("Subtitles", it) }
         Spacer(Modifier.height(20.dp))
-        Button({ done() }, Modifier.fillMaxWidth()) { Text("Continue") }
+        PrimaryButton({ done() }, Modifier.fillMaxWidth()) { Text("Continue") }
     }
 }
 

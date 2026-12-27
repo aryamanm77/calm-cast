@@ -1,1320 +1,1320 @@
+# Positive everyday English · 1,000 entries
 
-# COMPLETE EMBEDDED DATASET — 990 entries
-
-Format: ID<TAB>PHRASE<TAB>EXAMPLE
-
+ID, phrase, statement (tab separated)
 
 ## MAKE
 
-
 ### MAKE + Decisions and Plans
 
-make-001	make a choice	You have to make a choice between the two job offers.
-make-002	make a decision	We need to make a decision today before the deadline.
-make-003	make a plan	Let’s make a plan for the upcoming holiday weekend.
-make-004	make an arrangement	I will make an arrangement with the caterer for the party.
-make-005	make an appointment	I need to make an appointment with my dentist.
-make-006	make up your mind	You need to make up your mind about which car to buy.
-make-007	make a resolution	I always make a resolution to exercise more in January.
-make-008	make a list	Before going to the supermarket, I always make a list.
-make-009	make a schedule	The manager will make a schedule for next week’s shifts.
-make-010	make a strategy	Our team needs to make a strategy to win the next match.
+make-001	make a choice	I can make a choice today.
+make-002	make a decision	We will make a decision.
+make-003	make a plan	We made a plan for Saturday.
+make-004	make an arrangement	I made an arrangement for delivery.
+make-005	make an appointment	I made an appointment online.
+make-006	make up your mind	I made up my mind this morning.
+make-007	make a resolution	I made a resolution to walk daily.
+make-008	make a list	I make a list before shopping.
+make-009	make a schedule	I make a schedule for the week.
+make-010	make a study plan	I made a study plan for English.
 
 ### MAKE + Communication Expressions
 
-make-011	make a phone call	Excuse me, I need to step outside and make a phone call.
-make-012	make a speech	The best man will make a speech at the wedding reception.
-make-013	make a joke	He tried to make a joke, but nobody laughed.
-make-014	make a comment	Would anyone like to make a comment on this presentation?
-make-015	make a remark	She made a rude remark about his new haircut.
-make-016	make a point	You make a good point about the risks involved.
-make-017	make a suggestion	Can I make a suggestion regarding the design layout?
-make-018	make a promise	Never make a promise that you cannot keep.
-make-019	make an excuse	He is always making excuses for being late to class.
-make-020	make an apology	The company had to make a public apology for the error.
-make-021	make a complaint	I would like to make a complaint about the terrible service.
-make-022	make a statement	The politician will make a statement to the press later.
-make-023	make an observation	The scientist made an interesting observation during the test.
-make-024	make a prediction	It is difficult to make a prediction about the stock market.
-make-025	make a confession	The suspect finally decided to make a confession.
-make-026	make a demand	The workers made a demand for higher wages.
-make-027	make a claim	You can make a claim on your insurance for the damage.
-make-028	make a threat	The criminal made a threat against the witness.
-make-029	make a plea	The family made an emotional plea for the safe return of their dog.
-make-030	make an inquiry	I called the hotel to make an inquiry about room rates.
+make-011	make a phone call	I can make a phone call now.
+make-012	make a speech	I made a short speech at work.
+make-013	make a joke	I make a joke to ease tension.
+make-014	make a comment	You can make a comment during class.
+make-015	make a kind remark	She made a kind remark about lunch.
+make-016	make a point	I can make a point about fairness.
+make-017	make a suggestion	We will make a suggestion at work.
+make-018	make a promise	I made a promise to exercise daily.
+make-019	make a reservation	I made a reservation for lunch.
+make-020	make a toast	We made a toast to our success.
+make-021	make a suggestion for dinner	I made a suggestion for dinner.
+make-022	make a statement	Bright colors make a statement.
+make-023	make an observation	I made an observation during my walk.
+make-024	make a prediction	I made a prediction about the game.
+make-025	make a recommendation	I can make a recommendation for breakfast.
+make-026	make a quick call	I will make a quick call outside.
+make-027	make a good start	We made a good start today.
+make-028	make a serious effort	I will make a serious effort to improve.
+make-029	make a small donation	I made a small donation online.
+make-030	make an inquiry	I made an inquiry about opening hours.
 
 ### MAKE + Money and Business
 
-make-031	make money	Many people start businesses hoping to make money quickly.
-make-032	make a profit	The company didn’t make a profit in its first year.
-make-033	make a loss	Unfortunately, we made a loss on the sale of the house.
-make-034	make a fortune	He made a fortune investing in technology stocks early on.
-make-035	make a living	It can be difficult for artists to make a living.
-make-036	make an investment	They decided to make a long-term investment in real estate.
-make-037	make a deal	We managed to make a deal with the new suppliers.
-make-038	make a bid	They plan to make a bid for the construction contract.
-make-039	make an offer	I’m going to make an offer on that house tomorrow.
-make-040	make a sale	The salesman was thrilled to make a huge sale today.
+make-031	make money	I can make money from my skills.
+make-032	make a profit	We can make a profit selling books.
+make-033	make a budget	I made a budget for groceries.
+make-034	make a little extra	I make a little extra by baking.
+make-035	make a living	I make a living teaching music.
+make-036	make an investment	I will make an investment in education.
+make-037	make a deal	We will make a deal with suppliers.
+make-038	make a bid	I made a bid on a bicycle.
+make-039	make an offer	I made an offer for the desk.
+make-040	make a sale	I can make a sale online.
 
 ### MAKE + Creation and Production
 
-make-041	make dinner	I’m going to make dinner for the whole family tonight.
-make-042	make a cake	She made a beautiful chocolate cake for his birthday.
-make-043	make tea	Would you like me to make some tea?
-make-044	make coffee	I usually make coffee first thing in the morning.
-make-045	make breakfast	He woke up early to make breakfast for his wife.
-make-046	make lunch	Let’s make lunch together before we go to the park.
-make-047	make a meal	It takes time to make a healthy meal from scratch.
-make-048	make a mess	The kids made a huge mess in the living room.
-make-049	make noise	Please try not to make noise while the baby is sleeping.
-make-050	make a fire	We gathered wood to make a fire at the campsite.
+make-041	make dinner	I will make dinner tonight.
+make-042	make a cake	I made a cake for the picnic.
+make-043	make tea	I make tea every morning.
+make-044	make coffee	I made fresh coffee for everyone.
+make-045	make breakfast	I make breakfast before work.
+make-046	make lunch	I made lunch with fresh vegetables.
+make-047	make a meal	We can make a meal from leftovers.
+make-048	make a sandwich	I made a sandwich for lunch.
+make-049	make a smoothie	I make a smoothie after my walk.
+make-050	make a cup of tea	I made a cup of tea.
 
-### MAKE + Relationships
+### MAKE + Everyday Opportunities
 
-make-051	make friends	It is easy to make friends when you join a club.
-make-052	make an enemy	Be careful not to make an enemy of the boss.
-make-053	make an impression	Dress well if you want to make a good impression at the interview.
-make-054	make peace	The two countries finally signed a treaty to make peace.
-make-055	make love	The romantic couple made love under the stars.
-make-056	make fun of	It’s cruel to make fun of people for how they look.
-make-057	make up (reconcile)	After a big argument, they finally hugged and made up.
-make-058	make a pass at	He got slapped after trying to make a pass at her.
-make-059	make a contact	Conferences are a great place to make professional contacts.
-make-060	make an acquaintance	I made a new acquaintance at the networking event.
+make-051	make a fresh start	Each morning offers a fresh start.
+make-052	make a positive impact	I can make a positive impact through teaching.
+make-053	make a good impression	A smile makes a good impression.
+make-054	make time for myself	I make time for myself every evening.
+make-055	make a career change	I will make a career change this year.
+make-056	make learning fun	I make learning fun through games.
+make-057	make up a story	I made up a story on the bus.
+make-058	make a living wage	I earn enough to live comfortably.
+make-059	make a new recipe	I tried making a new recipe today.
+make-060	make a habit of reading	I made a habit of reading daily.
 
 ### MAKE + Effort and Achievement
 
-make-061	make an effort	You will succeed if you make an effort to study every day.
-make-062	make an attempt	He made a brave attempt to rescue the cat from the tree.
-make-063	make progress	She is making excellent progress in her English lessons.
-make-064	make sure	Please make sure you lock the door when you leave.
-make-065	make time	Even when busy, you should make time for your hobbies.
-make-066	make sense	This complicated instruction manual doesn’t make any sense.
-make-067	make a difference	Volunteering at the shelter can really make a difference.
-make-068	make a mistake	Don’t worry, everyone makes mistakes when learning a language.
-make-069	make an exception	We usually don’t allow pets, but we will make an exception.
-make-070	make a discovery	The scientists made a groundbreaking discovery in the lab.
+make-061	make an effort	I will make an effort every day.
+make-062	make an attempt	We will make an attempt at climbing.
+make-063	make progress	I make progress through practice.
+make-064	make sure	I make sure the door is locked.
+make-065	make time	I will make time for reading.
+make-066	make sense	Your directions make sense to me.
+make-067	make a difference	I can make a difference by volunteering.
+make-068	make a correction	I made a small correction in my notes.
+make-069	make an exception	We will make an exception for beginners.
+make-070	make a discovery	I made a discovery at the market.
 
 ### MAKE + Changes and Actions
 
-make-071	make a change	It’s time to make a positive change in your lifestyle.
-make-072	make an adjustment	You might need to make an adjustment to the steering wheel.
-make-073	make an alteration	The tailor had to make an alteration to the wedding dress.
-make-074	make a modification	They made a slight modification to the original software code.
-make-075	make an improvement	The new manager made a massive improvement to the workflow.
-make-076	make room	Can you move your bag to make room for me on the sofa?
-make-077	make space	We need to throw out old boxes to make space in the garage.
-make-078	make way	The crowd stepped back to make way for the ambulance.
-make-079	make a bed	I always make my bed as soon as I wake up.
-make-080	make tracks	It’s getting late, so we should probably make tracks and head home.
+make-071	make a change	I will make a change in direction.
+make-072	make an adjustment	We will make an adjustment to our budget.
+make-073	make an alteration	I made an alteration to my shirt.
+make-074	make a copy	I made a copy of the receipt.
+make-075	make an improvement	We made an improvement to our kitchen.
+make-076	make room	We will make room for new ideas.
+make-077	make space	I will make space for quiet reflection.
+make-078	make way	Old habits can make way for better ones.
+make-079	make the bed	I make the bed every morning.
+make-080	make a shopping list	I made a shopping list on my phone.
 
 ### MAKE + Phrasal Verbs and Idioms
 
-make-081	make out	It was so dark I couldn’t make out the signs on the road.
-make-082	make off with	The thieves managed to make off with the diamonds.
-make-083	make for	When it started raining, we made for the nearest shelter.
-make-084	make do	We don’t have all the ingredients, so we’ll just have to make do.
-make-085	make it	If we run, we can still make it to the train station on time.
-make-086	make a run for it	When the alarm rang, the robbers made a run for it.
-make-087	make someone’s day	Getting those flowers really made her day.
-make-088	make ends meet	With inflation rising, it’s hard for families to make ends meet.
-make-089	make the most of	You only have one week in Paris, so make the most of it.
-make-090	make a scene	Please don’t yell in the restaurant and make a scene.
+make-081	make a stop	We made a stop for coffee.
+make-082	make good use of	I will make good use of feedback.
+make-083	make for	Good notes can make for easier revision.
+make-084	make do	We can make do with one bag.
+make-085	make it	I can make it by six.
+make-086	make a start	We will make a start on our project.
+make-087	make someone’s day	A kind word can make someone’s day.
+make-088	make savings	I make savings by buying in bulk.
+make-089	make the most of	I will make the most of college.
+make-090	make a video	We made a video of our trip.
+
+### MAKE + Everyday Expressions
+
+make-091	make a request	I would like to make a request.
+make-092	make a wish	I made a wish on my birthday.
+make-093	make a booking	I made a booking for Sunday.
+make-094	make a payment	I made a payment by phone.
+make-095	make a purchase	I check prices before making a purchase.
+make-096	make a contribution	I can make a contribution through service.
+make-097	make a commitment	I will make a commitment to serve.
+make-098	make a connection	We can make a connection between ideas.
+make-099	make a comeback	Our team made a great comeback.
+make-100	make a move	It is time to make a move.
 
 ## DO
 
-
 ### DO + Work and Chores
 
-do-001	do work	I have a lot of work to do before the weekend.
-do-002	do homework	The students must do their homework after school.
-do-003	do housework	We share the chores and do housework together on Sundays.
-do-004	do chores	The kids get allowance if they do chores around the house.
-do-005	do the dishes	I will cook dinner if you agree to do the dishes.
-do-006	do the laundry	My basket is full, so I need to do the laundry tonight.
-do-007	do the ironing	He likes to watch television while he does the ironing.
-do-008	do the shopping	We usually do the grocery shopping on Saturday morning.
-do-009	do the cleaning	I hired a professional service to do the cleaning.
-do-010	do the cooking	In our family, my father does most of the cooking.
+do-001	do work	I do work that matters.
+do-002	do homework	I will do homework before dinner.
+do-003	do housework	I do housework before class.
+do-004	do chores	We do chores before school.
+do-005	do the dishes	I do the dishes after breakfast.
+do-006	do the laundry	I will do the laundry on Sundays.
+do-007	do the ironing	I do the ironing before work.
+do-008	do the shopping	I do the shopping on Fridays.
+do-009	do the cleaning	I do the cleaning before opening.
+do-010	do the cooking	I enjoy doing the cooking at home.
 
 ### DO + Body, Health, and Care
 
-do-011	do your hair	It takes her an hour to do her hair in the morning.
-do-012	do your nails	She went to the salon to do her nails for the party.
-do-013	do your makeup	She uses a small mirror on the train to do her makeup.
-do-014	do exercise	Doctors recommend you do exercise at least three times a week.
-do-015	do yoga	I like to do yoga to relax and improve my flexibility.
-do-016	do aerobics	The community center offers classes to do aerobics.
-do-017	do stretching	Make sure you do stretching before running a marathon.
-do-018	do a workout	He went to the gym to do a heavy workout.
-do-019	do some running	I’m going to do some running at the track tonight.
-do-020	do weights	If you want to build muscle, you need to do weights.
+do-011	do your hair	I do my hair before interviews.
+do-012	do your nails	I do my nails on weekends.
+do-013	do your makeup	I do my makeup in natural light.
+do-014	do daily exercise	I do daily exercise for better focus.
+do-015	do yoga	I can do yoga to improve focus.
+do-016	do aerobics	We will do aerobics for fitness.
+do-017	do some stretching	I do some stretching after waking up.
+do-018	do a workout	I will do a workout before breakfast.
+do-019	do some running	I do some running in the park.
+do-020	do strength training	I do strength training twice a week.
 
 ### DO + Specific Tasks
 
-do-021	do a favor	Could you do me a favor and lend me your pen?
-do-022	do a test	The doctor needs to do a blood test to check your health.
-do-023	do an exam	I have to do a final exam at the end of the semester.
-do-024	do a quiz	We will do a quick quiz to test your vocabulary.
-do-025	do research	Scientists do a lot of research before publishing a paper.
-do-026	do an interview	The manager will do an interview with the top candidate.
-do-027	do a course	I decided to do a cooking course in Italy this summer.
-do-028	do a translation	The app can do a quick translation of the text for you.
-do-029	do a calculation	Let me do a quick calculation to see how much it costs.
-do-030	do an experiment	We will do a chemistry experiment in the laboratory today.
+do-021	do a favor	I can do a favor for a classmate.
+do-022	do a test	We did a quick sound test.
+do-023	do well in an exam	I did well in my English exam.
+do-024	do a quiz	We can do a quiz for revision.
+do-025	do research	I do research on clean energy.
+do-026	do an interview	I will do an interview about volunteering.
+do-027	do a course	I can do a course in coding.
+do-028	do a translation	I will do a translation for charity.
+do-029	do a calculation	We can do a calculation before investing.
+do-030	do an experiment	We will do an experiment on memory.
 
-### DO + Good, Bad, and Evaluation
+### DO + Positive Actions
 
-do-031	do good	The charity organization works hard to do good in the world.
-do-032	do evil	Villains in movies always plot to do evil.
-do-033	do harm	Don’t touch that wild animal; it might do you harm.
-do-034	do damage	The hurricane is expected to do massive damage to the coast.
-do-035	do the right thing	It is difficult, but you must tell the truth and do the right thing.
-do-036	do wrong	He felt guilty because he knew he had done wrong.
-do-037	do a good job	The mechanic did a good job fixing my brakes.
-do-038	do a bad job	Whoever painted this room did a terribly bad job.
-do-039	do your best	Don’t worry about failing, just do your best on the test.
-do-040	do your worst	I’m not afraid of your threats; do your worst!
+do-031	do good	I can do good through service.
+do-032	do meaningful work	I will do meaningful work in education.
+do-033	do a good deed	I did a good deed today.
+do-034	do a little more	I can do a little more today.
+do-035	do the right thing	I will do the right thing.
+do-036	do well	I do well with a morning routine.
+do-037	do a good job	I can do a good job with practice.
+do-038	do a great job	You did a great job today.
+do-039	do your best	You can do your best every day.
+do-040	do better	I can do better with useful feedback.
 
-### DO + Vague Actions
+### DO + Everyday Habits
 
-do-041	do something	Don’t just stand there, do something to help!
-do-042	do nothing	I am so tired that I plan to do absolutely nothing all weekend.
-do-043	do anything	I would do anything to keep my family safe.
-do-044	do everything	The mother felt like she had to do everything by herself.
-do-045	do it all	She works, studies, and raises kids; I don’t know how she does it all.
-do-046	do your duty	As a citizen, it is important to vote and do your duty.
-do-047	do what it takes	Champions are willing to do what it takes to win.
-do-048	do a double take	When I saw the celebrity in the grocery store, I did a double take.
-do-049	do the math	If you do the math, renting is cheaper than buying right now.
-do-050	do the maximum	The engine will do the maximum speed on the straight track.
+do-041	do something	I will do something meaningful today.
+do-042	do something new	I did something new this weekend.
+do-043	do anything	I can do anything with enough practice.
+do-044	do one thing at a time	I do one thing at a time.
+do-045	do it all	We can do it all in stages.
+do-046	do your duty	You can do your duty with pride.
+do-047	do what it takes	I will do what it takes to qualify.
+do-048	do a quick check	I do a quick check before leaving.
+do-049	do the math	We will do the math before borrowing.
+do-050	do my share	I do my share of the work.
 
 ### DO + Phrasal Verbs
 
-do-051	do away with	The company decided to do away with the old dress code.
-do-052	do without	I forgot my umbrella, so I’ll just have to do without it.
-do-053	do up	It’s cold outside, so make sure you do up your coat.
-do-054	do over	This essay is terrible; you’ll have to do it over.
-do-055	do in	That ten-mile hike really did me in; I’m exhausted.
-do-056	do out of	The scammer tried to do the old lady out of her savings.
-do-057	do time	The criminal had to do time in a maximum-security prison.
-do-058	do the trick	This herbal tea should do the trick for your sore throat.
-do-059	do a runner	They ate the meal and then did a runner without paying.
-do-060	do a 180	His attitude did a 180 when he realized he was getting paid.
+do-051	do a little gardening	I do a little gardening after breakfast.
+do-052	do a few errands	I did a few errands this morning.
+do-053	do up a room	We did up the spare room.
+do-054	do a second draft	I finished my second draft early.
+do-055	do a quick tidy-up	I do a quick tidy-up after dinner.
+do-056	do a puzzle together	We did a puzzle together after dinner.
+do-057	do volunteer work	I do volunteer work on weekends.
+do-058	do the trick	Practice can do the trick.
+do-059	do a practice run	I will do a practice run before presenting.
+do-060	do a good turn	I did a good turn for someone.
 
 ### DO + Business and Administration
 
-do-061	do business	It has been a pleasure to do business with your company.
-do-062	do a report	I have to do a financial report for the board meeting.
-do-063	do paperwork	I spend more time doing paperwork than actually treating patients.
-do-064	do a project	The students are going to do a group project on climate change.
-do-065	do a job	He was hired to do a specific job, and he does it well.
-do-066	do an audit	The IRS will do an audit of the company’s taxes this year.
-do-067	do an appraisal	The bank will do an appraisal of the house before giving the loan.
-do-068	do a review	Management will do a review of employee performance next month.
-do-069	do an assessment	We need to do a risk assessment before starting construction.
-do-070	do an inspection	The health department will do an inspection of the restaurant.
+do-061	do business	I do business with local farmers.
+do-062	do a report	I did a report on local shops.
+do-063	do paperwork	I will do paperwork before training.
+do-064	do a project	We can do a project on recycling.
+do-065	do a job	I will do a job that helps others.
+do-066	do an audit	We will do an audit of expenses.
+do-067	do a price comparison	I did a price comparison online.
+do-068	do a review	I do a review every Friday.
+do-069	do a weekly review	I do a weekly review on Sundays.
+do-070	do an inspection	We did an inspection before buying.
 
 ### DO + Arts and Entertainment
 
-do-071	do a dance	The children will do a special dance for the festival.
-do-072	do a painting	She likes to sit by the lake and do a watercolor painting.
-do-073	do a drawing	Can you do a quick drawing to explain your idea?
-do-074	do a sketch	The artist did a sketch of the suspect for the police.
-do-075	do a crossword	My grandfather loves to do a crossword puzzle every morning.
-do-076	do a puzzle	On rainy days, we stay inside and do a jigsaw puzzle.
-do-077	do a trick	My dog can do a trick where he rolls over on command.
-do-078	do magic	The entertainer can do magic and make coins disappear.
-do-079	do a play	The local theater group will do a Shakespeare play this summer.
-do-080	do a performance	The band will do a live performance at the stadium.
+do-071	do a dance	I will do a dance for charity.
+do-072	do a painting	I can do a painting for school.
+do-073	do a drawing	I do a drawing from memory.
+do-074	do a sketch	I will do a sketch of my idea.
+do-075	do a crossword	I do a crossword to unwind.
+do-076	do a puzzle	We can do a puzzle for practice.
+do-077	do a trick	I can do a trick on stage.
+do-078	do magic	I do magic at school events.
+do-079	do a play	We will do a play about courage.
+do-080	do a solo performance	I will do a solo performance for charity.
 
 ### DO + Physical Actions
 
-do-081	do a search	I will do a quick search online to find the recipe.
-do-082	do a sweep	The security team will do a sweep of the building.
-do-083	do a lap	The swimmers had to do a warm-up lap around the pool.
-do-084	do a spin	The ice skater did a beautiful spin during her routine.
-do-085	do a turn	It is a tight road, so the truck struggled to do a turn.
-do-086	do a dive	He climbed to the high board to do a backward dive.
-do-087	do a flip	The gymnast can do a perfect back flip on the mat.
-do-088	do a jump	The horse managed to do a high jump over the fence.
-do-089	do a roll	In martial arts, you learn how to do a safety roll.
-do-090	do a sprint	At the end of the race, she had to do a final sprint.
+do-081	do a search	We will do a search for grants.
+do-082	do a sweep	We do a sweep for litter.
+do-083	do a lap	I will do a lap before training.
+do-084	do a spin	I can do a spin on skates.
+do-085	do a good stretch	I do a good stretch after walking.
+do-086	do a dive	I will do a dive during training.
+do-087	do a flip	I can do a flip with practice.
+do-088	do a jump	I will do a jump after warming up.
+do-089	do a roll	I do a roll during gymnastics.
+do-090	do a sprint	I will do a sprint after stretching.
 
 ### DO + Idiomatic Expressions
 
-do-091	do someone a solid	Can you do me a solid and pick me up from the airport?
-do-092	do the honors	Would you like to do the honors of cutting the ribbon?
-do-093	do a number on	That spicy food really did a number on my stomach.
-do-094	do someone dirt	He is angry because his business partner did him dirt.
-do-095	do someone proud	Your graduation speech really did your parents proud.
-do-096	do wonders	Drinking lots of water will do wonders for your skin.
-do-097	do credit to	Her excellent behavior does credit to her strict upbringing.
-do-098	do justice to	A simple photo cannot do justice to the beauty of the canyon.
-do-099	do the time	If you commit the crime, you have to be ready to do the time.
-do-100	do someone a good turn	It feels good to do someone a good turn without expecting a reward.
+do-091	do someone a solid	I can do a colleague a solid.
+do-092	do the honors	I will do the honors at graduation.
+do-093	do a little reading	I do a little reading before bed.
+do-094	do honest work	I will do honest work for fair pay.
+do-095	do someone proud	I can do my teachers proud.
+do-096	do wonders	Practice can do wonders for confidence.
+do-097	do a bit of cleaning	I did a bit of cleaning today.
+do-098	do justice to	We will do justice to the topic.
+do-099	do extra practice	I will do extra practice after class.
+do-100	do someone a good turn	I can do a classmate a good turn.
 
 ## TAKE
 
-
 ### TAKE + Time and Duration
 
-take-001	take time	Learning a new language will definitely take time.
-take-002	take a minute	Just take a minute to calm down before responding.
-take-003	take an hour	The drive to the airport will take an hour in this traffic.
-take-004	take a day	It will take a day for the paint to completely dry.
-take-005	take a week	The shipping company said it will take a week to arrive.
-take-006	take a while	Be patient; it might take a while for the computer to update.
-take-007	take forever	Waiting in line at the amusement park takes forever.
-take-008	take ages	I haven’t seen her in years; it feels like it takes ages to catch up.
-take-009	take your time	There is no rush, please take your time finishing the test.
-take-010	take a break	You look exhausted; you should take a break and drink some water.
+take-001	take time	Learning can take time and patience.
+take-002	take a minute	I take a minute to enjoy breakfast.
+take-003	take an hour	We will take an hour for planning.
+take-004	take a day off	I took a day off to relax.
+take-005	take a week off	We took a week off in May.
+take-006	take a while	Good bread takes a while to bake.
+take-007	take a few minutes	Breakfast takes a few minutes to prepare.
+take-008	take a shortcut	I take a shortcut through the park.
+take-009	take your time	You can take your time choosing work.
+take-010	take a break	I take a break between tasks.
 
 ### TAKE + Movement and Travel
 
-take-011	take a walk	Let’s take a walk through the park after dinner.
-take-012	take a step	The baby took a wobbly step toward his mother.
-take-013	take a stroll	We took a romantic stroll along the beach at sunset.
-take-014	take a hike	We decided to take a hike up the mountain trail on Saturday.
-take-015	take a trip	They are saving money to take a trip to Japan next year.
-take-016	take a tour	When you visit Rome, you must take a tour of the Colosseum.
-take-017	take a journey	The documentary follows the birds as they take a journey south.
-take-018	take a flight	I have to take a flight to London for a business conference.
-take-019	take a ride	Do you want to take a ride in my new sports car?
-take-020	take a drive	Sometimes I just like to take a drive out into the countryside.
+take-011	take a walk	I take a walk to think.
+take-012	take a step	I will take a step toward independence.
+take-013	take a stroll	We took a stroll after dinner.
+take-014	take a hike	We can take a hike for fitness.
+take-015	take a trip	We took a trip to the beach.
+take-016	take a tour	I took a tour of the museum.
+take-017	take a journey	I can take a journey of self-discovery.
+take-018	take a flight	I took a morning flight home.
+take-019	take a ride	We took a ride around town.
+take-020	take a drive	We took a drive along the coast.
 
 ### TAKE + Academic and Work Environments
 
-take-021	take a test	I am nervous because I have to take a driving test tomorrow.
-take-022	take an exam	University students have to take an exam at the end of the term.
-take-023	take a course	I want to take a course in graphic design to improve my skills.
-take-024	take a class	She decided to take a yoga class at the local community center.
-take-025	take a lesson	If you want to play guitar, you should take a lesson.
-take-026	take notes	Make sure you take notes during the professor’s lecture.
-take-027	take a roll call	The teacher will take a roll call before the field trip begins.
-take-028	take attendance	Every morning, the school requires teachers to take attendance.
-take-029	take a degree	He plans to take a degree in engineering at the university.
-take-030	take a subject	In high school, you have to take a subject like history or science.
+take-021	take a test	I will take a test in English.
+take-022	take an exam	We will take an exam in science.
+take-023	take a course	I can take a course in design.
+take-024	take a class	I take a class after work.
+take-025	take a lesson	I will take a lesson in leadership.
+take-026	take notes	I take notes during lectures.
+take-027	take roll	I take roll before training.
+take-028	take attendance	I will take attendance at workshops.
+take-029	take a degree	I will take a degree in education.
+take-030	take a subject	I will take a subject I enjoy.
 
 ### TAKE + Health and Body
 
-take-031	take a breath	Take a deep breath and try to relax your shoulders.
-take-032	take medicine	You need to take medicine to bring your fever down.
-take-033	take a pill	The doctor told him to take a pill every morning with breakfast.
-take-034	take a shower	I always take a shower after finishing a heavy workout.
-take-035	take a bath	She likes to take a hot bath with bubbles to relax at night.
-take-036	take a nap	The baby usually takes a nap in the early afternoon.
-take-037	take a rest	You have been working hard; go take a rest on the couch.
-take-038	take your temperature	The nurse will take your temperature before you see the doctor.
-take-039	take a pulse	The paramedic immediately took a pulse to see if he was alive.
-take-040	take blood	They had to take blood at the clinic to run the lab tests.
+take-031	take a breath	I take a breath before speaking.
+take-032	take a deep breath	I take a deep breath and smile.
+take-033	take a sip	I took a sip of warm tea.
+take-034	take a shower	I will take a shower after training.
+take-035	take a bath	I can take a bath to relax.
+take-036	take a nap	I take a nap between shifts.
+take-037	take a rest	We will take a rest after practice.
+take-038	take a quick look	I took a quick look outside.
+take-039	take a short walk	I take a short walk after lunch.
+take-040	take the stairs	I take the stairs every morning.
 
 ### TAKE + Control and Action
 
-take-041	take action	The government needs to take action on climate change immediately.
-take-042	take control	When the pilot felt sick, the co-pilot had to take control.
-take-043	take charge	Someone needs to take charge of organizing the charity event.
-take-044	take the lead	The runner managed to take the lead in the final lap.
-take-045	take responsibility	You must take responsibility for your own mistakes.
-take-046	take command	The general arrived to take command of the troops.
-take-047	take part	I am excited to take part in the upcoming marathon.
-take-048	take place	The Olympic Games will take place in Paris this year.
-take-049	take a stand	It is time to take a stand against bullying in our schools.
-take-050	take an interest	It’s nice to see him take an interest in reading books.
+take-041	take action	I will take action on my goals.
+take-042	take control	I can take control of my spending.
+take-043	take charge	We will take charge of recycling.
+take-044	take the lead	I will take the lead at work.
+take-045	take responsibility	I take responsibility for my work.
+take-046	take the bus	I take the bus to work.
+take-047	take part	I will take part in research.
+take-048	take place	Training can take place after work.
+take-049	take a seat outside	We took a seat outside.
+take-050	take an interest	I take an interest in science.
 
 ### TAKE + Communication
 
-take-051	take advice	You should take advice from people who have more experience.
-take-052	take a call	Excuse me, I have to step outside and take a call.
-take-053	take a message	He is not here right now; can I take a message?
-take-054	take a hint	I kept looking at my watch, but he just wouldn’t take a hint.
-take-055	take a joke	He got angry because he doesn’t know how to take a joke.
-take-056	take an order	The waiter will be right over to take your order.
-take-057	take a suggestion	I’m willing to take a suggestion on how to improve this project.
-take-058	take a question	The speaker will now take a question from the audience.
-take-059	take the floor	The senator is about to take the floor to deliver his speech.
-take-060	take an oath	The president must take an oath to protect the constitution.
+take-051	take advice	I take advice from mentors.
+take-052	take a call	I can take a call after lunch.
+take-053	take a message	I will take a message for volunteers.
+take-054	take a message for someone	I took a message for my manager.
+take-055	take a joke	I take a joke during practice.
+take-056	take an order	I will take an order at work.
+take-057	take a suggestion	I took your suggestion and tried it.
+take-058	take a question	We will take a question from beginners.
+take-059	take the floor	I will take the floor after lunch.
+take-060	take a turn	I took a turn at cooking.
 
 ### TAKE + Phrasal Verbs
 
-take-061	take off	The plane is scheduled to take off at exactly 3:00 PM.
-take-062	take up	I decided to take up tennis to stay active on weekends.
-take-063	take over	A larger corporation is going to take over our small company.
-take-064	take down	Please take down these decorations; the party is over.
-take-065	take out	I need to take out the trash before the garbage truck arrives.
-take-066	take in	The jacket is too big; I need a tailor to take it in.
-take-067	take back	If the shirt doesn’t fit, you can take it back to the store.
-take-068	take away	The police will take away your license if you drive drunk.
-take-069	take apart	The mechanic had to take apart the engine to fix the issue.
-take-070	take after	She has blue eyes and blonde hair; she really takes after her mother.
+take-061	take off	Ideas can take off with support.
+take-062	take up	I will take up public speaking.
+take-063	take over	I can take over after lunch.
+take-064	take down	I take down useful advice.
+take-065	take out	I take out the recycling on Fridays.
+take-066	take in	I can take in new information.
+take-067	take back	I took the books back today.
+take-068	take away	We ordered lunch to take away.
+take-069	take apart	We can take apart an old computer.
+take-070	take after	I take after my first teacher.
 
 ### TAKE + Idioms and Expressions 1
 
-take-071	take for granted	Don’t take your health for granted; appreciate it every day.
-take-072	take it easy	You’ve been working too hard; go home and take it easy.
-take-073	take a toll	Stress can really take a toll on your physical health.
-take-074	take heart	Take heart! The worst part of the journey is already over.
-take-075	take a beating	The stock market took a heavy beating during the crisis.
-take-076	take the plunge	They finally decided to take the plunge and get married.
-take-077	take a back seat	He had to take a back seat in the project due to illness.
-take-078	take issue with	I take issue with the way you spoke to the customer.
-take-079	take a rain check	I’m busy tonight, but can I take a rain check for next week?
-take-080	take a risk	Entrepreneurs have to take a risk to build a successful business.
+take-071	take a moment	I take a moment to enjoy nature.
+take-072	take it easy	I will take it easy after training.
+take-073	take a day trip	We took a day trip on Sunday.
+take-074	take heart	I can take heart from small wins.
+take-075	take a longer break	I took a longer break today.
+take-076	take the plunge	I will take the plunge into teaching.
+take-077	take a window seat	I took a window seat this time.
+take-078	take a different route	We took a different route home.
+take-079	take a train	I take a train to the city.
+take-080	take a step forward	I took a step forward today.
 
 ### TAKE + Everyday Actions 2
 
-take-081	take a picture	Can you take a picture of us in front of the monument?
-take-082	take a photo	Photography students take a photo of the same tree every day.
-take-083	take a look	Let me take a look at your computer and see what’s wrong.
-take-084	take a chance	Sometimes in life, you just have to close your eyes and take a chance.
-take-085	take an opportunity	I want to take an opportunity to thank everyone for coming.
-take-086	take advantage	You should take advantage of the free gym membership.
-take-087	take pity	The farmer took pity on the stray dog and fed it.
-take-088	take pride	You should take pride in the excellent work you’ve done.
-take-089	take offense	Please don’t take offense, but your shoes don’t match your suit.
-take-090	take shape	After months of planning, the new house is finally taking shape.
+take-081	take a picture	I take a picture of my progress.
+take-082	take a photo	I will take a photo for research.
+take-083	take a look	We will take a look at scholarships.
+take-084	take a chance	I can take a chance on myself.
+take-085	take an opportunity	I will take an opportunity to teach.
+take-086	take advantage	We can take advantage of free classes.
+take-087	take steps	I will take steps to support beginners.
+take-088	take pride	I take pride in honest work.
+take-089	take a compliment	I can take a compliment with gratitude.
+take-090	take shape	Plans can take shape through action.
 
 ### TAKE + Everyday Actions 3
 
-take-091	take care	Goodbye, take care, and let me know when you arrive!
-take-092	take cover	When the tornado siren sounds, you must take cover immediately.
-take-093	take effect	The pain medication will take effect in about twenty minutes.
-take-094	take hold	The new fashion trend quickly took hold among teenagers.
-take-095	take notice	He finally took notice of the strange noise coming from the engine.
-take-096	take a guess	I don’t know the exact answer, but I can take a guess.
-take-097	take a seat	Welcome to the clinic; please take a seat in the waiting room.
-take-098	take turns	The children need to learn how to take turns on the slide.
-take-099	take a vote	The committee will take a vote on the new policy proposal.
-take-100	take a vow	Monks and nuns often take a vow of silence.
+take-091	take care	I take care of my health.
+take-092	take a quiet moment	I take a quiet moment after lunch.
+take-093	take effect	New rules can take effect tomorrow.
+take-094	take hold	Good habits can take hold through repetition.
+take-095	take notice	I take notice of small improvements.
+take-096	take a guess	I can take a guess before calculating.
+take-097	take a seat	I will take a seat near the front.
+take-098	take turns	We can take turns leading the team.
+take-099	take a vote	We will take a vote on priorities.
+take-100	take a picture together	We took a picture together outside.
 
 ## HAVE
 
-
 ### HAVE + Food and Drink
 
-have-001	have breakfast	What time do you usually have breakfast in the morning?
-have-002	have lunch	Let’s meet up and have lunch together on Tuesday.
-have-003	have dinner	We are going to have dinner at an Italian restaurant.
-have-004	have a meal	It’s nice to sit down and have a hot meal after work.
-have-005	have a snack	The children have a snack when they get home from school.
-have-006	have a drink	Would you like to go to the pub and have a drink?
-have-007	have coffee	I can’t function until I have coffee in the morning.
-have-008	have tea	In England, many people stop to have tea in the afternoon.
-have-009	have a beer	After mowing the lawn, my dad likes to have a cold beer.
-have-010	have water	If you are going for a run, make sure you have water with you.
+have-001	have breakfast	I have breakfast at seven.
+have-002	have lunch	We have lunch by the window.
+have-003	have dinner	We usually have dinner at home.
+have-004	have a meal	I had a lovely meal today.
+have-005	have a snack	I have a snack after my walk.
+have-006	have a drink	I have a drink of water after running.
+have-007	have coffee	I have coffee with breakfast.
+have-008	have tea	I have tea in the afternoon.
+have-009	have a balanced diet	I have a balanced diet on campus.
+have-010	have a glass of water	I have a glass of water first.
 
 ### HAVE + Events and Experiences
 
-have-011	have a party	We are going to have a huge party for her 30th birthday.
-have-012	have a meeting	The executives have a meeting scheduled for 10 AM.
-have-013	have a conference	Teachers have a conference with parents twice a year.
-have-014	have an interview	She is nervous because she has a job interview tomorrow.
-have-015	have an appointment	I have a doctor’s appointment at three o’clock.
-have-016	have a lesson	He plays piano well because he has a lesson every week.
-have-017	have a class	I can’t meet you at noon because I have a math class.
-have-018	have an exam	The students are studying hard because they have a final exam.
-have-019	have a test	We have a spelling test in English class on Friday.
-have-020	have a holiday	Americans have a holiday in November for Thanksgiving.
+have-011	have a picnic	We had a picnic by the lake.
+have-012	have a meeting	We have a meeting at ten.
+have-013	have a free evening	I have a free evening today.
+have-014	have an interview	I have an interview on Monday.
+have-015	have an appointment	I have an appointment this afternoon.
+have-016	have a lesson	I will have a lesson after work.
+have-017	have a class	I have a class every evening.
+have-018	have a day off	I have a day off tomorrow.
+have-019	have a few minutes	I have a few minutes now.
+have-020	have a holiday	We have a holiday next week.
 
 ### HAVE + Communication
 
-have-021	have a chat	Let’s sit down and have a friendly chat over coffee.
-have-022	have a talk	The boss wants to have a serious talk with you in his office.
-have-023	have a word	Could I have a quick word with you in private?
-have-024	have a discussion	The committee will have a discussion about the budget.
-have-025	have a conversation	I had a fascinating conversation with a stranger on the train.
-have-026	have an argument	It is normal for couples to have an argument occasionally.
-have-027	have a dispute	The neighbors have a boundary dispute over the fence.
-have-028	have a debate	The politicians will have a televised debate tonight.
-have-029	have a fight	The two boys were sent to the principal because they had a fight.
-have-030	have a gossip	The coworkers gathered around the water cooler to have a gossip.
+have-021	have a chat	We had a nice chat over tea.
+have-022	have a talk	We had a talk about weekend plans.
+have-023	have a word	I can have a word with my tutor.
+have-024	have a discussion	We had a useful discussion today.
+have-025	have a conversation	I had a great conversation in English.
+have-026	have a good time	I had a good time today.
+have-027	have a great day	I had a great day at work.
+have-028	have a nice evening	We had a nice evening outdoors.
+have-029	have a chance	I had a chance to try pottery.
+have-030	have a voice	I can have a voice in decisions.
 
 ### HAVE + Thoughts and Ideas
 
-have-031	have an idea	Wait, I just had a brilliant idea for our new marketing campaign!
-have-032	have a thought	I had a sudden thought about how to fix the broken sink.
-have-033	have a brainwave	While showering, the scientist had a brainwave that solved the equation.
-have-034	have a theory	The detective has a theory about how the thief entered the bank.
-have-035	have an opinion	Everyone is entitled to have an opinion on the matter.
-have-036	have a plan	Don’t panic; I have a solid plan to get us out of this mess.
-have-037	have a dream	Martin Luther King Jr. famously said, ”I have a dream.”
-have-038	have a nightmare	The little boy woke up crying because he had a nightmare.
-have-039	have a guess	If you don’t know the answer, just have a guess.
-have-040	have a feeling	I have a bad feeling about walking down this dark alley.
+have-031	have an idea	I have an idea worth testing.
+have-032	have a thought	I have a thought worth sharing.
+have-033	have a bright idea	I had a bright idea while walking.
+have-034	have a plan for dinner	I have a plan for dinner.
+have-035	have a favorite song	I have a favorite song for walks.
+have-036	have a plan	I have a plan for growth.
+have-037	have a dream	I have a dream of teaching.
+have-038	have a good memory	I have a good memory for names.
+have-039	have a good feeling	I have a good feeling about today.
+have-040	have a sense of purpose	I have a sense of purpose when teaching.
 
-### HAVE + Problems and Issues
+### HAVE + Everyday Essentials
 
-have-041	have a problem	Houston, we have a problem with the main engine.
-have-042	have an issue	If you have an issue with the software, contact IT support.
-have-043	have trouble	Tourists often have trouble navigating the subway system.
-have-044	have a difficulty	Some children have a difficulty learning to read.
-have-045	have a crisis	The PR team was called in because the company had a crisis.
-have-046	have an emergency	Please step aside; the hospital has a medical emergency.
-have-047	have a breakdown	If he keeps working 80 hours a week, he will have a mental breakdown.
-have-048	have a delay	We apologize, but the train will have a ten-minute delay.
-have-049	have an accident	Drive safely so you don’t have an accident on the icy roads.
-have-050	have a crash	The hard drive had a crash, and I lost all my files.
+have-041	have a solution	I have a simple solution.
+have-042	have a question	I have a quick question.
+have-043	have a spare key	I have a spare key at home.
+have-044	have a clear purpose	I have a clear purpose in life.
+have-045	have a shopping bag	I have a reusable shopping bag.
+have-046	have a little extra	I have a little extra time today.
+have-047	have a new hobby	I have a new hobby this month.
+have-048	have a good reason	I have a good reason to smile.
+have-049	have a day to myself	I have a day to myself.
+have-050	have a backup plan	We have a backup plan for rain.
 
-### HAVE + Health and Body
+### HAVE + Health and Rest
 
-have-051	have a cold	I can’t come to the party because I have a terrible cold.
-have-052	have a flu	She has a high fever and body aches; she must have the flu.
-have-053	have a fever	The baby feels very warm; I think he has a fever.
-have-054	have a headache	Turn down the music; I have a splitting headache.
-have-055	have a toothache	You need to see a dentist immediately if you have a toothache.
-have-056	have a stomachache	He has a stomachache because he ate too much junk food.
-have-057	have a cough	That is a terrible cough; you should take some syrup.
-have-058	have surgery	My grandmother has to have surgery on her knee next week.
-have-059	have an operation	The athlete had a major operation to repair his torn muscle.
-have-060	have an illness	He missed a month of school because he had a serious illness.
+have-051	have a healthy breakfast	I have a healthy breakfast every morning.
+have-052	have a good appetite	I have a good appetite after swimming.
+have-053	have a warm drink	I have a warm drink before bed.
+have-054	have a clear mind	I have a clear mind after walking.
+have-055	have regular checkups	I have regular checkups to stay healthy.
+have-056	have a routine	I have a simple morning routine.
+have-057	have a good sleep	I had a good sleep last night.
+have-058	have a relaxing bath	I had a relaxing bath after work.
+have-059	have time to recover	I have time to recover between sessions.
+have-060	have a reason to stay healthy	I have a reason to stay healthy.
 
 ### HAVE + Emotions and States
 
-have-061	have hope	Even in dark times, it is important to have hope for the future.
-have-062	have fear	A brave person is not someone who doesn’t have fear, but conquers it.
-have-063	have doubt	I have serious doubt that this ancient bridge will hold our weight.
-have-064	have confidence	You must have confidence in your own abilities to succeed.
-have-065	have faith	Have faith in the process; everything will work out eventually.
-have-066	have trust	A successful marriage requires both partners to have mutual trust.
-have-067	have respect	You must have respect for the elders in your community.
-have-068	have pity	The king had pity on the beggar and gave him a gold coin.
-have-069	have mercy	The defeated soldier begged the conqueror to have mercy.
-have-070	have patience	Teaching young children requires you to have a lot of patience.
+have-061	have hope	I have hope for my future.
+have-062	have a positive outlook	I have a positive outlook today.
+have-063	have a good habit	I have a good habit of reading.
+have-064	have confidence	I can have confidence in my skills.
+have-065	have faith	I have faith in my ability.
+have-066	have trust	We can have trust in our team.
+have-067	have respect	I have respect for honest work.
+have-068	have compassion	I can have compassion for beginners.
+have-069	have a positive attitude	I have a positive attitude toward change.
+have-070	have patience	I have patience with myself.
 
-### HAVE + Personal Life and Relationships
+### HAVE + Purpose and Direction
 
-have-071	have a baby	My sister is going to the hospital; she is about to have a baby!
-have-072	have children	They bought a bigger house because they plan to have children.
-have-073	have a family	He works multiple jobs because he has a large family to feed.
-have-074	have a friend	It is better to have one loyal friend than ten fake ones.
-have-075	have a partner	In business, it helps to have a partner to share the workload.
-have-076	have a relationship	It’s difficult to have a long-distance relationship across time zones.
-have-077	have an affair	The politician’s career ended when the press found out he had an affair.
-have-078	have a pet	Studies show that having a pet can lower your blood pressure.
-have-079	have a guest	Clean the spare bedroom; we will have a guest staying this weekend.
-have-080	have a visitor	The patient was happy to have a visitor in the hospital.
+have-071	have a reason	I have a reason to keep learning.
+have-072	have a meaningful career	I can have a meaningful career in teaching.
+have-073	have a sense of direction	I have a sense of direction now.
+have-074	have a favorite place	I have a favorite place to read.
+have-075	have a role	I will have a role in the project.
+have-076	have a purpose	I have a purpose beyond earning money.
+have-077	have a weekend plan	We have a weekend plan now.
+have-078	have a daily routine	I have a daily routine for learning.
+have-079	have a guest	We have a guest for lunch.
+have-080	have a visitor	We have a visitor this morning.
 
 ### HAVE + Time and Effort
 
-have-081	have time	I would love to help you, but I simply don’t have time today.
-have-082	have a moment	Excuse me, do you have a moment to sign this petition?
-have-083	have a minute	I just need to finish this email, do you have a minute to wait?
-have-084	have an hour	We only have an hour before the movie starts, so let’s eat fast.
-have-085	have a break	The construction workers have a break at 10 AM for coffee.
-have-086	have a rest	We’ve been hiking all morning; let’s sit on this log and have a rest.
-have-087	have a nap	I usually have a quick nap on Sunday afternoons.
-have-088	have a sleep	You will feel much better after you have a good night’s sleep.
-have-089	have a try	I’ve never played golf before, but I’d like to have a try.
-have-090	have a go	The puzzle looks difficult, but let me have a go at it.
+have-081	have time	I have time for my goals.
+have-082	have a moment	I can have a moment to reflect.
+have-083	have a minute	We have a minute for feedback.
+have-084	have an hour	I will have an hour to study.
+have-085	have a break	We can have a break between lessons.
+have-086	have a rest	I have a rest after lunch.
+have-087	have a nap	I will have a nap after training.
+have-088	have a regular bedtime	I have a regular bedtime now.
+have-089	have a look around	I had a look around the shop.
+have-090	have a go	We will have a go at speaking English.
 
 ### HAVE + Idioms and Expressions
 
-have-091	have a ball	The kids went to the amusement park and absolutely had a ball.
-have-092	have a blast	We had a blast at the concert last night; the band was amazing!
-have-093	have a cow	Don’t have a cow; it’s just a tiny scratch on the bumper!
-have-094	have a fit	My mom is going to have a fit when she sees this messy room.
-have-095	have a heart	Have a heart and donate a few dollars to the animal shelter.
-have-096	have a laugh	We went out for drinks just to catch up and have a laugh.
-have-097	have a look	I’m not sure what’s wrong with the engine; let me have a look.
-have-098	have a point	I disagree with his methods, but he does have a valid point.
-have-099	have a tantrum	The toddler had a massive tantrum in the middle of the grocery store.
-have-100	have the guts	He didn’t have the guts to stand up to the school bully.
+have-091	have a ball	I can have a ball while learning.
+have-092	have a blast	We can have a blast at camp.
+have-093	have a clear goal	I have a clear goal for today.
+have-094	have a pleasant surprise	I had a pleasant surprise today.
+have-095	have a heart	I can have a heart for service.
+have-096	have a laugh	We can have a laugh after practice.
+have-097	have a look	We will have a look at our progress.
+have-098	have a point	You have a good point.
+have-099	have a second chance	I can have a second chance to qualify.
+have-100	have a good start	We had a good start today.
 
 ## GIVE
 
-
 ### GIVE + Communication 1
 
-give-001	give an answer	Please think carefully before you give an answer to the proposal.
-give-002	give an example	Can you give an example of how this software is used?
-give-003	give an explanation	The manager had to give an explanation for the drop in sales.
-give-004	give a description	The witness was asked to give a detailed description of the suspect.
-give-005	give a speech	The valedictorian will give a speech at graduation.
-give-006	give a talk	The visiting professor will give a talk on climate science.
-give-007	give a lecture	He travels the country to give a lecture on ancient history.
-give-008	give a presentation	I am nervous because I have to give a presentation to the board.
-give-009	give an interview	The famous actor refused to give an interview to the tabloid.
-give-010	give a report	The police officer must give a full report of the incident.
+give-001	give an answer	I can give you an answer today.
+give-002	give an example	I can give you a simple example.
+give-003	give an explanation	I can give a clear explanation.
+give-004	give a description	I gave a description of the place.
+give-005	give a speech	I can give a speech about purpose.
+give-006	give a talk	I gave a talk about healthy cooking.
+give-007	give a lecture	We will give a lecture on ethics.
+give-008	give a presentation	We can give a presentation on careers.
+give-009	give a tour	I gave our guests a tour.
+give-010	give a report	We will give a report on progress.
 
 ### GIVE + Communication 2 (Advice and Support)
 
-give-011	give advice	My grandfather always used to give excellent life advice.
-give-012	give help	Please call this number if you need us to give help with your account.
-give-013	give support	The local community rallied to give support to the victims of the fire.
-give-014	give a recommendation	The sommelier can give a great recommendation for a red wine.
-give-015	give a suggestion	I’d like to give a suggestion for improving the office layout.
-give-016	give a tip	The travel blog gives a helpful tip on how to pack light.
-give-017	give a hint	I can’t guess the answer; you’ll have to give me a hint.
-give-018	give a clue	The detective looked around the room, hoping it would give a clue.
-give-019	give a warning	The dark clouds gave a warning that a heavy storm was approaching.
-give-020	give an opinion	He is never afraid to give his honest opinion on political matters.
+give-011	give advice	I will give advice to new students.
+give-012	give help	I give help whenever I can.
+give-013	give support	We will give support to young artists.
+give-014	give a recommendation	I can give you a restaurant recommendation.
+give-015	give suggestions	I give suggestions for improvement.
+give-016	give a tip	I will give a tip for beginners.
+give-017	give a hint	We can give a hint during practice.
+give-018	give a clue	Results can give a clue about progress.
+give-019	give a reminder	I will give you a reminder tomorrow.
+give-020	give an opinion	I can give an opinion after research.
 
 ### GIVE + Emotions and Reactions
 
-give-021	give a smile	She looked at the camera and gave a warm, beautiful smile.
-give-022	give a laugh	The comedian told a joke and the audience gave a loud laugh.
-give-023	give a sigh	He read the rejection letter and gave a heavy sigh of disappointment.
-give-024	give a shout	If you need me while I’m in the garden, just give a shout.
-give-025	give a yell	The fan gave a massive yell when his team scored a goal.
-give-026	give a gasp	The crowd gave a collective gasp when the acrobat slipped.
-give-027	give a groan	The students gave a loud groan when the teacher assigned homework.
-give-028	give a cheer	The supporters gave a massive cheer as the marathon runner crossed the line.
-give-029	give a kiss	A mother will always give her child a kiss goodnight.
-give-030	give a hug	I haven’t seen you in months; come here and give me a hug!
+give-021	give a smile	I give a smile to newcomers.
+give-022	give a little laugh	I give a little laugh during rehearsal.
+give-023	give a sigh of relief	I gave a sigh of relief.
+give-024	give a shout	Give me a shout when ready.
+give-025	give a wave	I gave the driver a wave.
+give-026	give a warm welcome	We gave everyone a warm welcome.
+give-027	give a thumbs-up	I gave the plan a thumbs-up.
+give-028	give a cheer	We will give a cheer for graduates.
+give-029	give encouragement	I can give encouragement to new learners.
+give-030	give honest feedback	I will give honest feedback after practice.
 
 ### GIVE + Permission and Orders
 
-give-031	give permission	The landlord won’t give permission to paint the walls red.
-give-032	give authorization	Only the bank manager can give authorization for such a large transfer.
-give-033	give consent	A patient must give informed consent before any surgery.
-give-034	give an order	The captain stood on the deck and gave an order to drop the anchor.
-give-035	give a command	The dog is highly trained and will sit when you give a command.
-give-036	give a directive	The CEO gave a strict directive to cut costs across all departments.
-give-037	give an instruction	The manual gives a clear instruction on how to assemble the desk.
-give-038	give a rule	The referee gave a new rule explanation before the match began.
-give-039	give a pass	The security guard will give you a temporary pass to enter the building.
-give-040	give the go-ahead	We cannot start construction until the city council gives the go-ahead.
+give-031	give permission	We will give permission for research.
+give-032	give a receipt	The shop gave me a receipt.
+give-033	give consent	I will give consent after reading.
+give-034	give a call	I will give you a call later.
+give-035	give a hand with dinner	I can give you a hand tonight.
+give-036	give a little extra	I can give you a little extra.
+give-037	give instructions	I gave clear instructions for the recipe.
+give-038	give a simple answer	I can give a simple answer.
+give-039	give a pass	We will give a pass to volunteers.
+give-040	give the go-ahead	We can give the go-ahead for training.
 
 ### GIVE + Objects, Gifts, and Money
 
-give-041	give a gift	It is customary to give a gift to the host of a dinner party.
-give-042	give a present	The children are excited to give their father a present for his birthday.
-give-043	give a donation	Many wealthy people give a large donation to universities.
-give-044	give money	It’s a bad idea to give money to a scammer over the internet.
-give-045	give a prize	The radio station will give a prize to the caller with the correct answer.
-give-046	give an award	The academy will give an award for the best original screenplay.
-give-047	give a reward	The police offered to give a reward for information leading to an arrest.
-give-048	give a discount	Students are happy when stores give a discount on software.
-give-049	give a refund	The store refused to give a refund because I lost the receipt.
-give-050	give a tip	In the US, you are expected to give a 20 percent tip to the waiter.
+give-041	give a gift	I will give a gift of books.
+give-042	give a present	We will give a present to our teacher.
+give-043	give a donation	I can give a donation for education.
+give-044	give money	I give money to local schools.
+give-045	give a prize	We will give a prize for effort.
+give-046	give an award	We can give an award for service.
+give-047	give a reward	I can give a reward for improvement.
+give-048	give a discount	We will give a discount to students.
+give-049	give a refund	I will give a refund for cancellations.
+give-050	give a generous tip	I give a generous tip for service.
 
 ### GIVE + Effort and Action
 
-give-051	give it a try	I have never eaten sushi before, but I’m willing to give it a try.
-give-052	give it a go	The crossword looks hard, but I’ll give it a go.
-give-053	give it your all	In the championship game, you have to leave the locker room and give it your all.
-give-054	give it your best	You might not win the race, but just make sure you give it your best.
-give-055	give an effort	The team gave a valiant effort, but still lost the match.
-give-056	give a push	My car is stuck in the snow; can you help give it a push?
-give-057	give a pull	He grabbed the rope and gave a hard pull to ring the bell.
-give-058	give a kick	The player gave the ball a massive kick toward the goal.
-give-059	give a performance	The ballerina gave a stunning performance on opening night.
-give-060	give a display	The peacocks will give a colorful display to attract a mate.
+give-051	give it a try	I will give it a try today.
+give-052	give it a go	We will give it a go together.
+give-053	give it your all	You can give it your all today.
+give-054	give it your best	You can give it your best shot.
+give-055	give my best effort	I give my best effort during training.
+give-056	give a push	I gave the door a gentle push.
+give-057	give a pull	I gave the handle a gentle pull.
+give-058	give a kick	I gave the ball a light kick.
+give-059	give a performance	We will give a performance for charity.
+give-060	give a display	We can give a display of teamwork.
 
 ### GIVE + Time and Focus
 
-give-061	give time	You must give the paint time to dry before applying a second coat.
-give-062	give attention	The teacher demanded that the students give their full attention.
-give-063	give priority	Hospitals give priority to patients with life-threatening injuries.
-give-064	give thought	I will give some thought to your proposal and get back to you.
-give-065	give consideration	The judge promised to give careful consideration to the evidence.
-give-066	give notice	Employees are usually required to give two weeks’ notice before quitting.
-give-067	give way	At a roundabout, you must give way to traffic already circling.
-give-068	give space	When an ambulance approaches, cars must pull over to give space.
-give-069	give room	We moved the sofa to give the kids more room to play on the floor.
-give-070	give a chance	Please don’t fire me; give me a chance to prove I can do this job!
+give-061	give time	I will give time to public service.
+give-062	give attention	I give attention to detail.
+give-063	give priority	We will give priority to learning.
+give-064	give thought	I will give thought to my future.
+give-065	give consideration	We can give consideration to every idea.
+give-066	give notice	I always give plenty of notice.
+give-067	give way	Old fears can give way to confidence.
+give-068	give space	I give space to new ideas.
+give-069	give room	We can give room for improvement.
+give-070	give a chance	I will give myself a chance.
 
 ### GIVE + Phrasal Verbs
 
-give-071	give up	The math problem was too hard, so he finally decided to give up.
-give-072	give in	After hours of begging, the mother finally gave in and bought the toy.
-give-073	give out	The marathon runner’s legs began to give out at mile twenty.
-give-074	give away	The bakery will give away free pastries at the end of the day.
-give-075	give back	It’s important for successful people to give back to their community.
-give-076	give off	That old cheese in the fridge is starting to give off a terrible smell.
-give-077	give over	The suspect was forced to give over his weapons to the police.
-give-078	give chase	When the thief grabbed the purse, the brave citizen gave chase.
-give-079	give ground	Despite the heavy assault, the defending army refused to give ground.
-give-080	give birth	The expectant mother went to the hospital to give birth.
+give-071	give a try	I gave the new recipe a try.
+give-072	give a little time	I give myself a little time daily.
+give-073	give out	We will give out books at school.
+give-074	give away	I will give away unused tools.
+give-075	give back	I can give back through teaching.
+give-076	give off	Fresh bread gives off a lovely smell.
+give-077	give control	I will give control to the team.
+give-078	give clear directions	I will give clear directions to beginners.
+give-079	give a choice	We give customers a choice of colors.
+give-080	give birth	New ideas can give birth to projects.
 
 ### GIVE + Idioms 1
 
-give-081	give a hand	These boxes are heavy; could you give me a hand?
-give-082	give someone the creeps	That abandoned house on the corner really gives me the creeps.
-give-083	give a hard time	Don’t give the new guy a hard time; he’s still learning the ropes.
-give-084	give a headache	Trying to understand complicated tax laws just gives me a headache.
-give-085	give the cold shoulder	After their fight, she gave him the cold shoulder at the party.
-give-086	give the slip	The spy managed to give the enemy agents the slip in the crowded market.
-give-087	give the benefit of the doubt	I will give you the benefit of the doubt and assume it was an accident.
-give-088	give it a rest	You’ve been complaining all day; just give it a rest already!
-give-089	give it time	A broken heart hurts now, but you just need to give it time.
-give-090	give rise to	The new taxes will likely give rise to massive public protests.
+give-081	give a hand	I can give a hand at school.
+give-082	give a short talk	I will give a short talk on courage.
+give-083	give a kind word	I gave the new student some encouragement.
+give-084	give a compliment	I gave the chef a compliment.
+give-085	give a round of applause	We gave the singers a round of applause.
+give-086	give myself time	I will give myself time to recover.
+give-087	give others a fair chance	I will give others a fair chance.
+give-088	give a helping hand	I gave my neighbor a helping hand.
+give-089	give it time	I can give it time to grow.
+give-090	give rise to	Curiosity can give rise to discoveries.
 
 ### GIVE + Idioms 2
 
-give-091	give peace of mind	Buying comprehensive insurance gives homeowners peace of mind.
-give-092	give the green light	The city council gave the green light to begin building the stadium.
-give-093	give a damn	Honestly, I don’t give a damn what they think about my clothes.
-give-094	give a hoot	The old man was stubborn and didn’t give a hoot about the rules.
-give-095	give credit to	We must give credit to the engineers who designed this amazing bridge.
-give-096	give a piece of your mind	I was so angry at the terrible service that I gave the manager a piece of my mind.
-give-097	give a ring	If you need a ride from the airport, just give me a ring on my cell.
-give-098	give a ride	Can you give me a ride to the train station tomorrow morning?
-give-099	give a lift	My car broke down, so my neighbor gave me a lift to work.
-give-100	give thanks	Before eating the holiday feast, the family bowed their heads to give thanks.
+give-091	give peace of mind	Savings can give me peace of mind.
+give-092	give the green light	We will give the green light for research.
+give-093	give real thought	I give real thought to my goals.
+give-094	give practical advice	We can give practical advice to graduates.
+give-095	give credit to	I will give credit to my team.
+give-096	give a clear explanation	I will give a clear explanation during reviews.
+give-097	give a ring	I will give my mentor a ring.
+give-098	give a ride	I can give a volunteer a ride.
+give-099	give a lift	We will give new students a lift.
+give-100	give thanks	I give thanks for each opportunity.
 
 ## GET
 
-
 ### GET + Adjectives (Changes of State)
 
-get-001	get angry	The teacher gets angry when students do not do their homework.
-get-002	get cold	You should wear a heavy jacket because it will get cold tonight.
-get-003	get sick	If you stand in the freezing rain, you are going to get sick.
-get-004	get nervous	She always gets nervous right before a big job interview.
-get-005	get dark	The sun has set, and it is starting to get dark outside.
-get-006	get hungry	I am starting to get hungry; let’s find a restaurant.
-get-007	get tired	It has been a long day, and the kids are getting tired.
-get-008	get old	My dog is getting old and cannot run as fast as he used to.
-get-009	get rich	Many people move to the city hoping to get rich quickly.
-get-010	get quiet	The classroom suddenly got quiet when the principal walked in.
+get-001	get ready	I get ready after breakfast.
+get-002	get warm	I get warm with a short walk.
+get-003	get fresh air	I get fresh air every morning.
+get-004	get excited	I get excited about weekend trips.
+get-005	get light	It gets light early in summer.
+get-006	get hungry	I get hungry after swimming.
+get-007	get enough rest	I get enough rest every night.
+get-008	get comfortable	I get comfortable before reading.
+get-009	get a good deal	I got a good deal on shoes.
+get-010	get quiet	I get quiet before an exam.
 
 ### GET + Comparatives (Gradual Changes)
 
-get-011	get better	With daily practice, your English speaking skills will get better.
-get-012	get worse	Without medical treatment, the infection will only get worse.
-get-013	get bigger	The puppy is eating a lot and getting bigger every week.
-get-014	get smaller	As ice melts, the glacier continues to get smaller.
-get-015	get cheaper	Over time, advanced technology usually gets cheaper.
-get-016	get more expensive	Housing in the city center is always getting more expensive.
-get-017	get easier	Once you learn the basic rules, the game gets easier.
-get-018	get harder	The math test got harder as we moved to the final pages.
-get-019	get stronger	Lifting weights every day will help your muscles get stronger.
-get-020	get faster	The athlete is training daily to get faster for the Olympics.
+get-011	get better	I can get better with daily practice.
+get-012	get brighter	The room gets brighter after sunrise.
+get-013	get bigger	Dreams can get bigger with experience.
+get-014	get smaller	My shopping list gets smaller each week.
+get-015	get cheaper	Books can get cheaper over time.
+get-016	get more affordable	Fresh fruit gets more affordable in season.
+get-017	get easier	Practice can get easier with time.
+get-018	get more confident	I get more confident with practice.
+get-019	get stronger	I can get stronger through exercise.
+get-020	get faster	We can get faster with training.
 
-### GET + Relationships
+### GET + Learning and Participation
 
-get-021	get married	They are planning to get married in a beautiful church this June.
-get-022	get engaged	He bought a diamond ring and they got engaged last night.
-get-023	get divorced	Unfortunately, the couple argued constantly and decided to get divorced.
-get-024	get pregnant	She wants to wait a few years before she tries to get pregnant.
-get-025	get a boyfriend	My sister is very happy because she finally got a boyfriend.
-get-026	get a girlfriend	He is hoping to get a girlfriend who shares his love of hiking.
-get-027	get along	Despite their different personalities, the two brothers get along well.
-get-028	get together	Our family tries to get together for dinner every Sunday.
-get-029	get to know	It takes time to get to know someone’s true personality.
-get-030	get involved	She decided to get involved in the local charity organization.
+get-021	get started	I will get started on my goals.
+get-022	get focused	Quiet mornings help me get focused.
+get-023	get organized	I get organized before breakfast.
+get-024	get inspired	I can get inspired by great teachers.
+get-025	get qualified	I will get qualified for better work.
+get-026	get certified	I can get certified in first aid.
+get-027	get along	I get along with my teammates.
+get-028	get together	We will get together for practice.
+get-029	get to know	I will get to know my strengths.
+get-030	get involved	I can get involved in community service.
 
 ### GET + Receive and Obtain
 
-get-031	get a job	After graduating from university, it took him three months to get a job.
-get-032	get a degree	She went to medical school to get a degree in surgery.
-get-033	get a promotion	He works very hard and hopes to get a promotion this year.
-get-034	get a raise	With inflation rising, employees are asking to get a raise.
-get-035	get a ticket	If you park in front of the fire hydrant, you will get a ticket.
-get-036	get a computer	I need to get a new computer because my old one is broken.
-get-037	get an apartment	My friend and I decided to get an apartment together downtown.
-get-038	get a gift	I was surprised to get a beautiful gift on my birthday.
-get-039	get a package	The mail carrier knocked on the door because I got a package.
-get-040	get an email	I got an email from the boss regarding the new project.
+get-031	get a job	I will get a job in education.
+get-032	get a degree	I can get a degree while working.
+get-033	get a promotion	I might get a promotion this year.
+get-034	get a raise	I can get a raise after training.
+get-035	get a ticket	I got a ticket for the concert.
+get-036	get a computer	I got a computer for home use.
+get-037	get an apartment	I can get an apartment near campus.
+get-038	get a gift	I got a thoughtful gift today.
+get-039	get a package	I got a package this morning.
+get-040	get an email	I get an email after applying.
 
 ### GET + Communication and Feedback
 
-get-041	get a letter	My grandmother still prefers to get a handwritten letter.
-get-042	get a message	Did you get the text message I sent you this morning?
-get-043	get a call	I got an urgent phone call from the hospital.
-get-044	get an answer	I asked her if she wanted to go out, but I didn’t get an answer.
-get-045	get a response	We sent the survey to 100 people and got a response from 80.
-get-046	get a grade	If you study hard, you will get a good grade on the test.
-get-047	get feedback	The writer asked his editor to get feedback on the manuscript.
-get-048	get support	The mayor got support from the community for his new plan.
-get-049	get an award	The scientist got a prestigious award for her research.
-get-050	get permission	You must get permission from your parents to go on the trip.
+get-041	get a letter	I got a letter today.
+get-042	get a message	I got your message this morning.
+get-043	get a call	I got a call from the shop.
+get-044	get an answer	I can get an answer after class.
+get-045	get a response	We will get a response from sponsors.
+get-046	get a grade	I get a grade for participation.
+get-047	get feedback	I get feedback on my writing.
+get-048	get support	I can get support for my project.
+get-049	get an award	I might get an award for service.
+get-050	get permission	I will get permission to volunteer.
 
 ### GET + Travel and Movement (Informal Arrive)
 
-get-051	get to school	If we miss the bus, we won’t get to school on time.
-get-052	get to work	I usually get to work around 8:00 AM every morning.
-get-053	get home	What time does your husband usually get home from the office?
-get-054	get there	It is a long drive; it will take us four hours to get there.
-get-055	get here	How did you get here so quickly in this terrible traffic?
-get-056	get in	The flight from London is scheduled to get in at midnight.
-get-057	get out	The building is on fire; everyone needs to get out immediately!
-get-058	get on	Please have your ticket ready before you get on the train.
-get-059	get off	We need to get off the bus at the very next stop.
-get-060	get away	I am so stressed that I just need to take a vacation and get away.
+get-051	get to school	I get to school before eight.
+get-052	get to work	I get to work on time.
+get-053	get home	I will get home before dinner.
+get-054	get there	We can get there before sunset.
+get-055	get here	I get here early for training.
+get-056	get in	I usually get in around six.
+get-057	get out	I get out for daily exercise.
+get-058	get on	I will get on the school bus.
+get-059	get off	I get off near campus.
+get-060	get away	We can get away for the weekend.
 
 ### GET + Past Participle (Passive Actions)
 
-get-061	get dressed	It only takes me ten minutes to shower and get dressed.
-get-062	get paid	Most employees at this company get paid on the last day of the month.
-get-063	get hired	She applied to five companies and finally got hired by a tech firm.
-get-064	get fired	If you keep stealing money from the register, you will get fired.
-get-065	get hurt	Wear your helmet when riding a bike so you don’t get hurt.
-get-066	get caught	The thieves tried to run away, but they got caught by the police.
-get-067	get killed	Soldiers know there is a risk they might get killed in battle.
-get-068	get accepted	He was thrilled to get accepted into Harvard University.
-get-069	get arrested	If you drink and drive, you are very likely to get arrested.
-get-070	get stuck	We got stuck in a massive traffic jam on the highway.
+get-061	get dressed	I get dressed before breakfast.
+get-062	get paid	I can get paid to teach.
+get-063	get hired	I will get hired after training.
+get-064	get a break	I get a break at noon.
+get-065	get some exercise	I get some exercise after work.
+get-066	get a good seat	We got a good seat near the window.
+get-067	get noticed	I can get noticed for good work.
+get-068	get accepted	I got accepted into college.
+get-069	get a fresh start	I can get a fresh start through education.
+get-070	get help	I can get help at the desk.
 
-### GET + Negative States
+### GET + Daily Activities
 
-get-071	get lost	We forgot the map and completely got lost in the forest.
-get-072	get drunk	It is dangerous to get drunk and lose control of yourself.
-get-073	get confused	The instructions were so complicated that I just got confused.
-get-074	get delayed	Our flight to Tokyo got delayed due to a heavy snowstorm.
-get-075	get infected	Clean the wound properly so it doesn’t get infected.
-get-076	get burned	Don’t touch that hot pan or you will get burned.
-get-077	get robbed	Tourists often get robbed if they flash their cash in public.
-get-078	get shot	The police officer wore a vest so he wouldn’t get shot.
-get-079	get sunburned	If you don’t wear sunscreen at the beach, you will get sunburned.
-get-080	get bored	During the three-hour lecture, many of the students got bored.
+get-071	get directions	I got directions at the station.
+get-072	get back home	I get back home before dinner.
+get-073	get a clear idea	I got a clear idea from your example.
+get-074	get an early start	We got an early start today.
+get-075	get a checkup	I get a checkup every year.
+get-076	get some sunshine	I get some sunshine during lunch.
+get-077	get encouragement	I get encouragement from my teachers.
+get-078	get a shot	I can get a shot at leadership.
+get-079	get a refill	I got a refill of water.
+get-080	get creative	I get creative in the kitchen.
 
 ### GET + Idioms and Expressions 1
 
-get-081	get a life	Stop complaining about what people post online and get a life.
-get-082	get a grip	You need to calm down, stop crying, and get a grip.
-get-083	get the message	He didn’t call her back, hoping she would get the message that he’s not interested.
-get-084	get the picture	I explained the plan three times; do you get the picture now?
-get-085	get the joke	Everyone was laughing, but I just didn’t get the joke.
-get-086	get a clue	Look at how angry she is; you really need to get a clue.
-get-087	get a haircut	Your hair is covering your eyes; you should get a haircut.
-get-088	get some sleep	You look exhausted; go to bed and get some sleep.
-get-089	get a chance	If I get a chance, I will visit the museum this afternoon.
-get-090	get an opportunity	It is rare to get an opportunity to travel the world for free.
+get-081	get a good balance	I get a good balance of activities.
+get-082	get a grip	I will get a grip on spending.
+get-083	get the message	I get the message from feedback.
+get-084	get the picture	I can get the picture through examples.
+get-085	get the joke	I get the joke after class.
+get-086	get a good price	I got a good price for these shoes.
+get-087	get a haircut	I will get a haircut before interviews.
+get-088	get some sleep	I get some sleep after lunch.
+get-089	get a chance	I might get a chance to lead.
+get-090	get an opportunity	I can get an opportunity to teach.
 
 ### GET + Idioms and Expressions 2
 
-get-091	get revenge	The villain in the movie wants to get revenge on the hero.
-get-092	get wind of	Keep this a secret; I don’t want the boss to get wind of it.
-get-093	get the hang of	Driving a manual car is hard at first, but you’ll soon get the hang of it.
-get-094	get cold feet	The groom almost didn’t show up to the wedding because he got cold feet.
-get-095	get out of hand	The party got out of hand when fifty uninvited guests arrived.
-get-096	get even	I am not going to forgive him; I am going to get even.
-get-097	get nowhere	Arguing with a stubborn person will get you nowhere.
-get-098	get to the point	Stop talking about the weather and get to the point.
-get-099	get rid of	We need to clean the garage and get rid of this old junk.
-get-100	get real	You are not going to win the lottery, so get real and find a job.
+get-091	get results	I get results through steady practice.
+get-092	get a discount	I got a discount on groceries.
+get-093	get the hang of	I can get the hang of coding.
+get-094	get a good night’s sleep	I got a good night’s sleep.
+get-095	get around	I get around town by bus.
+get-096	get back on track	I will get back on track today.
+get-097	get ahead	I get ahead by planning early.
+get-098	get to the point	I will get to the point quickly.
+get-099	get rid of	I got rid of clutter today.
+get-100	get the most out of	I get the most out of mornings.
 
 ## PUT
 
-
 ### PUT + Physical Actions and Placement
 
-put-001	put a book	Please put a book on the table so I can read it later.
-put-002	put the keys	I can’t remember where I put the keys to the car.
-put-003	put money in	You have to put money in the meter to park here.
-put-004	put gas in	We need to stop at the station and put gas in the car.
-put-005	put your hand up	If you know the answer to the question, put your hand up.
-put-006	put your foot down	When you drive on the highway, you can put your foot down on the pedal.
-put-007	put a ring on	During the wedding ceremony, he put a ring on her finger.
-put-008	put a stamp on	Don’t forget to put a stamp on the envelope before mailing it.
-put-009	put the baby to bed	It’s 8 PM; it is time to put the baby to bed.
-put-010	put in your pocket	He folded the secret note and put it in his pocket.
+put-001	put a book away	I put my book away after reading.
+put-002	put the keys on the shelf	I put the keys on the shelf.
+put-003	put money in	I put money in my savings account.
+put-004	put gas in	We will put gas in the van.
+put-005	put your hand up	You can put your hand up in class.
+put-006	put a bag down	I put my bag down here.
+put-007	put a reminder	I will put a reminder on my calendar.
+put-008	put a stamp on	I put a stamp on the envelope.
+put-009	put a plan into action	I can put a plan into action today.
+put-010	put in your pocket	You can put spare change in your pocket.
 
 ### PUT ON + Clothing and Appearance
 
-put-011	put on a coat	It’s freezing outside, so make sure you put on a heavy coat.
-put-012	put on shoes	Wait a minute, I just need to put on my shoes before we leave.
-put-013	put on a hat	The sun is very strong, so you should put on a hat.
-put-014	put on makeup	She wakes up an hour early just to put on her makeup.
-put-015	put on perfume	Before the date, she put on some expensive perfume.
-put-016	put on a tie	You have to put on a tie if you want to enter the formal dining room.
-put-017	put on weight	During the holidays, many people eat a lot and put on weight.
-put-018	put on a show	The circus performers put on an amazing show for the audience.
-put-019	put on a brave face	Even though he was scared, he put on a brave face for the children.
-put-020	put on a smile	Despite feeling sad, she put on a smile for the camera.
+put-011	put on a coat	I put on a coat before leaving.
+put-012	put on shoes	I put on my walking shoes.
+put-013	put on a hat	I will put on a hat outdoors.
+put-014	put on makeup	I can put on makeup for performances.
+put-015	put on perfume	I put on perfume before work.
+put-016	put on a tie	I will put on a tie for interviews.
+put-017	put on music	I put on music while cooking.
+put-018	put on a show	We will put on a show for charity.
+put-019	put on a movie	I put on a movie after dinner.
+put-020	put on a smile	I put on a smile before speaking.
 
 ### PUT + Effort and Investment
 
-put-021	put effort into	If you put effort into your studies, you will get better grades.
-put-022	put time into	Writing a good novel requires you to put a lot of time into it.
-put-023	put energy into	Stop complaining and put your energy into finding a solution.
-put-024	put money into	They decided to put their money into real estate investments.
-put-025	put work into	You can see that the artist put a lot of hard work into this painting.
-put-026	put thought into	She really put thought into buying the perfect anniversary gift.
-put-027	put focus on	The new government will put focus on improving public transport.
-put-028	put emphasis on	Our language school puts emphasis on speaking rather than just grammar.
-put-029	put pressure on	The deadline puts pressure on the team to finish quickly.
-put-030	put a strain on	The financial crisis put a huge strain on their marriage.
+put-021	put effort into	I will put effort into my studies.
+put-022	put time into	I put time into learning English.
+put-023	put energy into	We will put energy into teaching.
+put-024	put money into	I can put money into education.
+put-025	put work into	I put work into my craft.
+put-026	put thought into	I will put thought into my choices.
+put-027	put more focus on	We will put more focus on practical skills.
+put-028	put emphasis on	We will put emphasis on safety.
+put-029	put a little extra in	I put a little extra in savings.
+put-030	put a smile on	Good news puts a smile on my face.
 
 ### PUT + Endings and Limits
 
-put-031	put an end to	The police are trying to put an end to the gang violence in the city.
-put-032	put a stop to	We must put a stop to plastic pollution in our oceans.
-put-033	put a limit on	Parents should put a time limit on how long kids use tablets.
-put-034	put a cap on	The government decided to put a cap on energy prices.
-put-035	put a hold on	We have to put a hold on hiring new staff until the budget is approved.
-put-036	put a restriction on	The airport put a strict restriction on the size of carry-on bags.
-put-037	put a pause on	Let’s put a pause on this discussion and eat lunch.
-put-038	put to rest	The DNA evidence finally put all the rumors to rest.
-put-039	put out of its misery	The horse broke its leg and the vet had to put it out of its misery.
-put-040	put to sleep	Sadly, the dog was so sick that we had to put him to sleep.
+put-031	put away the dishes	I put away the dishes after lunch.
+put-032	put away groceries	I put away the groceries after shopping.
+put-033	put a limit on	I put a limit on spending.
+put-034	put a cap on	We can put a cap on costs.
+put-035	put aside a little money	I put aside a little money weekly.
+put-036	put a lid on	I put a lid on the pot.
+put-037	put the kettle on	I put the kettle on for tea.
+put-038	put to good use	I put leftovers to good use.
+put-039	put my phone away	I put my phone away during meals.
+put-040	put out fresh towels	I put out fresh towels for guests.
 
 ### PUT + Abstract Concepts
 
-put-041	put trust in	You should never put absolute trust in a complete stranger.
-put-042	put faith in	Despite the bad odds, the coach put faith in his youngest player.
-put-043	put hope in	Farmers put their hope in the spring rain to save the crops.
-put-044	put confidence in	The investors put confidence in the CEO’s new strategy.
-put-045	put fear into	The roar of the lion put fear into the hearts of the explorers.
-put-046	put doubt into	The lawyer’s aggressive questioning put doubt into the jury’s minds.
-put-047	put the blame on	It is unfair to put the blame on the intern for a management mistake.
-put-048	put responsibility on	The law puts responsibility on employers to provide a safe workplace.
-put-049	put a value on	It is difficult to put a value on a family heirloom.
-put-050	put a price on	You cannot put a price on your mental and physical health.
+put-041	put trust in	I put trust in my training.
+put-042	put faith in	I will put faith in my ability.
+put-043	put my hopes in	I will put my hopes in education.
+put-044	put my trust in	I put my trust in experience.
+put-045	put a note on	I put a note on the fridge.
+put-046	put a name on	I put my name on the list.
+put-047	put a bookmark in	I put a bookmark in my book.
+put-048	put a little thought into	I put some thought into dinner.
+put-049	put a value on	I can put a value on time.
+put-050	put a price on	We can put a price on our work.
 
 ### PUT IN + Professional Actions
 
-put-051	put in an effort	The team put in a massive effort to win the championship.
-put-052	put in an appearance	The celebrity only put in a brief appearance at the charity gala.
-put-053	put in an application	I put in an application for the management position yesterday.
-put-054	put in a request	The manager put in a request for new office computers.
-put-055	put in a claim	After the car accident, you need to put in an insurance claim.
-put-056	put in a bid	Three construction companies put in a bid to build the bridge.
-put-057	put in an order	The restaurant put in a massive order for fresh seafood.
-put-058	put in a complaint	I had to put in a formal complaint about the terrible hotel service.
-put-059	put in overtime	During the busy holiday season, retail workers often put in overtime.
-put-060	put in hours	To become a master pianist, you have to put in the hours of practice.
+put-051	put in an effort	I put in an effort every day.
+put-052	put in an appearance	We will put in an appearance at graduation.
+put-053	put in an application	I will put in an application for training.
+put-054	put in a request	I can put in a request for support.
+put-055	put in a claim	I will put in a claim for expenses.
+put-056	put in a bid	We will put in a bid for work.
+put-057	put in an order	I will put in an order for books.
+put-058	put in a good word for	I put in a good word for you.
+put-059	put in a few minutes	I put in a few minutes daily.
+put-060	put in hours	I put in hours of practice.
 
 ### PUT + Order and Arrangement
 
-put-061	put in order	The librarian’s job is to put the books in alphabetical order.
-put-062	put into perspective	Seeing the poverty in that country really put my own problems into perspective.
-put-063	put into practice	It’s a great theory, but it will be hard to put into practice.
-put-064	put into effect	The new driving laws will be put into effect starting next month.
-put-065	put into context	To understand the quote, you need to put it into historical context.
-put-066	put on paper	We have agreed verbally, but we need to put the contract on paper.
-put-067	put to music	The famous poem was eventually put to beautiful classical music.
-put-068	put to use	Don’t throw away those old jars; they can be put to good use in the kitchen.
-put-069	put a name to	I know her face, but I just can’t put a name to it.
-put-070	put together	It took me three hours to put the IKEA furniture together.
+put-061	put in order	I will put my notes in order.
+put-062	put into perspective	A walk puts things into perspective.
+put-063	put into practice	I will put theory into practice.
+put-064	put into effect	We will put our plan into effect.
+put-065	put into context	Examples can put facts into context.
+put-066	put on paper	I put goals on paper.
+put-067	put to music	I can put words to music.
+put-068	put to use	I will put my skills to use.
+put-069	put a name to	I can put a name to that song.
+put-070	put together	We will put together a study group.
 
 ### PUT + Communication
 
-put-071	put it simply	To put it simply, the company is completely out of money.
-put-072	put it bluntly	To put it bluntly, your singing voice is absolutely terrible.
-put-073	put it mildly	Saying that the food was bad is putting it mildly; it was toxic.
-put-074	put it nicely	He is, to put it nicely, not the smartest person in the room.
-put-075	put in a good word	Can you put in a good word for me with the hiring manager?
-put-076	put a question to	The journalist decided to put a tough question to the politician.
-put-077	put across an idea	The speaker used visuals to put across his idea effectively.
-put-078	put forward a proposal	The committee put forward a proposal to extend the school day.
-put-079	put out a statement	The royal family put out a statement addressing the recent rumors.
-put-080	put on notice	The landlord put the noisy tenants on notice that they could be evicted.
+put-071	put it simply	I can put it simply for beginners.
+put-072	put it clearly	I can put it clearly in writing.
+put-073	put it another way	I can put it another way.
+put-074	put it nicely	I can put it nicely at work.
+put-075	put in a good word	I will put in a good word.
+put-076	put a question to	We will put a question to our mentor.
+put-077	put across an idea	I can put across an idea clearly.
+put-078	put forward a proposal	I will put forward a proposal for change.
+put-079	put out a statement	We will put out a statement on safety.
+put-080	put a label on	I put a label on each jar.
 
-### PUT + Life, Law, and Danger
+### PUT + Practical Activities
 
-put-081	put at risk	Smoking heavily will put your long-term health at risk.
-put-082	put in danger	The careless driver put everyone on the road in danger.
-put-083	put in jeopardy	The scandal put his entire political career in jeopardy.
-put-084	put on the line	Firefighters put their lives on the line every time an alarm rings.
-put-085	put to the test	The rigorous hiking trail will really put your fitness to the test.
-put-086	put on trial	The suspect will be put on trial for armed robbery next month.
-put-087	put in jail	The judge decided to put the serial thief in jail for five years.
-put-088	put in prison	Murderers are put in high-security prison for life.
-put-089	put out of business	The new supermarket put the small local grocery store out of business.
-put-090	put to death	In some countries, serious criminals are put to death.
+put-081	put food on the table	I put fresh food on the table.
+put-082	put flowers in a vase	I put fresh flowers in a vase.
+put-083	put a picture up	I put a picture up at home.
+put-084	put my feet up	I put my feet up after work.
+put-085	put to the test	We will put our skills to the test.
+put-086	put ideas into action	We will put ideas into action through practice.
+put-087	put learning first	I will put learning first this year.
+put-088	put my education first	I will put my education first today.
+put-089	put a meal together	I put a simple meal together.
+put-090	put safety first	We will put safety first during training.
 
 ### PUT + Idioms and Phrasal Verbs
 
-put-091	put a sock in it	I’m trying to study, so please put a sock in it and be quiet!
-put-092	put two and two together	When I saw them holding hands, I put two and two together.
-put-093	put someone on the spot	Please don’t ask me for a speech and put me on the spot.
-put-094	put someone in their place	The boss finally put the arrogant employee in his place.
-put-095	put the cart before the horse	Buying furniture before buying the house is putting the cart before the horse.
-put-096	put all your eggs in one basket	Diversify your investments; don’t put all your eggs in one basket.
-put-097	put a pin in it	We are out of time, so let’s put a pin in this discussion for tomorrow.
-put-098	put your foot in your mouth	I really put my foot in my mouth when I asked if she was pregnant.
-put-099	put words in my mouth	Stop twisting my argument and don’t put words in my mouth.
-put-100	put the record straight	Let me put the record straight: I did not steal the money.
+put-091	put my phone on silent	I put my phone on silent during meals.
+put-092	put two and two together	I can put two and two together.
+put-093	put out the recycling	I put out the recycling every Friday.
+put-094	put things away	I put things away after using them.
+put-095	put a jacket on	I put a jacket on before leaving.
+put-096	put my goals first	I will put my goals first today.
+put-097	put a pin in it	We will put a pin in it.
+put-098	put my best foot forward	I will put my best foot forward.
+put-099	put a message in writing	I put my message in writing.
+put-100	put the record straight	I will put the record straight.
 
 ## SET
 
-
 ### SET + Time and Limits
 
-set-001	set a time	We need to set a time for our meeting next week.
-set-002	set a date	The engaged couple finally set a date for their wedding in October.
-set-003	set a deadline	The manager set a strict deadline for the project report.
-set-004	set a limit	The bank will set a limit on how much money you can withdraw daily.
-set-005	set a boundary	It is important to set a healthy boundary between work and personal life.
-set-006	set a schedule	The teacher set a schedule for the students to follow during the trip.
-set-007	set an alarm	Don’t forget to set an alarm for 6:00 AM tomorrow morning.
-set-008	set a timer	I set a timer for thirty minutes so the cake doesn’t burn.
-set-009	set the pace	The lead runner set a very fast pace for the rest of the marathon.
-set-010	set the duration	The software allows you to set the duration of the slideshow.
+set-001	set a time	We will set a time for practice.
+set-002	set a date	I will set a date for graduation.
+set-003	set a deadline	I set a deadline for each goal.
+set-004	set a limit	I can set a limit on overtime.
+set-005	set a boundary	I will set a boundary at work.
+set-006	set a schedule	We set a schedule for housework.
+set-007	set an alarm	I set an alarm for training.
+set-008	set a timer	I will set a timer for reading.
+set-009	set the pace	I set the pace for our walk.
+set-010	set the duration	We will set the duration of practice.
 
 ### SET + Goals and Standards
 
-set-011	set a goal	You should set a clear goal if you want to lose weight.
-set-012	set a target	The sales team set a target of selling 1,000 units this month.
-set-013	set an objective	The general set a military objective to capture the hill by dawn.
-set-014	set a standard	This luxury hotel sets a high standard for customer service.
-set-015	set a record	The Olympic swimmer set a new world record in the 100-meter dash.
-set-016	set a precedent	The court’s ruling sets a legal precedent for future copyright cases.
-set-017	set a rule	The principal set a rule that phones are not allowed in classrooms.
-set-018	set a policy	The company set a new policy regarding remote work options.
-set-019	set an expectation	A leader must set a clear expectation for their team members.
-set-020	set a benchmark	The latest smartphone sets a new benchmark in mobile photography.
+set-011	set a goal	I will set a goal for this year.
+set-012	set a target	We will set a target for savings.
+set-013	set an objective	I set an objective for each day.
+set-014	set a standard	I can set a standard for quality.
+set-015	set a record	I will set a record in training.
+set-016	set a precedent	We can set a precedent for fairness.
+set-017	set a rule	We will set a rule about attendance.
+set-018	set a policy	We can set a policy on recycling.
+set-019	set an expectation	I will set an expectation of honesty.
+set-020	set a benchmark	We will set a benchmark for progress.
 
 ### SET + Fix and Arrange
 
-set-021	set the table	Can you help me set the table with forks and knives for dinner?
-set-022	set the stage	The economic crisis set the stage for a political revolution.
-set-023	set a trap	The hunter set a trap in the forest to catch the wild boar.
-set-024	set the scene	The author used descriptive language to set the scene for the murder.
-set-025	set the mood	She lit some candles and played soft music to set the mood.
-set-026	set the tone	The CEO’s enthusiastic speech set a positive tone for the conference.
-set-027	set the agenda	We must set the agenda before the board meeting begins.
-set-028	set the menu	The head chef set the menu for the New Year’s Eve gala.
-set-029	set the rules	When playing a new board game, you first have to set the rules.
-set-030	set the context	The professor gave a brief introduction to set the historical context.
+set-021	set the table	I set the table before work.
+set-022	set the stage	Practice can set the stage for success.
+set-023	set a place	I set a place for our guest.
+set-024	set the scene	I will set the scene for my story.
+set-025	set the mood	Music can set the mood for studying.
+set-026	set the tone	Leaders can set the tone at work.
+set-027	set the agenda	We will set the agenda for training.
+set-028	set the menu	We can set the menu for camp.
+set-029	set the rules	We set the rules before playing.
+set-030	set the context	I will set the context before presenting.
 
-### SET + Fire and Destruction
+### SET + Motivation and Change
 
-set-031	set a fire	It is a crime to deliberately set a fire in a national park.
-set-032	set on fire	The angry protesters flipped a car and set it on fire.
-set-033	set ablaze	A single spark can set a dry forest ablaze in minutes.
-set-034	set alight	The criminal used gasoline to set the abandoned warehouse alight.
-set-035	set off a bomb	The terrorist plot to set off a bomb in the subway was stopped.
-set-036	set off an explosion	The chemical leak set off a massive explosion in the factory.
-set-037	set off an alarm	Burning the toast in the kitchen set off the fire alarm.
-set-038	set out to destroy	The vengeful king set out to destroy his enemy’s kingdom.
-set-039	set in ruins	The severe earthquake set the ancient city in ruins.
-set-040	set to detonate	The explosives were set to detonate at exactly midnight.
+set-031	set a clear intention	I will set a clear intention each morning.
+set-032	set a reminder	I set a reminder for groceries.
+set-033	set the table for dinner	I set the table for dinner.
+set-034	set the temperature	I set the temperature before baking.
+set-035	set a good example	You set a good example at work.
+set-036	set out snacks	I set out snacks for everyone.
+set-037	set my watch	I set my watch this morning.
+set-038	set out to learn	I set out to learn Spanish.
+set-039	set priorities	We will set priorities for community work.
+set-040	set realistic goals	I will set realistic goals for recovery.
 
 ### SET + Movement and Start
 
-set-041	set off	We need to pack the car and set off early to beat the traffic.
-set-042	set out	The explorers set out on a dangerous journey across the ice.
-set-043	set sail	The cruise ship will set sail from Miami to the Bahamas tomorrow.
-set-044	set in motion	The assassination set in motion a chain of events that led to war.
-set-045	set to work	As soon as he arrived at the office, he rolled up his sleeves and set to work.
-set-046	set the ball rolling	I’ll make the first donation to set the ball rolling for the charity.
-set-047	set the wheels in motion	Signing the contract set the wheels in motion for the merger.
-set-048	set about	She immediately set about cleaning the incredibly messy house.
-set-049	set forth	The ancient philosopher set forth his ideas in a famous manuscript.
-set-050	set adrift	The mutinous crew put the captain in a boat and set him adrift.
+set-041	set off	We will set off before sunrise.
+set-042	set out	I will set out to find purpose.
+set-043	set sail	We can set sail after training.
+set-044	set in motion	Research can set change in motion.
+set-045	set to work	We will set to work after breakfast.
+set-046	set the ball rolling	I will set the ball rolling today.
+set-047	set the wheels in motion	We can set the wheels in motion.
+set-048	set about	I will set about learning a trade.
+set-049	set forth	We will set forth our main goals.
+set-050	set aside an hour	I set aside an hour for cooking.
 
 ### SET + Abstract Conditions (Adjectives)
 
-set-051	set free	The animal rescue team set the trapped dolphin free into the ocean.
-set-052	set loose	Someone accidentally set the aggressive guard dogs loose.
-set-053	set straight	Let me set the record straight; I never said those things.
-set-054	set right	He made a terrible mistake, but he is trying his best to set it right.
-set-055	set apart	Her incredible piano skills really set her apart from the other competitors.
-set-056	set aside	The court decided to set aside the previous verdict due to new evidence.
-set-057	set empty	The old mansion was set empty for decades before it was renovated.
-set-058	set open	The heavy wooden doors of the castle were set open for the guests.
-set-059	set closed	The museum was set closed for renovations during the winter season.
-set-060	set bare	The harsh winter set the trees bare of all their leaves.
+set-051	set free	Skills can set me free.
+set-052	set new ideas in motion	Learning can set new ideas in motion.
+set-053	set straight	Facts can set the story straight.
+set-054	set things right	I can set things right today.
+set-055	set apart	Practice can set experts apart.
+set-056	set aside	I set aside a slice for you.
+set-057	set clear limits	I will set clear limits on screen time.
+set-058	set high standards	We will set high standards for teaching.
+set-059	set ground rules	We can set ground rules before training.
+set-060	set clear expectations	We will set clear expectations at work.
 
 ### SET + Mind and Abstract Concepts
 
-set-061	set your mind to	You can achieve anything if you set your mind to it.
-set-062	set your heart on	She has set her heart on becoming a professional ballet dancer.
-set-063	set an example	Parents must act responsibly to set a good example for their children.
-set-064	set a trend	That fashion designer always sets a trend for the upcoming season.
-set-065	set a price	The real estate agent helped us set a competitive price for our house.
-set-066	set a value	It is difficult to set a monetary value on clean air and water.
-set-067	set a task	The teacher set a difficult task for the students to complete over the weekend.
-set-068	set a course	The captain set a course for the nearest island to avoid the storm.
-set-069	set a direction	The new CEO set a bold new direction for the struggling company.
-set-070	set a priority	You must set a priority on your mental health above your job.
+set-061	set your mind to	You can set your mind to learning.
+set-062	set your heart on	You can set your heart on teaching.
+set-063	set an example	I will set an example through service.
+set-064	set a trend	Our reusable bags set a trend.
+set-065	set a price	We will set a price for tutoring.
+set-066	set a value	I can set a value on education.
+set-067	set a task	I will set a task for tomorrow.
+set-068	set a course	We set a course for the coast.
+set-069	set a direction	We can set a direction for research.
+set-070	set a priority	I will set a priority for today.
 
 ### SET + Phrasal Verbs
 
-set-071	set up a business	He took out a loan to set up a small coffee shop business.
-set-072	set up a meeting	The secretary will set up a meeting between the two executives.
-set-073	set up an account	You need to provide your email address to set up an online account.
-set-074	set up a system	The IT department set up a secure system for remote workers.
-set-075	set up a group	We should set up a study group to prepare for the final exam.
-set-076	set down rules	The headmaster set down strict rules about school uniforms.
-set-077	set aside time	You should set aside time every evening to read a book.
-set-078	set aside money	They set aside a little bit of money each month for their vacation.
-set-079	set apart from	His unique voice sets him apart from other pop singers.
-set-080	set upon	The lone traveler was set upon by a pack of hungry wolves.
+set-071	set up a business	I can set up a business after training.
+set-072	set up a meeting	We will set up a meeting with mentors.
+set-073	set up an account	I will set up an account for savings.
+set-074	set up a system	I set up a system for bills.
+set-075	set up a group	We will set up a group for beginners.
+set-076	set down rules	I will set down rules for practice.
+set-077	set aside time	I set aside time for reading.
+set-078	set aside money	I set aside money for tuition.
+set-079	set apart from	Skills can set me apart from others.
+set-080	set my sights on	I will set my sights on graduation.
 
 ### SET + Devices and Objects
 
-set-081	set the clock	During daylight saving time, you must set the clock forward one hour.
-set-082	set the thermostat	I am freezing; who set the thermostat to 60 degrees?
-set-083	set the oven	To bake the cookies, set the oven to 350 degrees Fahrenheit.
-set-084	set the volume	Please set the volume on the television a little lower.
-set-085	set the GPS	Before we start driving, let me set the GPS for the hotel.
-set-086	set a bone	The doctor had to put a cast on his arm to set the broken bone.
-set-087	set the camera	The photographer set the camera on a tripod to avoid blurry photos.
-set-088	set the margins	For this essay, the professor requires you to set the margins to one inch.
-set-089	set the font	Please set the font to Times New Roman, size 12.
-set-090	set the text	The graphic designer set the text to align perfectly with the image.
+set-081	set the clock	I set the kitchen clock today.
+set-082	set the thermostat	We will set the thermostat to save energy.
+set-083	set the oven	I will set the oven before baking.
+set-084	set the volume	I set the volume before practice.
+set-085	set the GPS	We will set the GPS before travel.
+set-086	set up the tent	We set up the tent together.
+set-087	set the camera	I will set the camera for filming.
+set-088	set the margins	I set the margins before writing.
+set-089	set the font	I can set the font for readability.
+set-090	set the text	I will set the text in bold.
 
 ### SET + Idioms and Expressions
 
-set-091	set the world on fire	He’s a decent player, but he’s not going to set the world on fire.
-set-092	set in stone	These plans are just preliminary; nothing is set in stone yet.
-set-093	set the record straight	Let me set the record straight about what actually happened that night.
-set-094	set someone’s teeth on edge	The sound of nails scratching a chalkboard sets my teeth on edge.
-set-095	set eyes on	From the moment he set eyes on her, he knew she was the one.
-set-096	set foot in	I promise I will never set foot in that terrible restaurant again.
-set-097	set great store by	My grandmother sets great store by traditional herbal remedies.
-set-098	set at ease	The doctor’s calm voice quickly set the nervous patient at ease.
-set-099	set at odds	The controversial new policy set the workers at odds with management.
-set-100	set at liberty	After ten years in prison, the innocent man was finally set at liberty.
+set-091	set the day aside	I set the day aside for reading.
+set-092	set a good pace	We set a good pace today.
+set-093	set the record straight	We will set the record straight.
+set-094	set out breakfast	I set out breakfast on the balcony.
+set-095	set eyes on	I set eyes on the sea today.
+set-096	set foot in	We set foot in the new library.
+set-097	set great store by	I set great store by education.
+set-098	set at ease	Practice can set me at ease.
+set-099	set a routine	I set a routine for the mornings.
+set-100	set my own pace	I will set my own pace for learning.
 
 ## GO
 
-
 ### GO TO + Places and Destinations
 
-go-001	go to work	He wakes up at 6 AM every day to go to work in the city.
-go-002	go to school	Children in most countries must go to school until they are teenagers.
-go-003	go to bed	I am completely exhausted; I’m going to go to bed early.
-go-004	go to church	My grandparents dress up nicely to go to church every Sunday.
-go-005	go to hospital	She fell off her bike and had to go to the hospital for an X-ray.
-go-006	go to prison	If you commit armed robbery, you will likely go to prison.
-go-007	go to the store	We are out of milk, so I need to go to the grocery store.
-go-008	go to the bank	I need to go to the bank to deposit this large check.
-go-009	go for a walk	It is a beautiful evening; let’s go for a walk in the park.
-go-010	go for a run	He likes to put on his headphones and go for a run at dawn.
+go-001	go to work	I go to work with purpose.
+go-002	go to school	I will go to school to learn.
+go-003	go to bed	I go to bed before ten.
+go-004	go to church	I go to church for reflection.
+go-005	go to the park	I go to the park after breakfast.
+go-006	go to college	I go to college by bus.
+go-007	go to the store	We will go to the store for supplies.
+go-008	go to the bank	I will go to the bank after work.
+go-009	go for a walk	I go for a walk to think.
+go-010	go for a run	I go for a run before breakfast.
 
 ### GO + Activities (V-ing)
 
-go-011	go shopping	My friends and I usually go shopping at the mall on Saturdays.
-go-012	go swimming	It is too hot today; let’s go swimming in the pool.
-go-013	go fishing	My dad and I used to wake up early to go fishing on the lake.
-go-014	go dancing	They got dressed up to go dancing at the nightclub.
-go-015	go skiing	Every winter, our family travels to Colorado to go skiing.
-go-016	go hiking	We bought new boots because we plan to go hiking in the mountains.
-go-017	go running	If you want to build stamina, you should go running every day.
-go-018	go camping	We bought a large tent to go camping in the national park.
-go-019	go sailing	The breeze is perfect today to take the boat and go sailing.
-go-020	go surfing	Australians love to grab their boards and go surfing at the beach.
+go-011	go shopping	We go shopping on Saturdays.
+go-012	go swimming	I go swimming to stay fit.
+go-013	go fishing	I will go fishing to unwind.
+go-014	go dancing	We go dancing on weekends.
+go-015	go skiing	We will go skiing after training.
+go-016	go hiking	We can go hiking to build endurance.
+go-017	go running	I go running before class.
+go-018	go camping	We will go camping to learn teamwork.
+go-019	go sailing	I can go sailing after lessons.
+go-020	go surfing	I will go surfing after practice.
 
-### GO + Changes of State (Usually Negative)
+### GO + Everyday Outings
 
-go-021	go bad	If you leave milk out of the fridge, it will quickly go bad.
-go-022	go bald	Many men start to go bald when they reach their forties.
-go-023	go blind	Without proper eye treatment, the disease could cause him to go blind.
-go-024	go deaf	Listening to music at maximum volume can make you go deaf over time.
-go-025	go crazy	Being locked in a tiny room for days would make anyone go crazy.
-go-026	go insane	The serial killer pleaded not guilty by claiming he had gone insane.
-go-027	go mad	The king started to go mad and ordered his own guards executed.
-go-028	go quiet	When the tiger approached the jeep, the entire tourist group went quiet.
-go-029	go wrong	We planned everything perfectly, but something still went wrong.
-go-030	go missing	The hiker went missing in the forest for three days before being found.
+go-021	go well together	These colors go well together.
+go-022	go beyond the basics	I will go beyond the basics in math.
+go-023	go at my own pace	I go at my own pace.
+go-024	go far	I can go far with good advice.
+go-025	go further	We will go further with practice.
+go-026	go deeper	I will go deeper into research.
+go-027	go for coffee	We go for coffee after our walk.
+go-028	go quiet	I go quiet before speaking.
+go-029	go according to plan	Everything went according to plan.
+go-030	go to the library	I go to the library on Fridays.
 
-### GO + Colors and Conditions
+### GO + Places and Activities
 
-go-031	go red	She was so embarrassed that her face immediately went bright red.
-go-032	go white	When he saw the ghost in the window, his face went completely white.
-go-033	go pale	The patient went pale and suddenly fainted in the waiting room.
-go-034	go dark	The storm knocked out the power lines, and the whole city went dark.
-go-035	go green	Many companies are trying to go green by using solar energy.
-go-036	go cold	The soup was left on the table for an hour and went completely cold.
-go-037	go dead	My phone went dead because I forgot to charge the battery.
-go-038	go numb	My fingers went numb from playing in the snow without gloves.
-go-039	go bankrupt	The airline went bankrupt during the global travel restrictions.
-go-040	go broke	If you keep spending money on expensive clothes, you will go broke.
+go-031	go outside	I go outside for fresh air.
+go-032	go upstairs	I go upstairs to read.
+go-033	go downstairs	I go downstairs for breakfast.
+go-034	go for lunch	We go for lunch at noon.
+go-035	go green	We will go green at work.
+go-036	go with	This soup goes well with bread.
+go-037	go to the market	We go to the market early.
+go-038	go to the beach	We go to the beach on Sundays.
+go-039	go on a picnic	We went on a picnic yesterday.
+go-040	go for a bike ride	I go for a bike ride after work.
 
 ### GO + Phrasal Directions
 
-go-041	go up	The price of gasoline continues to go up every single year.
-go-042	go down	The stock market went down significantly after the bad news.
-go-043	go in	It is starting to rain hard; we should probably go in the house.
-go-044	go out	I don’t want to cook tonight; let’s go out for dinner.
-go-045	go away	The dog was barking aggressively, so I yelled at it to go away.
-go-046	go back	I forgot my wallet, so I have to go back to the restaurant to get it.
-go-047	go over	The teacher will go over the exam answers on the board.
-go-048	go through	The country had to go through a terrible economic depression.
-go-049	go under	During the recession, many small businesses unfortunately went under.
-go-050	go ahead	I’m not ready yet, so you go ahead and I will catch up later.
+go-041	go up	We go up the hill for sunrise.
+go-042	go down	We go down to the river.
+go-043	go in	We will go in prepared for questions.
+go-044	go out	I go out for exercise.
+go-045	go away	We go away for the weekend.
+go-046	go back	I can go back to school.
+go-047	go over	I go over my notes daily.
+go-048	go through	We will go through the plan together.
+go-049	go around	We go around the lake each morning.
+go-050	go ahead	I will go ahead with my plan.
 
-### GO + Business and Status
+### GO + Work and Leisure
 
-go-051	go out of business	The rise of digital media caused the DVD rental store to go out of business.
-go-052	go into business	The two brothers decided to go into business together and open a bakery.
-go-053	go on strike	The factory workers voted to go on strike for better wages.
-go-054	go on a break	You have been working for four hours; you should go on a break.
-go-055	go on leave	She is going to go on maternity leave for six months after the baby is born.
-go-056	go into debt	Many college students go into massive debt to pay for their tuition.
-go-057	go public	The successful tech startup decided to go public on the stock exchange.
-go-058	go private	The wealthy billionaire bought the company and decided to let it go private.
-go-059	go online	To register for the classes, you need to go online and fill out a form.
-go-060	go unnoticed	His hard work in the background often goes unnoticed by the boss.
+go-051	go to a café	I go to a café for breakfast.
+go-052	go into business	I can go into business after college.
+go-053	go out for dinner	We go out for dinner on Fridays.
+go-054	go on a break	We will go on a break after class.
+go-055	go on leave	I go on leave next week.
+go-056	go on holiday	We go on holiday in June.
+go-057	go public	Companies can go public to raise funds.
+go-058	go to the gym	I go to the gym before work.
+go-059	go online	I go online to study.
+go-060	go to a class	I go to a class on Saturdays.
 
 ### GO + Transportation and Travel
 
-go-061	go by car	It is much faster to go by car than to take the crowded bus.
-go-062	go by bus	Since I don’t have a license, I always go to work by bus.
-go-063	go by train	In Europe, it is very popular to travel between countries and go by train.
-go-064	go by plane	To cross the ocean, you have no choice but to go by plane.
-go-065	go by boat	Before airplanes, people had to go by boat to reach America.
-go-066	go on foot	The market is just around the corner, so it’s easiest to go on foot.
-go-067	go for a drive	On Sunday afternoons, we like to go for a drive in the countryside.
-go-068	go on a trip	They packed their suitcases to go on a trip to Hawaii.
-go-069	go on a journey	The fantasy novel is about an elf who goes on an epic journey.
-go-070	go on a voyage	The ancient explorers went on a dangerous voyage across the sea.
+go-061	go by car	I will go by car to training.
+go-062	go by bus	I go by bus to class.
+go-063	go by train	We will go by train to college.
+go-064	go by plane	We can go by plane for research.
+go-065	go by boat	We will go by boat to school.
+go-066	go on foot	I go on foot to work.
+go-067	go for a drive	I go for a drive on Sundays.
+go-068	go on a trip	We will go on a trip for research.
+go-069	go on a journey	I will go on a journey of discovery.
+go-070	go on a voyage	We will go on a voyage for science.
 
 ### GO + Time and Events
 
-go-071	go on a date	He is nervous because he is going to go on a date tonight.
-go-072	go to a party	We bought a nice bottle of wine to take when we go to a party.
-go-073	go to a concert	I managed to get front-row tickets to go to a rock concert.
-go-074	go to a meeting	The manager had to leave early to go to a meeting with clients.
-go-075	go to an interview	Dress formally when you go to a job interview.
-go-076	go smoothly	The wedding went smoothly without a single problem.
-go-077	go badly	The presentation went badly because the projector broke down.
-go-078	go well	Did the surgery go well, or were there complications?
-go-079	go unpunished	In a just society, corrupt politicians should not go unpunished.
-go-080	go unsaid	Some things are better left to go unsaid during an argument.
+go-071	go to a workshop	I will go to a workshop on leadership.
+go-072	go to a party	We will go to a party after graduation.
+go-073	go to a concert	I can go to a concert for charity.
+go-074	go to a meeting	I will go to a meeting about training.
+go-075	go to an interview	I will go to an interview prepared.
+go-076	go smoothly	Training can go smoothly with planning.
+go-077	go as planned	The trip went as planned.
+go-078	go well	Practice can go well with feedback.
+go-079	go for a swim	I go for a swim on Sundays.
+go-080	go to the movies	We go to the movies on weekends.
 
 ### GO + Idioms 1
 
-go-081	go the extra mile	To provide excellent customer service, you must go the extra mile.
-go-082	go out of your way	He went out of his way to help me fix my broken bicycle.
-go-083	go against the grain	It is hard to go against the grain and disagree with popular opinion.
-go-084	go hand in hand	Diet and exercise go hand in hand when trying to lose weight.
-go-085	go without saying	It goes without saying that you will be paid for the extra hours.
-go-086	go up in smoke	When the deal collapsed, all our hard work went up in smoke.
-go-087	go down in history	The brave soldier will go down in history as a national hero.
-go-088	go to your head	Don’t let this promotion go to your head and make you arrogant.
-go-089	go with the flow	When traveling in a foreign country, sometimes you just have to go with the flow.
-go-090	go cold turkey	Quitting smoking is extremely difficult if you try to go cold turkey.
+go-081	go the extra mile	I will go the extra mile for students.
+go-082	go out of your way	You can go out of your way daily.
+go-083	go at a steady pace	I go at a steady pace.
+go-084	go hand in hand	Practice and patience can go hand in hand.
+go-085	go straight to work	I will go straight to work after class.
+go-086	go to a museum	We went to a museum on Saturday.
+go-087	go down in history	Discoveries can go down in history.
+go-088	go to a festival	I went to a festival last weekend.
+go-089	go with the flow	I can go with the flow during change.
+go-090	go without social media	I enjoy mornings without social media.
 
 ### GO + Idioms 2
 
-go-091	go Dutch	When we go out to restaurants, my friends and I always go Dutch.
-go-092	go bananas	The kids are going to go bananas when they see the huge bouncy castle.
-go-093	go nuts	My dad will go nuts if he finds out I crashed his new car.
-go-094	go to pieces	She went to pieces and started sobbing when she heard the bad news.
-go-095	go off the rails	The actor’s career went off the rails after he was arrested for drugs.
-go-096	go off the deep end	He went off the deep end and quit his job to join a cult.
-go-097	go a long way	A simple ”thank you” can go a long way in building good relationships.
-go-098	go halves	The pizza is ten dollars, so we can just go halves on it.
-go-099	go round in circles	We have been arguing for an hour, just going round in circles without a solution.
-go-100	go back to the drawing board	The prototype failed the test, so we have to go back to the drawing board.
+go-091	go back to basics	We will go back to basics in training.
+go-092	go beyond expectations	I will go beyond expectations at work.
+go-093	go the distance	We will go the distance in training.
+go-094	go for a ride	We went for a ride after lunch.
+go-095	go to a bakery	I go to a bakery for bread.
+go-096	go on a budget trip	We went on a budget trip.
+go-097	go a long way	Kindness can go a long way.
+go-098	go halves	We will go halves on textbooks.
+go-099	go for a stroll	We go for a stroll after dinner.
+go-100	go back for more	We went back for more soup.
 
 ## COME
 
-
 ### COME TO + States and Conclusions
 
-come-001	come to an end	Even the most beautiful vacation must eventually come to an end.
-come-002	come to a stop	The train slowly came to a stop at the final station.
-come-003	come to a halt	Traffic came to a complete halt due to the massive accident.
-come-004	come to an agreement	After hours of negotiation, the two sides finally came to an agreement.
-come-005	come to a conclusion	Based on the evidence, the detective came to a surprising conclusion.
-come-006	come to a decision	We have debated enough; it is time to come to a decision.
-come-007	come to an understanding	The rival companies came to a mutual understanding to share the market.
-come-008	come to a compromise	Both sides had to give up something to come to a compromise.
-come-009	come to a realization	He finally came to a realization that his toxic job was making him sick.
-come-010	come to terms with	It takes time to come to terms with the death of a loved one.
+come-001	come to an end	Our walk came to a peaceful end.
+come-002	come to a stop	The bus came to a smooth stop.
+come-003	come to visit	Our guests will come to visit soon.
+come-004	come to an agreement	We can come to an agreement on goals.
+come-005	come to a conclusion	I can come to a conclusion after research.
+come-006	come to a decision	We will come to a decision today.
+come-007	come to an understanding	We can come to an understanding through discussion.
+come-008	come to a compromise	We will come to a compromise on costs.
+come-009	come to a realization	I came to a realization about cooking.
+come-010	come early to help	I came early to help set up.
 
 ### COME TO + Senses and Life
 
-come-011	come to your senses	Stop this foolish plan and come to your senses before you get hurt!
-come-012	come to life	The painting was so realistic that the tiger almost seemed to come to life.
-come-013	come to light	The corruption scandal only came to light after the brave journalist’s report.
-come-014	come to mind	When you think of Italy, pizza and pasta immediately come to mind.
-come-015	come to power	The ruthless dictator came to power through a violent military coup.
-come-016	come to nothing	All our hard work planning the event came to nothing when it rained.
-come-017	come to fruition	After years of research, his scientific theory finally came to fruition.
-come-018	come to a head	The tension between the workers and the boss came to a head on Friday.
-come-019	come to blows	The two angry men argued loudly and almost came to blows in the street.
-come-020	come to the rescue	When the cat was stuck in the tree, the fire department came to the rescue.
+come-011	come home	I come home before dinner.
+come-012	come to life	Ideas come to life through action.
+come-013	come to light	New ideas came to light today.
+come-014	come to mind	Solutions can come to mind during walks.
+come-015	come to the shop	I can come to the shop now.
+come-016	come to lunch	I can come to lunch today.
+come-017	come to fruition	Plans can come to fruition with patience.
+come-018	come to the park	We come to the park for sunshine.
+come-019	come to grips with	We will come to grips with new challenges.
+come-020	come to the rescue	Training can come to the rescue.
 
 ### COME + Adjectives (Transformations)
 
-come-021	come alive	The quiet city really comes alive at night during the summer festival.
-come-022	come true	If you work hard enough, your biggest dreams can actually come true.
-come-023	come loose	Check the tires on your bike; one of the screws has come loose.
-come-024	come undone	Her neatly tied shoelaces had come undone during the long run.
-come-025	come clean	The criminal decided to come clean and confess everything to the police.
-come-026	come close	We didn’t win the championship, but we came incredibly close.
-come-027	come easy	Learning a new language does not come easy to most older adults.
-come-028	come natural	Playing the piano comes natural to him; he never even practices.
-come-029	come cheap	High-quality leather boots look great, but they do not come cheap.
-come-030	come short	We tried to raise a million dollars for charity, but we came short by a few thousand.
+come-021	come alive	I come alive when teaching.
+come-022	come true	Dreams can come true through effort.
+come-023	come along	I can come along for the walk.
+come-024	come inside	I come inside for a cool drink.
+come-025	come in early	I come in early on Mondays.
+come-026	come close	I can come close to my goal.
+come-027	come easy	Success can come easy with experience.
+come-028	come with practice	Skills come with practice and patience.
+come-029	come with breakfast	The room comes with breakfast.
+come-030	come back	I will come back after lunch.
 
 ### COME + Phrasal Verbs
 
-come-031	come up with	We need to come up with a brilliant idea for the marketing campaign.
-come-032	come up against	The new government policy has come up against fierce opposition.
-come-033	come up short	The basketball player jumped for the ball but came up short.
-come-034	come up smelling of roses	Despite the massive scandal, the CEO managed to come up smelling of roses.
-come-035	come up in the world	Since getting that executive job, he has really come up in the world.
-come-036	come up dry	The well has completely come up dry due to the severe drought.
-come-037	come upon	While hiking, we came upon a beautiful hidden waterfall in the forest.
-come-038	come out	The famous author’s new book will come out in stores next week.
-come-039	come in	Please wipe your muddy shoes on the mat before you come in.
-come-040	come over	If you are bored tonight, you should come over to my house and watch a movie.
+come-031	come up with	I can come up with new ideas.
+come-032	come by	I can come by this evening.
+come-033	come out for a walk	I came out for a walk.
+come-034	come out ahead	I might come out ahead through planning.
+come-035	come up in the world	I can come up in the world.
+come-036	come in different sizes	These shirts come in different sizes.
+come-037	come upon	I might come upon a new opportunity.
+come-038	come out	The sun came out after breakfast.
+come-039	come in	Applications can come in before noon.
+come-040	come over	I can come over after work.
 
 ### COME + Events and Attendance
 
-come-041	come to a party	Are you going to come to Sarah’s birthday party on Saturday?
-come-042	come to a meeting	The regional manager will come to a meeting at our office today.
-come-043	come to an event	Over a thousand people are expected to come to the charity event.
-come-044	come to dinner	My parents invited my new girlfriend to come to dinner.
-come-045	come to breakfast	Wake up, the eggs are ready; come to breakfast while it’s hot!
-come-046	come into play	Your advanced math skills will really come into play in this engineering job.
-come-047	come into effect	The new driving regulations will come into effect on January first.
-come-048	come into force	The international peace treaty has officially come into force.
-come-049	come into view	As the fog lifted, the massive mountain finally came into view.
-come-050	come into sight	After days at sea, the coastline slowly came into sight.
+come-041	come to a party	I can come to the party tonight.
+come-042	come to a meeting	I will come to a meeting prepared.
+come-043	come to an event	I can come to an event on careers.
+come-044	come to dinner	We will come to dinner after practice.
+come-045	come to breakfast	I will come to breakfast before training.
+come-046	come into play	Experience can come into play at work.
+come-047	come into effect	Rules can come into effect next month.
+come-048	come into force	Policies can come into force tomorrow.
+come-049	come into view	Goals can come into view through planning.
+come-050	come into sight	The finish line can come into sight.
 
 ### COME + Time and Order
 
-come-051	come first	In this company, customer safety must always come first.
-come-052	come last	I didn’t study for the spelling bee, so I came last in the competition.
-come-053	come second	He ran a great race, but he still came second to the champion.
-come-054	come early	If you want a good seat at the concert, you have to come early.
-come-055	come late	It is considered very rude to come late to a job interview.
-come-056	come on time	Please make sure the delivery trucks come on time tomorrow.
-come-057	come right away	When I called the plumber, he promised to come right away.
-come-058	come eventually	Be patient; success will come eventually if you keep working hard.
-come-059	come in time	The ambulance didn’t come in time to save the accident victim.
-come-060	come next	After we finish the appetizers, the main course will come next.
+come-051	come first	My health comes first during training.
+come-052	come with a smile	I come to work with a smile.
+come-053	come in second	Our team came in second today.
+come-054	come early	I will come early for practice.
+come-055	come a little earlier	I can come a little earlier.
+come-056	come on time	I come on time for class.
+come-057	come right away	I can come right away to help.
+come-058	come eventually	Progress can come eventually with practice.
+come-059	come in time	The bus came in time for lunch.
+come-060	come next	New challenges can come next.
 
 ### COME + From and With
 
-come-061	come from abroad	Many of the tourists visiting the museum come from abroad.
-come-062	come from nothing	The billionaire came from nothing and built his empire from scratch.
-come-063	come with a guarantee	This expensive washing machine comes with a ten-year guarantee.
-come-064	come with instructions	The difficult furniture does not even come with instructions.
-come-065	come with experience	True wisdom does not come from books; it comes with experience.
-come-066	come highly recommended	The new Italian restaurant comes highly recommended by food critics.
-come-067	come naturally	Public speaking does not come naturally to her; she has to practice.
-come-068	come highly rated	The movie comes highly rated, so I expect it to be excellent.
-come-069	come heavily guarded	The president’s convoy always comes heavily guarded by secret service.
-come-070	come fully equipped	The rental apartment comes fully equipped with modern appliances.
+come-061	come from abroad	Students can come from abroad to study.
+come-062	come from hard work	Progress can come from hard work.
+come-063	come with a guarantee	Tools can come with a guarantee.
+come-064	come with instructions	Kits can come with instructions for beginners.
+come-065	come with experience	Confidence comes with experience.
+come-066	come highly recommended	Courses can come highly recommended by graduates.
+come-067	come naturally	Teaching can come naturally to me.
+come-068	come ready to learn	Students can come ready to learn.
+come-069	come well prepared	I come well prepared for class.
+come-070	come fully equipped	Workshops can come fully equipped for training.
 
-### COME + Money, Business, and Pressure
+### COME + Shopping and Work
 
-come-071	come under fire	The politician came under fire for his controversial comments.
-come-072	come under attack	The small village came under attack by the rebel forces at dawn.
-come-073	come under pressure	The manager came under pressure to fire the underperforming staff.
-come-074	come into money	She was able to buy a mansion after she came into money.
-come-075	come into a fortune	He never had to work again after he came into a massive fortune.
-come-076	come into wealth	It changes a person’s perspective when they suddenly come into wealth.
-come-077	come into an inheritance	When his rich grandfather died, he came into a large inheritance.
-come-078	come down in price	I will buy that laptop when it finally comes down in price.
-come-079	come off it	Oh, come off it! You don’t actually believe aliens built the pyramids!
-come-080	come off well	He spoke confidently during the debate and really came off well.
+come-071	come with a receipt	The order comes with a receipt.
+come-072	come in handy at home	This basket comes in handy at home.
+come-073	come in many colors	These cups come in many colors.
+come-074	come back stronger	I come back stronger after a rest.
+come-075	come forward	I can come forward with a proposal.
+come-076	come together	We can come together for a cause.
+come-077	come across	I might come across a new opportunity.
+come-078	come down in price	Books can come down in price.
+come-079	come off	The lid comes off easily.
+come-080	come off well	Presentations can come off well with practice.
 
 ### COME + Idioms 1
 
-come-081	come rain or shine	I will be at your wedding, come rain or shine!
-come-082	come a long way	Mobile phones have come a long way since the heavy brick models of the 80s.
-come-083	come out of your shell	At college, the shy boy finally started to come out of his shell and make friends.
-come-084	come down to earth	After winning the lottery, he needs to come down to earth and be realistic.
-come-085	come hell or high water	I will finish writing this novel by Friday, come hell or high water.
-come-086	come out of nowhere	The speeding car came out of nowhere and almost hit us!
-come-087	come out of the woodwork	When he won the lottery, old ”friends” started to come out of the woodwork.
-come-088	come up in conversation	Your name came up in conversation when I was talking to the boss today.
-come-089	come to a standstill	During the blizzard, all traffic in the city came to a complete standstill.
-come-090	come to grief	If you drive that fast on an icy road, you will surely come to grief.
+come-081	come to practice	I come to practice rain or shine.
+come-082	come a long way	I can come a long way through practice.
+come-083	come out of your shell	You can come out of your shell gradually.
+come-084	come down to earth	I come down to earth after success.
+come-085	come prepared	I come prepared for every lesson.
+come-086	come out of nowhere	Ideas can come out of nowhere.
+come-087	come in pairs	These socks come in pairs.
+come-088	come up in conversation	Goals can come up in conversation.
+come-089	come with a lid	This cup comes with a lid.
+come-090	come from nearby farms	Our vegetables come from nearby farms.
 
 ### COME + Idioms 2
 
-come-091	come full circle	Fashion always comes full circle; styles from the 90s are popular again.
-come-092	come as a surprise	His sudden resignation came as a massive surprise to everyone in the office.
-come-093	come as a shock	The news of the actor’s sudden death came as a terrible shock to his fans.
-come-094	come in handy	Don’t throw away that old rope; it might come in handy one day.
-come-095	come into your own	In her second year of law school, she really started to come into her own.
-come-096	come apart at the seams	The stressed teacher was coming apart at the seams trying to manage the loud kids.
-come-097	come down on	The judge promised to come down hard on violent criminals in the city.
-come-098	come to think of it	Come to think of it, I don’t think I’ve ever seen you wear a tie before.
-come-099	come into existence	The universe is believed to have come into existence after the Big Bang.
-come-100	come to pass	The prophet’s warning of a great flood unfortunately came to pass.
-
+come-091	come full circle	Life can come full circle through teaching.
+come-092	come as a surprise	Success can come as a surprise.
+come-093	come as a gift	The book came as a gift.
+come-094	come in handy	This small bag comes in handy.
+come-095	come into your own	You can come into your own through practice.
+come-096	come into season	Mangoes come into season in summer.
+come-097	come to collect	I have come to collect my order.
+come-098	come to see	I have come to see what matters.
+come-099	come into existence	Schools can come into existence through effort.
+come-100	come to pass	My dream of teaching came to pass.

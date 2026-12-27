@@ -4,8 +4,6 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -57,8 +55,8 @@ fun Home() {
                     color = colors.primary,
                     modifier = Modifier.weight(1f).padding(start = 8.dp),
                 )
-                Action(Icons.Rounded.Air, "Breathing exercise") { nav.go("breathing") }
-                Action(Icons.Rounded.Refresh, "Refresh podcasts", !busy) { vm.refresh() }
+                Action(Symbols.Air, "Breathing exercise") { nav.go("breathing") }
+                Action(Symbols.Refresh, "Refresh podcasts", !busy) { vm.refresh() }
             }
             Text(
                 when (hour) {
@@ -96,9 +94,9 @@ fun Home() {
             items(recent.filter { it.id != hero.id }.take(3)) { EpisodeRow(it) }
             item { Section("More listening") }
             listOf(
-                    "Relaxed listening" to Icons.Rounded.Spa,
-                    "Something new" to Icons.Rounded.Explore,
-                    "Recently played" to Icons.Rounded.History,
+                    "Relaxed listening" to Symbols.Spa,
+                    "Something new" to Symbols.Explore,
+                    "Recently played" to Symbols.History,
                 )
                 .forEach { (title, icon) ->
                     item {
@@ -120,7 +118,7 @@ fun Home() {
                     var expanded by rememberSaveable { mutableStateOf(false) }
                     ItemAction(
                         "Favourite podcasts",
-                        Icons.Rounded.Podcasts,
+                        Symbols.Podcasts,
                         if (expanded) "Hide" else "Show all",
                     ) {
                         expanded = !expanded
@@ -134,12 +132,12 @@ fun Home() {
                     Empty("Gathering podcasts from public feeds…")
                 } else {
                     Empty("Your library is quiet. Connect to the internet to find a podcast.")
-                    Button({ vm.refresh() }) { Text("Try again") }
+                    PrimaryButton({ vm.refresh() }) { Text("Try again") }
                 }
             }
         item {
             if (error && !busy)
-                ItemAction("Some feeds couldn’t refresh", Icons.Rounded.Refresh, "Retry") {
+                ItemAction("Some feeds couldn’t refresh", Symbols.Refresh, "Retry") {
                     vm.refresh()
                 }
             Spacer(Modifier.height(16.dp))
@@ -151,44 +149,14 @@ fun Home() {
 private fun Featured(e: Episode, pos: Long) {
     val nav = Nav.current
     val vm = VM.current
-    val accent = colors.primary
+    val palette = coverTone(e.art)
     val panel = colors.surfaceContainer
+    val tint = tone(lerp(panel, palette?.color ?: colors.surfaceContainerHighest, .32f), Finish.artwork)
     Box(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(panel).clickable {
+        Modifier.fillMaxWidth().clip(Finish.panel).mediaWash(panel, tint).clickable {
             nav.listen(vm, e)
         }
     ) {
-        Canvas(Modifier.matchParentSize()) {
-            val w = size.width
-            val h = size.height
-            drawCircle(accent.copy(.5f), w * .075f, Offset(w * .83f, h * .25f))
-            for (i in 0..3) {
-                val y = h * (.44f + .12f * i)
-                val path =
-                    Path().apply {
-                        moveTo(0f, h)
-                        lineTo(w * .24f, h)
-                        cubicTo(w * .43f, h * .84f, w * .5f, y + h * .1f, w * .6f, y + h * .16f)
-                        cubicTo(
-                            w * .72f,
-                            y + h * .23f,
-                            w * .85f,
-                            y - h * (.33f - .09f * i),
-                            w,
-                            y - h * .12f,
-                        )
-                        lineTo(w, h)
-                        close()
-                    }
-                drawPath(path, lerp(panel, accent, .32f - .07f * i))
-            }
-            drawRect(
-                Brush.horizontalGradient(
-                    listOf(panel, panel.copy(.93f), Color.Transparent),
-                    endX = w * .94f,
-                )
-            )
-        }
         Column(Modifier.padding(24.dp)) {
             Small(if (pos > 0) "CONTINUE LISTENING" else "START LISTENING", color = colors.primary)
             Text(
@@ -204,7 +172,7 @@ private fun Featured(e: Episode, pos: Long) {
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Art(e.art, e.show, 46.dp)
+                Art(e.art, e.show, 46.dp, palette)
                 Column(Modifier.weight(1f)) {
                     Text(
                         e.show,

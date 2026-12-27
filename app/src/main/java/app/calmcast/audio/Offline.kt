@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.pm.ServiceInfo
 import android.media.*
 import android.os.*
-import androidx.core.app.NotificationCompat
 import androidx.room.withTransaction
 import androidx.work.*
 import app.calmcast.*
@@ -64,19 +63,19 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
     private val catalog = (app as CalmCast).catalog
     private val dao = catalog.dao
 
-    private suspend fun foreground(title: String) {
-        val manager = app.getSystemService(NotificationManager::class.java)
-        manager.createNotificationChannel(
-            NotificationChannel("tasks", "Background tasks", NotificationManager.IMPORTANCE_LOW)
-        )
-        val note =
-            NotificationCompat.Builder(app, "tasks")
-                .setContentTitle(title)
-                .setOngoing(true)
-                .setSilent(true)
-                .setSmallIcon(android.R.drawable.stat_sys_download)
-                .addAction(0, "Cancel", WorkManager.getInstance(app).createCancelPendingIntent(id))
-                .build()
+    private var detail = "CalmCast"
+    private var lastUpdate = 0L
+    private var lastStage = ""
+    private var lastValue: Int? = null
+    private val cancel by lazy { WorkManager.getInstance(app).createCancelPendingIntent(id) }
+
+    private suspend fun foreground(title: String, percent: Int? = null) {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (title == lastStage && (percent == lastValue || (lastValue != null && now - lastUpdate < 1000L))) return
+        lastUpdate = now
+        lastStage = title
+        lastValue = percent
+        val note = Alerts.progress(app, title, detail, episode, percent, cancel)
         val type =
             if (Build.VERSION.SDK_INT >= 35 && key == GENERATE)
                 ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
@@ -84,9 +83,20 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
         setForeground(ForegroundInfo(id.hashCode() and 0x7fffffff, note, type))
     }
 
+    private fun report(success: Boolean) {
+        val title = when (key) {
+            MODEL -> if (success) "English subtitles are ready" else "Couldn’t prepare English subtitles"
+            GENERATE -> if (success) "Subtitles ready" else "Couldn’t generate subtitles"
+            else -> if (success) "Episode saved for offline listening" else "Download failed"
+        }
+        Alerts.post(app, Alerts.RESULTS, "$key:$episode", title, detail, episode)
+    }
+
     override suspend fun doWork(): Result =
         withContext(Dispatchers.IO) {
             try {
+                val item = if (key == MODEL) null else dao.episode(episode) ?: return@withContext Result.failure()
+                detail = item?.title ?: "Built-in English voice model"
                 foreground(
                     when (key) {
                         MODEL -> "Preparing built-in English subtitles"
@@ -97,7 +107,8 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
                 when (key) {
                     MODEL -> BundledEnglish.use(app) {}
                     GENERATE -> {
-                        val e = dao.episode(episode) ?: return@withContext Result.failure()
+                        val e = requireNotNull(item)
+                        if (dao.transcriptFor(episode).first() != null) return@withContext Result.success()
                         val lastCheck = inputData.getLong("checked", 0L)
                         if (
                             lastCheck > 0 && !(app as CalmCast).prefs.values.first().autoSubtitles()
@@ -112,6 +123,7 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
                                 (recent || !Captions(catalog).retrieve(e))
                         ) {
                             ensureActive()
+                            foreground("Preparing English model")
                             setProgress(workDataOf("stage" to "Preparing English model…"))
                             BundledEnglish.use(app) {
                                 if (dao.transcriptFor(episode).first() == null) generate()
@@ -120,12 +132,14 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
                     }
                     else -> {
                         val part = File(app.filesDir, "$episode.part")
-                        transfer(dao.episode(episode)!!.audio, part, 512L * 1024 * 1024, true)
+                        transfer(requireNotNull(item).audio, part, 512L * 1024 * 1024, true)
                         ensureActive()
                         check(part.renameTo(app.audio(episode)))
                         dao.download(Download(episode, "Saved", app.audio(episode).length()))
                     }
                 }
+                ensureActive()
+                report(true)
                 Result.success()
             } catch (e: CancellationException) {
                 throw e
@@ -134,7 +148,12 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
                     dao.download(
                         Download(episode, "Try again", File(app.filesDir, "$episode.part").length())
                     )
-                if (e is IOException && runAttemptCount < 2) Result.retry() else Result.failure()
+                if (e is IOException && runAttemptCount < 2) Result.retry()
+                else {
+                    ensureActive()
+                    report(false)
+                    Result.failure()
+                }
             }
         }
 
@@ -160,6 +179,13 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
             var n = if (append) offset else 0L
             val total = if (body.contentLength() < 0) -1 else n + body.contentLength()
             require(total <= max && file.parentFile!!.usableSpace > maxOf(0, total - n) + 33554432)
+            val title = if (resume) "Saving episode" else "Fetching episode audio"
+            suspend fun updateTransfer() {
+                val percent = if (total > 0L) (n * 100 / total).toInt().coerceIn(0, 99) else null
+                foreground(title, percent)
+                if (resume) dao.download(Download(episode, "Saving", n, total))
+            }
+            updateTransfer()
             FileOutputStream(file, append).use { out ->
                 val input = body.byteStream()
                 val block = ByteArray(65536)
@@ -171,8 +197,8 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
                     n += k
                     require(n <= max)
                     out.write(block, 0, k)
-                    if (resume && android.os.SystemClock.elapsedRealtime() - last > 1200) {
-                        dao.download(Download(episode, "Saving", n, total))
+                    if (android.os.SystemClock.elapsedRealtime() - last > 1200) {
+                        updateTransfer()
                         last = android.os.SystemClock.elapsedRealtime()
                     }
                 }
@@ -229,6 +255,7 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
                     count += rows.size
                 }
             }
+            foreground("Generating subtitles")
             setProgress(workDataOf("stage" to "Generating subtitles on device…"))
             Model(app.model().absolutePath).use { model ->
                 Recognizer(model, 16000f).use { recognizer ->
@@ -275,8 +302,10 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
                     format.getLong(MediaFormat.KEY_DURATION)
                 else 0L
             var lastPercent = 0
-            if (durationUs > 0)
+            if (durationUs > 0) {
+                foreground("Generating subtitles", 0)
                 setProgress(workDataOf("stage" to "Generating subtitles", "percent" to 0))
+            }
             val codec = MediaCodec.createDecoderByType(format.getString(MediaFormat.KEY_MIME)!!)
             try {
                 codec.configure(format, null, null, 0)
@@ -343,6 +372,7 @@ class Offline(private val app: Context, p: WorkerParameters) : CoroutineWorker(a
                             (100.0 * info.presentationTimeUs / durationUs).toInt().coerceIn(0, 99)
                         if (percent > lastPercent) {
                             lastPercent = percent
+                            foreground("Generating subtitles", percent)
                             setProgress(
                                 workDataOf("stage" to "Generating subtitles", "percent" to percent)
                             )

@@ -4,8 +4,6 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.lazy.grid.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -78,7 +76,7 @@ fun Discover(id: String = "") {
                         Text(show.title, style = style.titleLarge)
                         Small(show.publisher)
                         val followed = Subscription(id) in subscriptions
-                        FilledTonalButton({ vm.follow(id, followed) }) {
+                        FilledTonalButton({ vm.follow(id, followed) }, shape = Finish.tile) {
                             Text(if (followed) "Following ✓" else "Follow")
                         }
                     }
@@ -95,15 +93,16 @@ fun Discover(id: String = "") {
                 query,
                 { query = it.take(250) },
                 Modifier.fillMaxWidth(),
+                colors = fieldInk(),
                 placeholder = {
                     Text(if (id == "") "Search or paste an RSS URL" else "Search this podcast")
                 },
                 singleLine = true,
-                shape = MaterialTheme.shapes.large,
-                leadingIcon = { Icon(Icons.Rounded.Search, null) },
+                shape = Finish.tile,
+                leadingIcon = { Icon(Symbols.Search, null) },
                 trailingIcon = {
                     if (query.isNotEmpty())
-                        Action(Icons.Rounded.Close, "Clear search") { query = "" }
+                        Action(Symbols.Close, "Clear search") { query = "" }
                 },
                 keyboardOptions =
                     androidx.compose.foundation.text.KeyboardOptions(
@@ -130,7 +129,7 @@ fun Discover(id: String = "") {
                     if (local) provider = "Apple"
                 }
                 if (history.isNotEmpty()) {
-                    ItemAction("Recent searches", Icons.Rounded.History, "Clear") {
+                    ItemAction("Recent searches", Symbols.History, "Clear") {
                         vm.launch { dao.eraseSearch("") }
                     }
                     LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -141,7 +140,7 @@ fun Discover(id: String = "") {
                                 { Text(h.term, maxLines = 1) },
                                 trailingIcon = {
                                     Icon(
-                                        Icons.Rounded.Close,
+                                        Symbols.Close,
                                         "Remove",
                                         Modifier.clickable { vm.launch { dao.eraseSearch(h.term) } },
                                     )
@@ -153,7 +152,7 @@ fun Discover(id: String = "") {
             }
             if (local) {
                 Spacer(Modifier.height(8.dp))
-                ItemAction("Sort & filter", Icons.Rounded.Tune, filter.sort) {
+                ItemAction("Sort & filter", Symbols.Tune, filter.sort) {
                     expanded = !expanded
                 }
                 if (id == "" && filter.page == 0) {
@@ -191,7 +190,7 @@ fun Discover(id: String = "") {
             } else {
                 if (query.isBlank()) Empty("Enter a topic or show to search " + provider + ".")
                 if (status != "") Empty(status)
-                if (status.contains("couldn’t")) OutlinedButton({ retry++ }) { Text("Retry") }
+                if (status.contains("couldn’t")) SecondaryButton({ retry++ }) { Text("Retry") }
                 if (pending) {
                     LinearProgressIndicator(Modifier.fillMaxWidth())
                     Small("Indexing the available archive…")
@@ -224,7 +223,7 @@ fun Discover(id: String = "") {
                         Small(l.author)
                         Small("Open archive", color = colors.primary)
                     }
-                    Icon(Icons.Rounded.ChevronRight, null)
+                    Icon(Symbols.ChevronRight, null)
                 }
             }
         item {
@@ -255,6 +254,7 @@ fun Filters(f: Filter, change: (Filter) -> Unit) {
     OutlinedTextField(
         f.year,
         { change(f.copy(year = it.filter(Char::isDigit).take(4))) },
+        colors = fieldInk(),
         singleLine = true,
         placeholder = { Text("All years") },
     )

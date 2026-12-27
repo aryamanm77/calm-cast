@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/icon_ember_sky"/>
+    <foreground android:drawable="@drawable/icon_ember_mark"/>
+    <monochrome android:drawable="@drawable/icon_ember_mono"/>
+</adaptive-icon>

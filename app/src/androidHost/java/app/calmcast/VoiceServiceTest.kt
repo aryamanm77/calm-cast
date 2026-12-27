@@ -34,6 +34,12 @@ class VoiceServiceTest {
             assertTrue(internal in info.requestedPermissions.orEmpty())
             shadowOf(app).grantPermissions(internal)
         }
+        // The Compose walkthrough also exercises Manual continue in this test process.
+        kotlinx.coroutines.runBlocking {
+            app.prefs.set("Practice mode", "Guided Shadowing")
+            app.prefs.set("Response time", "Automatic")
+            app.prefs.set("Spoken guidance", "On")
+        }
         val controller = Robolectric.buildService(ListeningService::class.java).create()
         val service = controller.get()
         val rows =
@@ -49,8 +55,9 @@ class VoiceServiceTest {
             shadowOf(Looper.getMainLooper()).idle()
             assertTrue(sound.wordsSelected.value)
             assertFalse(service.player.playWhenReady)
-            assertEquals(rows.first().phrase, tts.lastSpokenText)
-            assertEquals(Phase.PhrasePause, sound.narration.value.phase)
+            assertEquals(rows.first().example, sound.narration.value.text)
+            assertEquals("Your turn.", tts.lastSpokenText)
+            assertEquals(Phase.Responding, sound.narration.value.phase)
             service.usePodcast()
             assertTrue(tts.isStopped)
             assertFalse(sound.wordsSelected.value)

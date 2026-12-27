@@ -8,8 +8,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.*
@@ -36,13 +34,13 @@ fun Settings() {
         val context = LocalContext.current
         Heading("Settings")
         listOf(
-                "Appearance" to Icons.Rounded.Palette,
-                "Playback" to Icons.Rounded.Headphones,
-                "Subtitles" to Icons.Rounded.Subtitles,
-                "Network & storage" to Icons.Rounded.Storage,
-                "Preferences" to Icons.Rounded.Tune,
-                "Privacy" to Icons.Rounded.Lock,
-                "About" to Icons.Rounded.Info,
+                "Appearance" to Symbols.Palette,
+                "Playback" to Symbols.Headphones,
+                "Subtitles" to Symbols.Subtitles,
+                "Network & storage" to Symbols.Storage,
+                "Preferences" to Symbols.Tune,
+                "Privacy" to Symbols.Lock,
+                "About" to Symbols.Info,
             )
             .forEach { (section, icon) ->
                 if (section == "Network & storage") Section("App & data")
@@ -50,8 +48,8 @@ fun Settings() {
             }
         ItemAction(
             "Notifications",
-            Icons.Rounded.Notifications,
-            detail = "Manage in Android settings",
+            Symbols.Notifications,
+            detail = "Progress, task results and new episodes",
         ) {
             val intent =
                 Intent(AndroidSettings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -68,10 +66,10 @@ fun Settings() {
             }
         }
         HorizontalDivider(Modifier.padding(vertical = 14.dp))
-        ItemAction("Breathing exercise", Icons.Rounded.Air) { nav.go("breathing") }
+        ItemAction("Breathing exercise", Symbols.Air) { nav.go("breathing") }
         ItemAction(
             "Refresh podcasts",
-            Icons.Rounded.Refresh,
+            Symbols.Refresh,
             detail =
                 last?.let { "Last check • " + DateFormat.getDateTimeInstance().format(Date(it)) }
                     ?: "Checks periodically when connected",
@@ -146,7 +144,7 @@ fun SubtitleOptions(beforeModel: () -> Unit = {}) {
         "Automatic checks publisher subtitles first, then generates missing subtitles on this device. Streaming may require a second audio download.",
         lines = 6,
     )
-    ItemAction("On-device subtitles", Icons.Rounded.GraphicEq) {
+    ItemAction("On-device subtitles", Symbols.GraphicEq) {
         beforeModel()
         nav.go("model")
     }
@@ -191,6 +189,7 @@ fun Options(section: String) {
             "Appearance" -> {
                 Pick("Theme", themes, "CalmCast")
                 Small("Eye Comfort uses warm, muted tones. Dynamic colour overrides the palette.")
+                AppIconSetting()
                 Pick("Text scale", listOf("0.9", "1.0", "1.1", "1.2", "1.3"), "1.0")
                 Toggle("High contrast")
                 Toggle("Reduced motion")
@@ -265,7 +264,7 @@ fun Options(section: String) {
                 Toggle("Listening history", true)
                 ItemAction("Clear playback history") { confirm = "Clear playback history" }
                 Toggle("Mood tracking")
-                ItemAction("Private check-ins", Icons.Rounded.Spa) { nav.go("moods") }
+                ItemAction("Private check-ins", Symbols.Spa) { nav.go("moods") }
                 ItemAction("Clear recent searches") {
                     vm.launch {
                         vm.dao.eraseSearch("")
@@ -274,12 +273,12 @@ fun Options(section: String) {
                 }
                 ItemAction(
                     "Export personal data",
-                    Icons.Rounded.SaveAlt,
+                    Symbols.SaveAlt,
                     detail = "Includes local mood notes and search history in a readable JSON file.",
                 ) {
                     export.launch("CalmCast.json")
                 }
-                ItemAction("Delete all local data", Icons.Rounded.DeleteOutline) {
+                ItemAction("Delete all local data", Symbols.DeleteOutline) {
                     confirm = "Delete all local data"
                 }
                 Section("Privacy policy")

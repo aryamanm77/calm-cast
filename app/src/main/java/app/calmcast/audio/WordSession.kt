@@ -19,11 +19,14 @@ internal class WordSession(
         val n = speech.value
         val first = (n.index - 1).coerceAtLeast(0)
         val playlist =
-            n.list.subList(first, (first + 3).coerceAtMost(n.list.size)).map { word ->
+            n.list.subList(first, (first + 3).coerceAtMost(n.list.size)).mapIndexed { offset, word ->
+                val progress = "${first + offset + 1} of ${n.list.size}"
+                val stage = if (n.training == PracticeMode.Guided || n.training == PracticeMode.Continuous)
+                    "Round ${n.round + 1}" else word.category
                 val meta =
                     MediaMetadata.Builder()
                         .setTitle(word.phrase)
-                        .setArtist("CalmCast · " + word.category)
+                        .setArtist("$progress · $stage")
                         .setIsPlayable(true)
                         .setIsBrowsable(false)
                         .build()

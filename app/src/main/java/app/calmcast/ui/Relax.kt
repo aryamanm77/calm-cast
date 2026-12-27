@@ -5,8 +5,6 @@ import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -63,7 +61,7 @@ fun Breathing() {
                 Modifier.fillMaxSize()
                     .scale(scale)
                     .background(colors.primaryContainer, CircleShape)
-                    .border(1.dp, colors.primary, CircleShape)
+                    .border(Finish.edge, colors.primary, CircleShape)
             )
             Text(
                 when {
@@ -78,7 +76,7 @@ fun Breathing() {
         }
         Spacer(Modifier.height(32.dp))
         if (!done)
-            Button({ playing = !playing }) {
+            PrimaryButton({ playing = !playing }) {
                 Text(if (playing) "Pause" else if (elapsed > 0) "Resume" else "Start")
             }
         TextButton({ nav.popBackStack() }) { Text(if (done) "Back to listening" else "Skip") }
@@ -109,6 +107,7 @@ fun MoodDialog(id: String) {
                 OutlinedTextField(
                     note,
                     { note = it.take(320) },
+                    colors = fieldInk(),
                     label = { Text("Optional private note") },
                 )
             }
@@ -148,7 +147,7 @@ fun MoodHistory() {
                     Small(episode?.title.orEmpty())
                     if (m.note != "") Text(m.note)
                 }
-                Action(Icons.Rounded.DeleteOutline, "Delete check-in") {
+                Action(Symbols.DeleteOutline, "Delete check-in") {
                     vm.launch { vm.dao.eraseMood(m.time) }
                 }
             }

@@ -4,8 +4,8 @@
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="9dp">
         <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/widget_wavesmall"/>
         <LinearLayout android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:orientation="vertical" android:gravity="center_vertical" android:paddingHorizontal="12dp">
-            <TextView android:id="@+id/widget_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="What makes a good gift?" android:textSize="15sp" android:textColor="#132E31" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFamily="sans-serif-medium"/>
-            <TextView android:id="@+id/widget_show" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="6 Minute English" android:textSize="12sp" android:textColor="#365B55" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginTop="2dp"/>
+            <TextView android:id="@+id/widget_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="What makes a good gift?" android:textSize="15sp" android:textColor="#15251D" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:fontFamily="sans-serif-medium"/>
+            <TextView android:id="@+id/widget_show" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="6 Minute English" android:textSize="12sp" android:textColor="#2B473B" android:maxLines="1" android:ellipsize="end" android:includeFontPadding="false" android:layout_marginTop="2dp"/>
         </LinearLayout>
         <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/widget_lightplay" android:id="@+id/widget_toggle" android:background="@drawable/widget_ink" android:contentDescription="Play" android:padding="10dp" android:layout_gravity="center"/>
     </LinearLayout>

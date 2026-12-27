@@ -9,7 +9,7 @@ import android.os.Looper
 import android.speech.tts.*
 import java.util.Locale
 
-data class ReaderVoice(val id: String, val label: String, val network: Boolean)
+data class ReaderVoice(val id: String, val label: String, val network: Boolean, val locale: String = "")
 
 internal interface PracticeVoice {
     fun start(ready: (List<ReaderVoice>) -> Unit, interrupted: () -> Unit)
@@ -153,6 +153,7 @@ internal class EnglishVoice(context: Context) : PracticeVoice {
                                                 " · " +
                                                 it.name,
                                             it.isNetworkConnectionRequired,
+                                            it.locale.toLanguageTag(),
                                         )
                                     }
                                 }

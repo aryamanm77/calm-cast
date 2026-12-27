@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@drawable/icon_daybreak_sky"/>
+    <foreground android:drawable="@drawable/icon_daybreak_mark"/>
+    <monochrome android:drawable="@drawable/icon_daybreak_mono"/>
+</adaptive-icon>

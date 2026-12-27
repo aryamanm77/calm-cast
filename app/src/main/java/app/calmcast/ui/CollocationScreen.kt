@@ -4,9 +4,6 @@ import android.net.Uri
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -35,12 +32,14 @@ fun CollocationScreen(filter: String = "") {
     val problem by vm.wordProblem.collectAsStateWithLifecycle()
     LaunchedEffect(Unit) { vm.loadWords() }
     val library = index
+    val practiceHome = filter.isEmpty() || filter == SHADOW
+    val heading = if (practiceHome) SHADOW else filter.substringAfter(':')
     if (library == null) {
         Column(Modifier.padding(20.dp)) {
-            Heading("Collocation", filter.isNotEmpty())
+            Heading(heading, filter.isNotEmpty())
             if (problem) {
                 Text("The offline library couldn’t open.")
-                Button({ vm.loadWords() }) { Text("Try again") }
+                PrimaryButton({ vm.loadWords() }) { Text("Try again") }
             } else LinearProgressIndicator(Modifier.fillMaxWidth())
         }
         return
@@ -79,16 +78,16 @@ fun CollocationScreen(filter: String = "") {
     var confirm by remember { mutableStateOf(false) }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().padding(horizontal = pageInset)) {
-            Heading(if (filter.isEmpty()) "Collocation" else title, filter.isNotEmpty()) {
-                if (filter.isEmpty() || filter == SHADOW) {
-                    Action(Icons.Rounded.Search, "Search collocations") { nav.browse("Search") }
-                    Action(Icons.Rounded.Tune, "Listening preferences") { panel = "Listening" }
+            Heading(heading, filter.isNotEmpty()) {
+                if (practiceHome) {
+                    Action(Symbols.Search, "Search collocations") { nav.browse("Search") }
+                    Action(Symbols.Tune, "Listening preferences") { panel = "Listening" }
                 } else if (
                     (filter == RECENT && recent.isNotEmpty()) ||
                         (collection && title !in fixedLists)
                 ) {
                     Action(
-                        Icons.Rounded.DeleteOutline,
+                        Symbols.DeleteOutline,
                         if (collection) "Delete collection" else "Clear history",
                     ) {
                         confirm = true
@@ -100,12 +99,13 @@ fun CollocationScreen(filter: String = "") {
                     query,
                     { query = it },
                     Modifier.fillMaxWidth().padding(bottom = 12.dp),
+                    colors = fieldInk(),
                     singleLine = true,
                     placeholder = { Text("Phrase, example, verb or category") },
-                    leadingIcon = { Icon(Icons.Rounded.Search, null) },
+                    leadingIcon = { Icon(Symbols.Search, null) },
                     trailingIcon = {
                         if (query.isNotEmpty())
-                            Action(Icons.Rounded.Close, "Clear search") { query = "" }
+                            Action(Symbols.Close, "Clear search") { query = "" }
                     },
                 )
             val scroll = rememberLazyListState()
@@ -118,35 +118,23 @@ fun CollocationScreen(filter: String = "") {
                 when (filter) {
                     "",
                     SHADOW -> {
-                        if (filter == SHADOW) item { PracticeStart(library) { panel = SHADOW } }
-                        else {
-                            item {
-                                ShadowingButton {
-                                    vm.launch {
-                                        if (!Coaching.from(vm.settings.value.orEmpty()).enabled)
-                                            vm.prefs.set("Practice mode", PracticeMode.Guided.title)
-                                        nav.browse(SHADOW)
-                                    }
-                                }
-                            }
-                            item { ListenCard(library) }
-                        }
+                        item { PracticeStart(library) { panel = SHADOW } }
                         item {
                             Row(
                                 Modifier.padding(top = 18.dp),
                                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                             ) {
-                                OutlinedButton(
+                                SecondaryButton(
                                     { start(library.rows.shuffled()) },
                                     Modifier.weight(1f).heightIn(min = 48.dp),
                                 ) {
                                     Text("Shuffle")
                                 }
-                                OutlinedButton(
+                                SecondaryButton(
                                     { nav.browse("list:" + QUEUE) },
                                     Modifier.weight(1f).heightIn(min = 48.dp),
                                 ) {
-                                    Icon(Icons.Rounded.QueueMusic, null)
+                                    Icon(Symbols.QueueMusic, null)
                                     Spacer(Modifier.width(8.dp))
                                     Text(QUEUE)
                                 }
@@ -163,7 +151,7 @@ fun CollocationScreen(filter: String = "") {
                                         { nav.browse("verb:" + key) },
                                         Modifier.weight(1f),
                                         color = colors.surfaceContainer,
-                                        shape = RoundedCornerShape(14.dp),
+                                        shape = Finish.tile,
                                     ) {
                                         Row(
                                             Modifier.padding(horizontal = 16.dp, vertical = 20.dp),
@@ -184,39 +172,39 @@ fun CollocationScreen(filter: String = "") {
                             }
                         }
                         item {
-                            ItemAction(ALL, Icons.Rounded.Article, library.rows.size.toString()) {
+                            ItemAction(ALL, Symbols.Article, library.rows.size.toString()) {
                                 nav.browse(ALL)
                             }
                             ItemAction(
                                 CATEGORIES,
-                                Icons.Rounded.FolderOpen,
+                                Symbols.FolderOpen,
                                 library.categories.size.toString(),
                             ) {
                                 nav.browse(CATEGORIES)
                             }
                             Section("Your library")
-                            ItemAction(FAV, Icons.Rounded.FavoriteBorder) {
+                            ItemAction(FAV, Symbols.FavoriteBorder) {
                                 nav.browse("list:" + FAV)
                             }
-                            ItemAction(MARK, Icons.Rounded.BookmarkBorder) {
+                            ItemAction(MARK, Symbols.BookmarkBorder) {
                                 nav.browse("list:" + MARK)
                             }
-                            ItemAction(COLLECTIONS, Icons.Rounded.CreateNewFolder) {
+                            ItemAction(COLLECTIONS, Symbols.CreateNewFolder) {
                                 nav.browse(COLLECTIONS)
                             }
-                            ItemAction(RECENT, Icons.Rounded.History) { nav.browse(RECENT) }
-                            ItemAction("Voice & playback", Icons.Rounded.Headphones) {
+                            ItemAction(RECENT, Symbols.History) { nav.browse(RECENT) }
+                            ItemAction("Voice & playback", Symbols.Headphones) {
                                 panel = "Voice"
                             }
                         }
                     }
                     COLLECTIONS -> {
-                        item { ItemAction("New collection", Icons.Rounded.Add) { create = true } }
+                        item { ItemAction("New collection", Symbols.Add) { create = true } }
                         items(lists.filterNot { it.name in fixedLists }, key = { it.name }) { list
                             ->
                             ItemAction(
                                 list.name,
-                                Icons.Rounded.FolderOpen,
+                                Symbols.FolderOpen,
                                 links.count { it.name == list.name }.toString(),
                             ) {
                                 nav.browse("list:" + list.name)
@@ -245,8 +233,8 @@ fun CollocationScreen(filter: String = "") {
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
-                                    Button({ start(rows) }, Modifier.heightIn(min = 48.dp)) {
-                                        Icon(Icons.Rounded.PlayArrow, null)
+                                    PrimaryButton({ start(rows) }, Modifier.heightIn(min = 48.dp)) {
+                                        Icon(Symbols.PlayArrow, null)
                                         Text("Play all")
                                     }
                                     TextButton(
@@ -284,7 +272,7 @@ fun CollocationScreen(filter: String = "") {
                                             modifier = Modifier.padding(top = 8.dp),
                                         )
                                     }
-                                    Action(Icons.Rounded.MoreVert, "Options for " + word.phrase) {
+                                    Action(Symbols.MoreVert, "Options for " + word.phrase) {
                                         panel = word.id
                                     }
                                 }
@@ -294,11 +282,11 @@ fun CollocationScreen(filter: String = "") {
                                         horizontalArrangement = Arrangement.End,
                                     ) {
                                         if (title == QUEUE) {
-                                            Action(Icons.Rounded.ArrowUpward, "Move up", i > 0) {
+                                            Action(Symbols.ArrowUpward, "Move up", i > 0) {
                                                 vm.launch { dao.swap(word.id, -1) }
                                             }
                                             Action(
-                                                Icons.Rounded.ArrowDownward,
+                                                Symbols.ArrowDownward,
                                                 "Move down",
                                                 i < rows.lastIndex,
                                             ) {
@@ -306,7 +294,7 @@ fun CollocationScreen(filter: String = "") {
                                             }
                                         }
                                         Action(
-                                            Icons.Rounded.DeleteOutline,
+                                            Symbols.DeleteOutline,
                                             "Remove " + word.phrase,
                                         ) {
                                             val member =
@@ -367,34 +355,6 @@ fun CollocationScreen(filter: String = "") {
 }
 
 @Composable
-private fun ShadowingButton(open: () -> Unit) {
-    val accent = colors.primary
-    Surface(
-        onClick = open,
-        modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
-        color = accent,
-        contentColor = colors.onPrimary,
-        shape = RoundedCornerShape(22.dp),
-    ) {
-        Row(
-            Modifier.fillMaxWidth().heightIn(min = 96.dp).padding(horizontal = 18.dp, vertical = 18.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp),
-        ) {
-            Box(Modifier.size(48.dp).background(colors.onPrimary.copy(alpha = .12f),
-                androidx.compose.foundation.shape.CircleShape), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.Headphones, null, Modifier.size(28.dp))
-            }
-            Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                Text(SHADOW, style = style.titleLarge, fontWeight = FontWeight.SemiBold)
-                Text("Listen and repeat aloud", style = style.bodyMedium)
-            }
-            Icon(Icons.Rounded.ChevronRight, null, Modifier.size(24.dp))
-        }
-    }
-}
-
-@Composable
 private fun Category(name: String, size: Int) {
     val nav = Nav.current
     ItemAction(name, value = size.toString()) { nav.browse("category:" + name) }
@@ -409,7 +369,7 @@ internal fun ListenCard(index: WordIndex) {
     val saved = remember(resume) { resume?.resolve(index.rows).orEmpty() }
     val current = narration.item ?: saved.getOrNull(resume?.offset ?: 0)
     val word = current ?: index.rows.first()
-    Surface(color = colors.surfaceContainerHigh, shape = RoundedCornerShape(20.dp)) {
+    Surface(color = colors.surfaceContainer, shape = Finish.panel) {
         Column(Modifier.fillMaxWidth().padding(20.dp)) {
             Text(word.category, color = colors.primary, style = style.labelLarge)
             Text(
@@ -424,7 +384,7 @@ internal fun ListenCard(index: WordIndex) {
                 style = style.bodyLarge,
                 color = colors.onSurfaceVariant,
             )
-            Button(
+            PrimaryButton(
                 {
                     vm.controlWords {
                         when {
@@ -438,7 +398,7 @@ internal fun ListenCard(index: WordIndex) {
                 Modifier.fillMaxWidth().heightIn(min = 54.dp),
             ) {
                 Icon(
-                    if (narration.active) Icons.Rounded.Headphones else Icons.Rounded.PlayArrow,
+                    if (narration.active) Symbols.Headphones else Symbols.PlayArrow,
                     null,
                 )
                 Spacer(Modifier.width(8.dp))
@@ -472,6 +432,7 @@ internal fun NewCollection(
             OutlinedTextField(
                 name,
                 { name = it.take(50) },
+                colors = fieldInk(),
                 label = { Text("Collection name") },
                 singleLine = true,
                 isError = value.isNotBlank() && !valid,

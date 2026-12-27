@@ -1,3 +1,5 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt" android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
-<path android:pathData="M12,3V15 M7,10L12,15L17,10 M3.5,16V18Q3.5,20.5 6,20.5H18Q20.5,20.5 20.5,18V16" android:fillColor="#00000000" android:fillAlpha="1" android:strokeColor="#17243A" android:strokeWidth="2" android:strokeLineCap="round" android:strokeLineJoin="round"/>
+<!-- Google Material Symbols Rounded, Apache 2.0. Converted to VectorDrawable. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="960" android:viewportHeight="960">
+    <path android:fillColor="#101713" android:pathData="M451 611 306 466Q294 454 295 437Q295 421 306 408Q319 396 336 396Q353 395 365 407L439 481V199Q439 182 451 170Q463 158 480 158Q497 158 509 170Q521 182 521 199V481L595 407Q607 395 624 396Q641 396 653 408Q665 421 665 437Q666 454 653 466L509 611Q503 617 495 619Q488 622 480 622Q472 622 465 619Q457 617 451 611ZM241 802Q207 802 182 778Q158 753 158 719V641Q158 623 170 611Q182 599 199 599Q217 599 229 611Q241 623 241 641V719Q241 719 241 719Q241 719 241 719H719Q719 719 719 719Q719 719 719 719V641Q719 623 731 611Q743 599 761 599Q778 599 790 611Q802 623 802 641V719Q802 753 778 778Q753 802 719 802Z"/>
 </vector>

@@ -36,6 +36,19 @@ class MainActivity : ComponentActivity() {
             // Notification access is optional. Playback remains available after a denial.
         }
 
+    override fun onStart() {
+        super.onStart()
+        lifecycleScope.launch {
+            try {
+                (application as CalmCast).launcherIcons.onOpen()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                android.util.Log.w("CalmCast", "Launcher icon update deferred", failure)
+            }
+        }
+    }
+
     override fun onPostResume() {
         super.onPostResume()
         if (Build.VERSION.SDK_INT < 33 || isFinishing) return
@@ -57,14 +70,14 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(0),
         )
         if (savedInstanceState == null)
-            intent.widgetDestination()?.let { vm.widgetRoutes.trySend(it) }
+            vm.acceptIntent(intent)
         setContent { CalmApp(vm) }
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        intent.widgetDestination()?.let { vm.widgetRoutes.trySend(it) }
+        vm.acceptIntent(intent)
     }
 }
 
@@ -84,6 +97,15 @@ constructor(
         kotlinx.coroutines.channels.Channel<Destination>(
             kotlinx.coroutines.channels.Channel.CONFLATED
         )
+    val alertEpisodes = kotlinx.coroutines.channels.Channel<String>(
+        kotlinx.coroutines.channels.Channel.CONFLATED
+    )
+
+    fun acceptIntent(intent: Intent) {
+        intent.widgetDestination()?.let { widgetRoutes.trySend(it) }
+        Alerts.episodeId(intent)?.let { alertEpisodes.trySend(it) }
+    }
+
     val wordIndex = MutableStateFlow<WordIndex?>(null)
     val wordProblem = MutableStateFlow(false)
     private var importJob: Job? = null
@@ -156,7 +178,7 @@ constructor(
         launch {
             busy.value = true
             try {
-                syncError.value = !catalog.refresh(force)
+                syncError.value = !(app as CalmCast).refreshWithAlerts(force)
                 if (force)
                     message(
                         if (syncError.value)

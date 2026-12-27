@@ -31,6 +31,8 @@ data class Collocation(
     val example: String,
     val sourceOrder: Int,
     val version: Int,
+    @ColumnInfo(defaultValue = "''") val question: String = "",
+    @ColumnInfo(defaultValue = "''") val answer: String = "",
 )
 
 @Entity @Serializable data class WordCollection(@PrimaryKey val name: String)
@@ -168,7 +170,7 @@ abstract class WordStore {
             RecentWord::class,
             WordResume::class,
         ],
-    version = 2,
+    version = 3,
     exportSchema = true,
 )
 abstract class WordsDb : RoomDatabase() {
@@ -179,7 +181,7 @@ fun decodeWords(source: String): List<Collocation> {
     val verbs = "MAKE DO TAKE HAVE GIVE GET PUT SET GO COME".split(" ")
     val expected =
         verbs.flatMap { v ->
-            (1..if (v == "MAKE") 90 else 100).map {
+            (1..100).map {
                 v.lowercase() + "-" + it.toString().padStart(3, '0')
             }
         }
@@ -191,7 +193,8 @@ fun decodeWords(source: String): List<Collocation> {
                     r.sourceOrder == i + 1 &&
                     r.verb == r.id.substringBefore('-').uppercase() &&
                     r.category.isNotBlank() &&
-                    r.example.isNotBlank() &&
+                    r.example.endsWith(".") && '?' !in r.example && '?' !in r.phrase &&
+                    r.question.isEmpty() && r.answer.isEmpty() &&
                     r.phrase.isNotBlank()
             )
         }
@@ -225,7 +228,7 @@ class WordIndex(val rows: List<Collocation>) {
 class CollocationRepository @Inject constructor(@ApplicationContext val app: Context) {
     private val db =
         Room.databaseBuilder(app, WordsDb::class.java, "collocation.db")
-            .addMigrations(shadowMigration)
+            .addMigrations(shadowMigration, dialogueMigration)
             .build()
     val dao = db.store()
 
@@ -245,5 +248,13 @@ val shadowMigration =
             db.execSQL("ALTER TABLE WordResume ADD COLUMN stage TEXT NOT NULL DEFAULT ''")
             db.execSQL("ALTER TABLE WordResume ADD COLUMN remaining INTEGER NOT NULL DEFAULT 0")
             db.execSQL("ALTER TABLE WordResume ADD COLUMN practice TEXT NOT NULL DEFAULT ''")
+        }
+    }
+
+val dialogueMigration =
+    object : androidx.room.migration.Migration(2, 3) {
+        override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+            db.execSQL("ALTER TABLE Collocation ADD COLUMN question TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE Collocation ADD COLUMN answer TEXT NOT NULL DEFAULT ''")
         }
     }

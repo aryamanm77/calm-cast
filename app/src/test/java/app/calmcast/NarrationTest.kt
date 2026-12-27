@@ -13,7 +13,7 @@ internal class TestVoice : PracticeVoice {
         listOf(ReaderVoice("en_US", "American", false), ReaderVoice("en_IN", "Indian", true))
     var allowed = true
     var released = false
-    var spoken = mutableListOf<String>()
+    val spoken = java.util.Collections.synchronizedList(mutableListOf<String>())
     var chosen = ""
     var rate = 0f
     lateinit var begin: () -> Unit
@@ -37,12 +37,13 @@ internal class TestVoice : PracticeVoice {
         range: (IntRange) -> Unit,
         finished: (Boolean) -> Unit,
     ) {
-        spoken.add(text)
         chosen = voice
         rate = speed
         begin = started
         this.range = range
         finish = finished
+        // Publish only after the simulated TTS callbacks are ready.
+        spoken.add(text)
     }
 
     override fun stop() {}
@@ -72,6 +73,9 @@ class NarrationTest {
             { history.add(it) },
         )
 
+    // Keep the existing classic-format regression suite independent of the new default.
+    @org.junit.Before fun classic() = reader.configure(SpeechOptions(mode = "Both"))
+
     @Test
     fun fullRoundTripAndSearch() {
         val tsv = File(dir, "v1.tsv").readLines()
@@ -97,16 +101,54 @@ class NarrationTest {
             rows.map { listOf(it.verb, it.category, it.id, it.phrase, it.example) },
         )
         val index = WordIndex(rows)
-        assertEquals(990, index.byId.size)
-        assertEquals(98, index.categories.size)
-        assertEquals(listOf(90) + List(9) { 100 }, index.verbs.values.map { it.size })
+        assertEquals(1000, index.byId.size)
+        assertEquals(99, index.categories.size)
+        assertEquals(List(10) { 100 }, index.verbs.values.map { it.size })
         index.verbs.forEach { (v, group) -> assertTrue(index.search(v).containsAll(group)) }
         index.categories.forEach { (c, group) -> assertTrue(index.search(c).containsAll(group)) }
         rows.forEach {
             assertTrue(it in index.search(it.phrase))
             assertTrue(it in index.search(it.example))
         }
-        assertTrue(index.search("two JOB offers").contains(rows.first()))
+        assertTrue(index.search("I CAN make a choice").contains(rows.first()))
+    }
+
+    @Test
+    fun shortExamplesMatchSpeechAndSubtitlesForEntireLibrary() {
+        val coach = Coaching(PracticeMode.Guided, listOf(0), cues = false, response = "Manual continue")
+        reader.configure(SpeechOptions(mode = "Both", coach = coach, phraseGap = 0))
+        reader.play(rows)
+        rows.forEachIndexed { i, row ->
+            assertEquals(row, n.value.item)
+            assertEquals(i, n.value.index)
+            assertTrue(row.example.trim().split(Regex("\\s+")).size in 1..8)
+            for (line in listOf(row.phrase, row.example)) {
+                assertEquals(line, voice.spoken.last())
+                voice.begin()
+                assertEquals(line, n.value.text)
+                voice.range(line.indices)
+                assertEquals(line.indices, n.value.highlight)
+                voice.finish(true)
+            }
+            assertEquals(Phase.Waiting, n.value.phase)
+            assertEquals(row.example, n.value.text)
+            assertNull(n.value.highlight)
+            saved.clear()
+            reader.proceed()
+        }
+        assertEquals(2000, voice.spoken.size)
+        assertEquals(Phase.Finished, n.value.phase)
+        reader.close()
+    }
+
+    @Test
+    fun shorterSentenceCannotReuseOldSpeechOrTiming() {
+        val previous = AudioKey("You have to make a choice between the two job offers.", "English", 1f, 1f)
+        val cache = ClipCache()
+        val oldClip = Clip(16000, ByteArray(100), listOf(12 to 20..25))
+        cache.put(previous, oldClip)
+        assertSame(oldClip, cache[previous])
+        assertNull(cache[previous.copy(text = rows.first().example)])
     }
 
     @Test
@@ -155,7 +197,7 @@ class NarrationTest {
         stale(true)
         assertNull(n.value.highlight)
         assertEquals(rows[6].phrase, n.value.text)
-        reader.configure(SpeechOptions(rate = 1.25f, voice = "en_IN"))
+        reader.configure(SpeechOptions(mode = "Both", rate = 1.25f, voice = "en_IN"))
         assertEquals("en_IN", voice.chosen)
         assertEquals(1.25f, voice.rate, 0f)
         repeat(20) { reader.skip(1) }
@@ -185,7 +227,7 @@ class NarrationTest {
 
     @Test
     fun repeatAndTimers() {
-        reader.configure(SpeechOptions(phraseGap = 0, sentenceGap = 0, repeats = 2, limit = 1))
+        reader.configure(SpeechOptions(mode = "Both", phraseGap = 0, sentenceGap = 0, repeats = 2, limit = 1))
         reader.play(rows)
         repeat(4) {
             voice.begin()
@@ -200,7 +242,7 @@ class NarrationTest {
         reader.configure(
             SpeechOptions(phraseGap = 0, sentenceGap = 0, mode = "Example only", loop = "Group")
         )
-        reader.play(rows, 989)
+        reader.play(rows, rows.lastIndex)
         voice.finish(true)
         assertEquals(rows.first().example, voice.spoken.last())
         reader.sleep(5)

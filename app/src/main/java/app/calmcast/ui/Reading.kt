@@ -5,8 +5,6 @@ import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
 import androidx.compose.foundation.shape.*
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -55,7 +53,7 @@ fun CaptionWindow(e: Episode, pos: Long) {
     val active = lines.at(pos)
     val bg =
         when (p["Subtitle background"]) {
-            "Dark" -> Color.Black.copy(alpha = .48f)
+            "Dark" -> Color.Black.copy(alpha = Finish.subtitleShade)
             "Panel" -> colors.surfaceContainer
             else -> Color.Transparent
         }
@@ -74,7 +72,7 @@ fun CaptionWindow(e: Episode, pos: Long) {
     }
     Box(
         Modifier.fillMaxSize()
-            .background(bg, RoundedCornerShape(18.dp))
+            .background(bg, Finish.panel)
             .padding(horizontal = 12.dp, vertical = 8.dp),
         contentAlignment = Alignment.Center,
     ) {
@@ -136,7 +134,7 @@ fun Sentence(line: TranscriptSegment, pos: Long, current: Boolean, full: Boolean
                 if (i != 0) append(" ")
                 if (highlighted == i)
                     withStyle(
-                        SpanStyle(color = colors.primary, textDecoration = TextDecoration.Underline)
+                        SpanStyle(color = colors.onPrimaryContainer, background = colors.primaryContainer, textDecoration = TextDecoration.Underline)
                     ) {
                         append(w)
                     }
@@ -150,7 +148,7 @@ fun Sentence(line: TranscriptSegment, pos: Long, current: Boolean, full: Boolean
             .semantics { if (current) stateDescription = "Current sentence" }
             .clickable(onClickLabel = "Seek to " + line.start.time()) { vm.sound.seek(line.start) }
             .padding(vertical = 11.dp),
-        color = if (current) colors.onSurface else colors.onSurfaceVariant,
+        color = tone(if (current) colors.onSurface else colors.onSurfaceVariant),
         fontSize = size.sp,
         lineHeight = (size * (p["Line spacing"]?.toFloatOrNull() ?: 1.42f)).sp,
         textAlign = if (p["Alignment"] == "Left") TextAlign.Start else TextAlign.Center,
@@ -307,7 +305,7 @@ fun FullTranscript() {
         Column(frame) {
             Heading("Transcript", true) {
                 Action(
-                    if (n.playing) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    if (n.playing) Symbols.Pause else Symbols.PlayArrow,
                     if (n.playing) "Pause" else "Play",
                 ) {
                     vm.sound.toggle()
@@ -326,6 +324,7 @@ fun FullTranscript() {
                     follow = false
                 },
                 Modifier.fillMaxWidth(),
+                colors = fieldInk(),
                 placeholder = { Text("Search transcript") },
                 singleLine = true,
             )
@@ -356,7 +355,7 @@ fun FullTranscript() {
                             Small(line.start.time(), color = colors.primary)
                             Sentence(line, n.position, active == line, true)
                         }
-                        Action(Icons.Rounded.BookmarkAdd, "Bookmark sentence") {
+                        Action(Symbols.BookmarkAdd, "Bookmark sentence") {
                             vm.launch {
                                 vm.dao.bookmark(Bookmark(e.id, line.start, line.line))
                                 vm.message("Saved to Bookmarks.")
@@ -406,7 +405,7 @@ fun ModelManager() {
             t != null -> Empty("Timed text is already available.")
             running -> {
                 SubtitleProgress(gen!!.statusText(), gen.progress.getInt("percent", -1))
-                Button({ vm.work.cancelUniqueWork(generationKey(e.id)) }) {
+                PrimaryButton({ vm.work.cancelUniqueWork(generationKey(e.id)) }) {
                     Text("Cancel generation")
                 }
             }
@@ -429,7 +428,7 @@ fun ModelManager() {
                     Modifier.padding(vertical = 12.dp),
                     lines = 5,
                 )
-                Button(
+                PrimaryButton(
                     { schedule(vm.app, GENERATE, e.id, p["Wi-Fi only"] == "On") },
                     enabled = !preparing,
                 ) {

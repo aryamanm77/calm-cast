@@ -33,7 +33,10 @@ class CollocationHostTest {
         if (compose.onAllNodesWithText("Skip").fetchSemanticsNodes().isNotEmpty())
             text("Skip").performClick()
         text("Collocation").performClick()
-        await("Start listening")
+        await("Play all 1000")
+        text("Shadowing Practice").assertIsDisplayed()
+        text("Start listening").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Back").assertDoesNotExist()
     }
 
     @Test
@@ -44,7 +47,6 @@ class CollocationHostTest {
         compose.runOnUiThread{
             vm.sound.narration.value=Narration(rows,index=1,phase=Phase.Paused)
         }
-        text("Shadowing Practice").assertIsDisplayed().assertHeightIsAtLeast(androidx.compose.ui.unit.Dp(96f)).assertWidthIsAtLeast(androidx.compose.ui.unit.Dp(300f)).performClick()
         await("Guided Shadowing")
         text("Practise previous collocation").assertExists()
         text("make a choice").assertExists()
@@ -70,7 +72,7 @@ class CollocationHostTest {
         text("Play all").assertIsDisplayed()
         text("MAKE + Decisions and Plans").performClick()
         text("make a choice").assertIsDisplayed()
-        text("You have to make a choice between the two job offers.").assertIsDisplayed()
+        text("I can make a choice today.").assertIsDisplayed()
         compose.onNodeWithContentDescription("Options for make a choice").performClick()
         text("Add to favourites").performScrollTo().performClick()
         await("Remove from favourites")
@@ -84,7 +86,7 @@ class CollocationHostTest {
     fun searchAndPlayer() {
         enter()
         compose.onNodeWithContentDescription("Search collocations").performClick()
-        compose.onNode(hasSetTextAction()).performTextInput("two job offers")
+        compose.onNode(hasSetTextAction()).performTextInput("I can make a choice")
         text("make a choice").assertIsDisplayed()
         val vm =
             compose.runOnUiThread {
@@ -92,19 +94,46 @@ class CollocationHostTest {
             }
         val rows = vm.wordIndex.value!!.rows
         compose.runOnUiThread {
-            vm.sound.narration.value = Narration(rows, phase = Phase.Phrase, highlight = 0..3)
+            vm.sound.narration.value = Narration(
+                rows, phase = Phase.Phrase, highlight = 2..4,
+                training = PracticeMode.Guided, round = 0,
+            )
             vm.sound.wordsSelected.value = true
         }
         compose.onNode(hasText("Collocation") and hasText("make a choice")).performClick()
-        text(rows.first().phrase).assertIsDisplayed()
+        val word = rows.first()
+        text("Listen").assertIsDisplayed()
+        text("Statement").assertDoesNotExist()
+        text(word.phrase).assertIsDisplayed()
+        text(word.example).assertIsDisplayed().assertHasClickAction()
+        text("Can you make a choice today?").assertDoesNotExist()
+        val title = text(word.phrase).fetchSemanticsNode().boundsInRoot
+        val sentence = text(word.example).fetchSemanticsNode().boundsInRoot
+        Assert.assertTrue(title.bottom < sentence.top)
         compose.runOnUiThread {
-            vm.sound.narration.value = Narration(rows, example = true, phase = Phase.Example)
+            vm.sound.narration.value = vm.sound.narration.value.copy(
+                example = true, phase = Phase.Example, stage = Stage.Sentence, highlight = null,
+            )
         }
-        text(rows.first().example).assertIsDisplayed()
+        text(word.phrase).assertIsDisplayed()
+        text("Can you make a choice today?").assertDoesNotExist()
+        text(word.example).assertIsDisplayed().assertHasClickAction()
+        compose.runOnUiThread {
+            vm.sound.narration.value = vm.sound.narration.value.copy(
+                phase = Phase.Responding, stage = Stage.Response,
+            )
+        }
+        text("Your turn").assertIsDisplayed()
+        text(word.example).assertIsDisplayed()
+        compose.onNodeWithContentDescription("Practice controls").performClick()
+        text("Play statement").assertHasClickAction()
+        text("Play phrase").assertHasClickAction()
+        text("Play question").assertDoesNotExist()
+        compose.onNodeWithContentDescription("Close practice controls").performClick()
         compose.onNodeWithContentDescription("Hide subtitles").performClick()
         await("Audio only")
         compose.onNodeWithContentDescription("Show subtitles").performClick()
-        await(rows.first().phrase)
+        await(rows.first().example)
         compose.onNodeWithContentDescription("Listening preferences").performClick()
         text("Repeat").performScrollTo().assertIsDisplayed()
         text("Line spacing").performScrollTo().assertIsDisplayed()
@@ -115,13 +144,79 @@ class CollocationHostTest {
 @Config(sdk = [30, 36])
 class WordStoreTest {
     @Test
+    fun upgradeFromBuild21RemovesQuestionsAndKeepsSavedEntries() = runBlocking {
+        val app = ApplicationProvider.getApplicationContext<CalmCast>()
+        val repo = CollocationRepository(app)
+        val rows = repo.load().rows
+        repo.dao.seed(rows.map { it.copy(question = "Shall we make a decision?") })
+        repo.dao.toggle("make-002", FAV)
+        val checkpoint = WordResume("make-001,make-002", 1, true, 1, round = 0,
+            stage = "Sentence", practice = "sq:Guided Shadowing")
+        repo.dao.save(checkpoint)
+        val updated = repo.load()
+        Assert.assertEquals(rows, updated.rows)
+        Assert.assertTrue(updated.search("Shall we make a decision?").isEmpty())
+        Assert.assertTrue(repo.dao.members(FAV).any { it.entry == "make-002" })
+        Assert.assertEquals(checkpoint, repo.dao.resume().first())
+        val previous = app.prefs.values.first()[READ_FORMAT]
+        try {
+            for (legacy in listOf("Question & answer", "Statement & question")) {
+                app.prefs.set(READ_FORMAT, legacy)
+                Assert.assertEquals(PHRASE_STATEMENT, app.prefs.values.first()[READ_FORMAT])
+            }
+        } finally {
+            app.prefs.set(READ_FORMAT, previous ?: PHRASE_STATEMENT)
+        }
+    }
+
+    @Test
+    fun upgradeFromBuild13PreservesLinksAndResume() = runBlocking {
+        val repo = CollocationRepository(ApplicationProvider.getApplicationContext())
+        val dao = repo.dao
+        val previous = kotlinx.serialization.json.Json.decodeFromString<List<Collocation>>(
+            java.io.File("src/androidHost/fixtures/build13-collocations.json").readText()
+        )
+        Assert.assertEquals(990, previous.size)
+        dao.seed(previous)
+        dao.add(WordCollection("Practice later"))
+        val links = listOf(
+            Membership(FAV, "make-090", 10), Membership(MARK, "do-001", 15),
+            Membership(QUEUE, "come-100", 20), Membership(QUEUE, "make-002", 21),
+            Membership("Practice later", "go-077", 42)
+        )
+        dao.put(links)
+        val history = RecentWord("do-001", 123456L)
+        dao.heard(history)
+        val saved = WordResume(previous.joinToString(",") { it.id }, 90, true, 2,
+            round = 0, stage = "Sentence", practice = "Guided Shadowing")
+        dao.save(saved)
+        val updated = repo.load()
+        Assert.assertEquals(1000, updated.rows.size)
+        previous.forEach { old ->
+            val current = updated.byId.getValue(old.id)
+            Assert.assertEquals(old.verb, current.verb)
+            Assert.assertEquals(old.id, current.id)
+            Assert.assertTrue(current.question.isEmpty() && current.example.endsWith("."))
+        }
+        Assert.assertEquals("I would like to make a request.", updated.byId.getValue("make-091").example)
+        Assert.assertEquals("It is time to make a move.", updated.byId.getValue("make-100").example)
+        Assert.assertEquals(links.toSet(), dao.memberships().first().toSet())
+        Assert.assertEquals(listOf(history), dao.history().first())
+        Assert.assertEquals(saved, dao.resume().first())
+        val resumed = saved.resolve(updated.rows)
+        Assert.assertEquals(previous.map { it.id }, resumed.map { it.id })
+        Assert.assertEquals(updated.byId.getValue("do-001"), resumed[saved.offset])
+        Assert.assertEquals(updated.rows, repo.load().rows)
+    }
+
+    @Test
     fun roomImportLinksHistoryAndResume() = runBlocking {
         val repo = CollocationRepository(ApplicationProvider.getApplicationContext())
         val index = repo.load()
         val dao = repo.dao
         val rows = index.rows
-        Assert.assertEquals(990, rows.size)
-        Assert.assertEquals(98, index.categories.size)
+        Assert.assertEquals(1000, rows.size)
+        Assert.assertEquals(99, index.categories.size)
         val first = rows.first().id
         val second = rows[1].id
         val list = WordCollection("Evening")
@@ -174,6 +269,7 @@ class WordStoreTest {
         Assert.assertFalse(podcastPlaying)
         Assert.assertTrue(session.isPlaying)
         Assert.assertEquals(rows[0].phrase, session.mediaMetadata.title)
+        Assert.assertTrue(session.mediaMetadata.artist.toString().startsWith("1 of ${rows.size} · "))
         session.seekToNextMediaItem()
         Assert.assertEquals(1, state.value.index)
         session.seekToPreviousMediaItem()

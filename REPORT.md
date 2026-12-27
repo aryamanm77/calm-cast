@@ -1,3 +1,53 @@
+# CalmCast 1.1.0 · Build 23
+
+[Automatic icon changes](docs/ICONS_AND_ALERTS.md) · [Shadowing Practice](docs/SHADOWING.md) · [Library verification](docs/COLLOCATION_IMPORT.md)
+
+Automatic rotation checks every three hours. Opening the app keeps the current launcher entry active. A background check switches icons when the screen is off. Android can delay the change.
+
+The debug APK passed signature and alignment checks. The signing certificate matches build 22. The APK retains the same permissions and 1,000 phrase and statement entries. Eight targeted checks passed, including simulated launcher tests on Android 11 and 16. Physical Galaxy M36 testing remains pending.
+
+APK SHA-256 `c930729df63b295eb1ab82087ded6c6f7d3da66909b30954ec96ddcb0ffc079b`
+
+The sections and evidence below cover earlier builds.
+
+# CalmCast 1.1.0 · Build 18
+
+[Automatic icon changes](docs/ICONS_AND_ALERTS.md) · [Verification](docs/ICON_ROTATION_CHECKS.md)
+
+Earlier versions follow.
+
+# CalmCast 1.1.0 · Build 17
+
+[Guided conversation verification](docs/PAIR_CHECKS.md) · [Practice controls](docs/SHADOWING.md)
+
+The sections below describe earlier builds.
+
+# CalmCast 1.1.0 · Build 16
+
+[Guided Q&A verification](docs/REPEAT_CHECKS.md) · [Practice controls](docs/SHADOWING.md)
+
+The following sections describe previous builds.
+
+# CalmCast 1.1.0 · Build 15
+
+[Question and answer verification](docs/QA_CHECKS.md) · [Import audit](docs/COLLOCATION_IMPORT.md) · [Practice controls](docs/SHADOWING.md)
+
+The following sections document earlier builds.
+
+# CalmCast 1.1.0 · Build 14
+
+[Short sentence import audit](docs/COLLOCATION_IMPORT.md) · [Using the library](docs/COLLOCATION.md)
+
+The offline library now contains 100 entries for each of ten verbs. All 990 prior IDs are preserved. The only additions are make-091 through make-100. Install over build 13 to keep saved data. The sections below document previous builds.
+
+# CalmCast 1.1.0 · Build 13
+
+See [launcher icons and notifications](docs/ICONS_AND_ALERTS.md) for the changes in this build.
+
+# CalmCast 1.1.0 · Build 12
+
+Open the [visual audit and regression results](docs/VISUAL_AUDIT.md) for build 12. The following implementation notes describe the build 11 baseline.
+
 # CalmCast implementation and verification
 
 **Build 1.1.0 (11) · app.calmcast · Android 10+ · ARM64 and x86-64**

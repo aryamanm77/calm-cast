@@ -2,6 +2,7 @@ CalmCast • Third-party notices
 
 Kotlin, Kotlin Coroutines and Serialization © JetBrains and contributors.
 AndroidX, Compose, Room, Media3, DataStore, Navigation, WorkManager and the Material icons © The Android Open Source Project and Google.
+Material Symbols Rounded © Google, converted to native vector paths at optical size 24 and weight 420 (Apache 2.0).
 Hilt and Dagger © Google and contributors. Retrofit and OkHttp © Square. Coil © Coil contributors. Vosk and the bundled vosk-model-small-en-us-0.15 © Alpha Cephei and contributors. JNA © JNA contributors (Apache 2.0 option).
 These projects are used under the Apache License, Version 2.0. Source repositories and additional notices are referenced in the project documentation.
 No rights in third-party media, publisher text or artwork are transferred.
