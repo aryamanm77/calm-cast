@@ -1,5 +1,7 @@
 package app.calmcast.ui
 
+import app.calmcast.codes.*
+
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.*
@@ -65,7 +67,10 @@ fun Discover(id: String = "") {
         modifier = Modifier.fillMaxSize(),
     ) {
         item {
-            Heading(if (id == "") "Explore" else "Podcast", id != "")
+            Heading(if (id == "") "Explore" else "Podcast", id != "") {
+                if (id.isEmpty()) Action(Symbols.ScanCode, "Scan CalmCast Code") { nav.go("scan") }
+                else if (show != null) ShareAction { vm.podcastCard(id) }
+            }
             if (show != null) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,

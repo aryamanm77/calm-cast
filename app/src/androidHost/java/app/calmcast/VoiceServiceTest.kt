@@ -62,6 +62,17 @@ class VoiceServiceTest {
             assertTrue(tts.isStopped)
             assertFalse(sound.wordsSelected.value)
             assertEquals(Phase.Paused, sound.narration.value.phase)
+            service.reader.toggle()
+            assertTrue(sound.wordsSelected.value)
+            sound.dismissNowPlaying()
+            shadowOf(Looper.getMainLooper()).idle()
+            assertTrue(tts.isStopped)
+            assertFalse(sound.wordsSelected.value)
+            assertNull(sound.now.value.episode)
+            assertEquals(Phase.Paused, sound.narration.value.phase)
+            assertEquals(rows.first(), sound.narration.value.item)
+            service.reader.toggle()
+            assertTrue(sound.wordsSelected.value)
         } finally {
             controller.destroy()
         }

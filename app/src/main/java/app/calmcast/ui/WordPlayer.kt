@@ -1,5 +1,7 @@
 package app.calmcast.ui
 
+import app.calmcast.codes.*
+
 import android.content.Intent
 import android.os.SystemClock
 import android.speech.tts.TextToSpeech
@@ -35,7 +37,7 @@ internal fun WordMini() {
     val n by vm.sound.narration.collectAsStateWithLifecycle()
     val item = n.item ?: return
     Row(
-        Modifier.background(colors.surfaceContainerHigh)
+        Modifier.swipeNowPlaying(item.id).background(colors.surfaceContainerHigh)
             .fillMaxWidth()
             .clickable { nav.go("wordPlayer") }
             .padding(horizontal = 16.dp, vertical = 8.dp),
@@ -84,6 +86,10 @@ internal fun WordDetail(word: Collocation, dismiss: () -> Unit, start: () -> Uni
             Modifier.padding(vertical = 12.dp).heightIn(min = 48.dp),
         ) {
             Text("Play from here")
+        }
+        ItemAction("Share Code", Symbols.GraphicEq) {
+            dismiss()
+            vm.shareCode { wordCard(word) }
         }
         ItemAction(if (paired) "Repeat both lines" else "Repeat this phrase & example", Symbols.RepeatOne) {
             vm.set("Words Repeat", "One")
@@ -307,7 +313,7 @@ fun WordPlayer() {
         }
         Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
             Row(
-                Modifier.fillMaxWidth().heightIn(min = 64.dp),
+                Modifier.fillMaxWidth().heightIn(min = 64.dp).swipeNowPlaying(word.id, header = true),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Action(Symbols.KeyboardArrowDown, "Minimise player") { nav.popBackStack() }

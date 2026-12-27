@@ -55,6 +55,7 @@ fun Home() {
                     color = colors.primary,
                     modifier = Modifier.weight(1f).padding(start = 8.dp),
                 )
+                Action(Symbols.ScanCode, "Scan CalmCast Code") { nav.go("scan") }
                 Action(Symbols.Air, "Breathing exercise") { nav.go("breathing") }
                 Action(Symbols.Refresh, "Refresh podcasts", !busy) { vm.refresh() }
             }

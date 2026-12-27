@@ -2,6 +2,8 @@
 
 package app.calmcast.ui
 
+import app.calmcast.codes.*
+
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
@@ -42,7 +44,7 @@ fun PlayerScreen() {
             .mediaWash(base, tint)
             .padding(horizontal = pageInset)
     ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.fillMaxWidth().swipeNowPlaying(e?.id, header = true), verticalAlignment = Alignment.CenterVertically) {
             Action(Symbols.KeyboardArrowDown, "Minimize player") { nav.popBackStack() }
             Text(
                 if (mode == "Standard") "Now playing" else mode,
@@ -236,6 +238,10 @@ private fun PlayerMenu(
                     detail = "Previous, next and repeat",
                 ) {
                     open("Queue & chapters")
+                }
+                ItemAction("Share Code", Symbols.GraphicEq, "At " + state.position.time()) {
+                    close()
+                    vm.shareCode { vm.podcastCard(e.showId,e,state.position) }
                 }
                 ItemAction("Bookmark position", Symbols.BookmarkAdd, state.position.time()) {
                     vm.launch {

@@ -4,7 +4,15 @@
 
 CalmCast is a native Android podcast player for English listening. It streams directly from publishers, indexes public feeds, follows available timed text and offers optional on-device recognition. There is no login or API key. Audio, transcripts and artwork remain subject to their publishers’ terms.
 
-## CalmCast 1.1.0 · Build 23
+## CalmCast 1.4.0 · Build 27
+
+Swipe the podcast or shadowing mini-player left or right to dismiss Now Playing. On a full player, swipe down from the title bar. Tapping the down arrow still minimizes the player. Removing the main task from Recents or dismissing its media notification also stops playback. Android controls whether the media notification can be dismissed. Press Home for background listening. Dismissing leaves listening history and the practice checkpoint intact.
+
+Read the [build 25 verification notes](docs/BUILD_25.md) for tested paths and device checks.
+
+Use **Scan CalmCast Code** in Home or Explore to read a waveform with the camera or import a screenshot. Use **Share Code** in the episode, player or phrase menu to create an image or copy an app link. See [CalmCast Codes](docs/CALMCAST_CODES.md) for sharing limits, offline behavior, privacy and wire format.
+
+CalmCast checks for new episodes on return and every 15 minutes while visible. It also schedules hourly checks while connected in the background. Android can delay them. Tap **Refresh podcasts** in Home or Settings to request a fresh copy of each feed immediately. See [Podcast sources](docs/PODCAST_SOURCES.md).
 
 See the [visual comparison, test results and device limits](docs/VISUAL_AUDIT.md).
 
@@ -20,7 +28,7 @@ In **Settings → Appearance → App icon**, Automatic cycles through 20 designs
 
 The notification settings let you manage download and subtitle progress, task results and new episodes from followed shows. Open an episode from its alert without starting playback. The media card includes the current position in the practice queue. See [build 13 notes](docs/ICONS_AND_ALERTS.md).
 
-This build restores the 1.1.0 source, player and bundled model. The Android version code is 16 to permit installation over builds through 1.3.1. Room retains schema 4 for existing libraries and migrates older databases. The inset fix covers the app, all sheets and all dialogs. See the [inset audit](docs/INSET_AUDIT.md).
+This release keeps the player and bundled model from the restored 1.1.0 line. Version code 27 supports updates from build 26 and earlier builds signed with the same key. Room retains schema 4 for existing libraries and migrates older databases. The inset fix covers the app, all sheets and all dialogs. See the [inset audit](docs/INSET_AUDIT.md).
 
 The 1.1.0 interface predates the CC badges, CC-first sorting and subtitle file import features. The app does not expose those later controls.
 

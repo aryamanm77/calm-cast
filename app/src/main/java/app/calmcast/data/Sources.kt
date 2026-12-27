@@ -7,6 +7,7 @@ import java.util.concurrent.TimeUnit
 import javax.inject.*
 import kotlinx.coroutines.*
 import kotlinx.coroutines.sync.*
+import kotlinx.coroutines.flow.first
 import kotlinx.serialization.json.*
 import okhttp3.*
 import retrofit2.Retrofit
@@ -136,6 +137,8 @@ class AppleSource(private val api: DirectoryApi) : PodcastSource {
                             secure(it.s("artworkUrl600")),
                             url,
                             it.s("primaryGenreName"),
+                            provider = it.s("collectionId").toLongOrNull()?.takeIf { id -> id > 0 }
+                                ?.let { id -> "Apple:$id" } ?: "RSS",
                         )
                 }
                 .distinctBy { it.url }
@@ -230,6 +233,11 @@ suspend fun pages(first: String, fetch: suspend (String) -> String?) {
     }
 }
 
+internal const val FEED_INTERVAL_MS = 15L * 60_000L
+
+internal fun feedDue(checked: Long?, now: Long): Boolean =
+    checked == null || checked <= 0 || checked > now || now - checked >= FEED_INTERVAL_MS
+
 @Singleton
 class Catalog @Inject constructor(val db: LibraryDb, val client: OkHttpClient) {
     val dao = db.store()
@@ -250,8 +258,11 @@ class Catalog @Inject constructor(val db: LibraryDb, val client: OkHttpClient) {
         }
 
     suspend fun refresh(force: Boolean = false): Boolean = supervisorScope {
+        val followed = dao.subscriptions().first().mapTo(hashSetOf()) { it.showId }
+        val sources = dao.sources()
+        val priority = sources.filter { it.showId in followed }.mapTo(hashSetOf()) { it.address }
         val saved =
-            dao.sources().mapNotNull { src ->
+            sources.mapNotNull { src ->
                 dao.podcast(src.showId)?.let {
                     Listing(
                         it.title,
@@ -267,17 +278,14 @@ class Catalog @Inject constructor(val db: LibraryDb, val client: OkHttpClient) {
         val permits = Semaphore(2)
         (starters + saved)
             .distinctBy { it.url }
+            .sortedByDescending { it.url in priority }
             .map { listing ->
                 async(Dispatchers.IO) {
                     permits.withPermit {
-                        if (
-                            !force &&
-                                System.currentTimeMillis() -
-                                    (dao.state(listing.url)?.checked ?: 0L) < 6 * 3600000
-                        )
-                            return@withPermit true
                         try {
-                            index(listing)
+                            if (!force && !feedDue(dao.state(listing.url)?.checked, System.currentTimeMillis()))
+                                return@withPermit true
+                            index(listing, force)
                             true
                         } catch (e: CancellationException) {
                             throw e
@@ -313,7 +321,7 @@ class Catalog @Inject constructor(val db: LibraryDb, val client: OkHttpClient) {
             if (batch.chapters.isNotEmpty()) dao.chapters(batch.chapters)
         }
 
-    suspend fun index(l: Listing): String =
+    suspend fun index(l: Listing, force: Boolean = false): String =
         withContext(Dispatchers.IO) {
             require(secure(l.url).isNotEmpty())
             var podcast =
@@ -326,13 +334,16 @@ class Catalog @Inject constructor(val db: LibraryDb, val client: OkHttpClient) {
                     Request.Builder()
                         .url(url)
                         .apply {
-                            prior?.etag?.let { header("If-None-Match", it) }
-                            prior?.modified?.let { header("If-Modified-Since", it) }
+                            header("Cache-Control", "no-cache")
+                            if (!force) {
+                                prior?.etag?.let { header("If-None-Match", it) }
+                                prior?.modified?.let { header("If-Modified-Since", it) }
+                            }
                         }
                         .build()
                 client.newCall(req).execute().use { res ->
                     val now = System.currentTimeMillis()
-                    if (res.code == 304 && prior != null) {
+                    if (!force && res.code == 304 && prior != null) {
                         dao.sync(prior.copy(checked = now))
                         if (l.provider == "Archive")
                             podcast =

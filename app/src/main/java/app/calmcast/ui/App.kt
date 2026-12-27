@@ -51,6 +51,11 @@ fun CalmApp(vm: ListeningModel) {
             }
         onDispose { view.keepScreenOn = false }
     }
+    LaunchedEffect(vm, nav) {
+        vm.sound.dismissals.collect {
+            if (nav.currentDestination?.route in listOf("player", "wordPlayer")) nav.popBackStack()
+        }
+    }
     LaunchedEffect(vm) { vm.messages.collect { snack.showSnackbar(it) } }
     CompositionLocalProvider(
         VM provides vm,
@@ -61,7 +66,14 @@ fun CalmApp(vm: ListeningModel) {
     ) {
         MaterialTheme(colorScheme = scheme(prefs), typography = Finish.typography, shapes = Finish.shapes) {
             val start = remember { if (prefs["Welcome"] == "Done") "Home" else "welcome" }
-            val full = route in listOf("welcome", "player", "breathing", "transcript", "wordPlayer")
+            val full = route in listOf("welcome", "player", "breathing", "transcript", "wordPlayer", "scan")
+            LaunchedEffect(vm, prefs["Welcome"]) {
+                if (prefs["Welcome"] == "Done") for (value in vm.codeRoutes) {
+                    episode = null
+                    vm.sharedCards.value = null
+                    nav.openCode(value)
+                }
+            }
             LaunchedEffect(vm, prefs["Welcome"]) {
                 if (prefs["Welcome"] == "Done") {
                     for (destination in vm.widgetRoutes) {
@@ -168,6 +180,8 @@ fun CalmApp(vm: ListeningModel) {
                         exitTransition = { fadeOut(tween(ms)) },
                     ) {
                         composable("welcome") { Welcome() }
+                        composable("scan") { CodeScanner() }
+                        composable("shared/{token}") { SharedContent(it.arguments!!.getString("token")!!) }
                         composable("Home") { Home() }
                         composable("Explore") { Discover() }
                         composable("Library") { Library() }
@@ -195,6 +209,8 @@ fun CalmApp(vm: ListeningModel) {
                     EpisodeMenu(e) { episode = null }
                 }
             }
+            val card by vm.sharedCards.collectAsStateWithLifecycle()
+            card?.let { CodeSheet(it) { vm.sharedCards.value = null } }
             val check by vm.sound.checkIn.collectAsStateWithLifecycle()
             check?.let { MoodDialog(it) }
         }
@@ -211,7 +227,7 @@ fun MiniPlayer() {
     val base = colors.surfaceContainerHigh
     val panel = tone(lerp(base, palette?.color ?: base, .13f), Finish.artwork)
     Column(
-        Modifier.fillMaxWidth().background(panel).clickable {
+        Modifier.fillMaxWidth().swipeNowPlaying(e.id).background(panel).clickable {
             nav.go("player")
         }
     ) {

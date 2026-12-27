@@ -322,7 +322,7 @@ fun Options(section: String) {
 @Composable
 fun Privacy() {
     Text(
-        "No account, advertising or analytics. Your library, listening history, preferences and check-ins stay in app storage unless you export them. Public directories receive the searches you send. Podcast and artwork hosts receive requests and your network address. Local transcription uses episode audio only. Delete your data in Privacy.",
+        "No account, advertising or analytics. Your library, listening history, preferences and check-ins stay in app storage unless you export them. Public directories receive the searches you send. Podcast and artwork hosts receive requests and your network address. CalmCast Codes reads camera frames and selected images on this device. Shared codes identify your chosen content. Local transcription uses episode audio only. Delete your data in Privacy.",
         color = colors.onSurfaceVariant,
     )
 }

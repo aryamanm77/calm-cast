@@ -20,6 +20,42 @@ import org.robolectric.annotation.Config
 @RunWith(RobolectricTestRunner::class)
 @Config(sdk = [30, 36])
 class LauncherIconTest {
+    @Test fun launchUsesStableTaskAndGuardsLateWorker() = runBlocking {
+        val app = ApplicationProvider.getApplicationContext<CalmCast>()
+        val display = shadowOf(requireNotNull(app.getSystemService(PowerManager::class.java)))
+        val epoch = longPreferencesKey("Launcher rotation epoch ms")
+        val start = System.currentTimeMillis()
+        val due = start + TimeUnit.HOURS.toMillis(3)
+        app.settings.edit { it[epoch] = start }
+        val icons = app.launcherIcons
+        display.setIsInteractive(false)
+        fun advance() = org.robolectric.shadows.ShadowSystemClock.advanceBy(java.time.Duration.ofSeconds(35))
+        fun tap() {
+            val entry = org.robolectric.Robolectric.buildActivity(LauncherEntry::class.java).create()
+            assertTrue(entry.get().isFinishing)
+            val launch = shadowOf(app).nextStartedActivity
+            assertEquals(MainActivity::class.java.name, launch.component!!.className)
+            assertEquals(Intent.ACTION_MAIN, launch.action)
+            assertTrue(launch.hasCategory(Intent.CATEGORY_LAUNCHER))
+            assertTrue(launch.flags and Intent.FLAG_ACTIVITY_NEW_TASK != 0)
+            assertTrue(launch.flags and Intent.FLAG_ACTIVITY_CLEAR_TASK == 0)
+            entry.destroy()
+        }
+        tap()
+        assertFalse(icons.refresh(due))
+        icons.windowStarted()
+        advance()
+        assertFalse(icons.refresh(due))
+        icons.windowStopped()
+        assertFalse(icons.refresh(due))
+        advance()
+        assertTrue(icons.refresh(due))
+        assertEquals(LauncherIcon.Daybreak, icons.state.value.active)
+        tap()
+        assertFalse(icons.refresh(due + TimeUnit.HOURS.toMillis(3)))
+        display.setIsInteractive(true)
+    }
+
     @Test fun openingAtBoundaryDoesNotRetireTappedIcon() = runBlocking {
         val app = ApplicationProvider.getApplicationContext<CalmCast>()
         val display = shadowOf(requireNotNull(app.getSystemService(PowerManager::class.java)))
@@ -123,7 +159,7 @@ class LauncherIconTest {
             }
             assertEquals(listOf(expected), enabled)
             val info = pm.getActivityInfo(expected.alias(app), PackageManager.MATCH_DISABLED_COMPONENTS)
-            assertEquals(MainActivity::class.java.name, info.targetActivity)
+            assertEquals(LauncherEntry::class.java.name, info.targetActivity)
             assertTrue(info.exported)
             assertTrue(pm.getActivityInfo(Intent(app, MainActivity::class.java).component!!, 0).enabled)
         }

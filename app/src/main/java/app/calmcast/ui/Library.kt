@@ -1,5 +1,7 @@
 package app.calmcast.ui
 
+import app.calmcast.codes.*
+
 import android.net.Uri
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -112,6 +114,7 @@ fun Shelf(name: String) {
     ) {
         item {
             Heading(folder.ifBlank { name }, true) {
+                if (folder.isNotEmpty() || name == "Queue") ShareAction { vm.playlistCard(folder) }
                 if (folder != "")
                     Action(Symbols.DeleteOutline, "Delete collection") { deleting = true }
             }
@@ -245,6 +248,10 @@ fun EpisodeMenu(e: Episode, close: () -> Unit) {
                 close()
                 nav.listen(vm, e)
             }
+        }
+        ItemAction("Share Code", Symbols.GraphicEq) {
+            close()
+            vm.shareCode { vm.podcastCard(e.showId,e) }
         }
         ItemAction(e.show, Symbols.Podcasts) {
             close()

@@ -1,5 +1,6 @@
 CalmCast • Third-party notices
 
+CameraX © The Android Open Source Project. ZXing Core (Reed–Solomon) © ZXing authors, Apache License 2.0.
 Kotlin, Kotlin Coroutines and Serialization © JetBrains and contributors.
 AndroidX, Compose, Room, Media3, DataStore, Navigation, WorkManager and the Material icons © The Android Open Source Project and Google.
 Material Symbols Rounded © Google, converted to native vector paths at optical size 24 and weight 420 (Apache 2.0).

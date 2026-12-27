@@ -45,6 +45,10 @@ class Preferences @Inject constructor(@ApplicationContext val context: Context) 
         store.edit { it[stringPreferencesKey(key)] = value }
     }
 
+    suspend fun clearCurrent() {
+        store.edit { it.remove(stringPreferencesKey("Current")) }
+    }
+
     suspend fun reset() {
         store.edit { p ->
             listOf(
@@ -93,13 +97,14 @@ class CalmCast : Application(), ImageLoaderFactory, Configuration.Provider {
         super.onCreate()
         val work = WorkManager.getInstance(this)
         Alerts.register(this)
+        launcherIcons.observeScreenOff(work)
         DailyIconWorker.schedule(work)
         work.enqueueUniquePeriodicWork(
             "feeds",
-            ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<Refresh>(12, TimeUnit.HOURS)
-                .setInitialDelay(12, TimeUnit.HOURS)
-                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 30, TimeUnit.MINUTES)
+            ExistingPeriodicWorkPolicy.UPDATE,
+            PeriodicWorkRequestBuilder<Refresh>(1, TimeUnit.HOURS)
+                .setInitialDelay(5, TimeUnit.MINUTES)
+                .setBackoffCriteria(BackoffPolicy.EXPONENTIAL, 5, TimeUnit.MINUTES)
                 .setConstraints(
                     Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build()
                 )
@@ -109,8 +114,14 @@ class CalmCast : Application(), ImageLoaderFactory, Configuration.Provider {
 }
 
 class Refresh(c: Context, p: WorkerParameters) : CoroutineWorker(c, p) {
-    override suspend fun doWork() =
-        if ((applicationContext as CalmCast).refreshWithAlerts() || runAttemptCount >= 3)
-            Result.success()
-        else Result.retry()
+    override suspend fun doWork(): Result {
+        val ok = try {
+            (applicationContext as CalmCast).refreshWithAlerts()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            false
+        }
+        return if (ok || runAttemptCount >= 3) Result.success() else Result.retry()
+    }
 }

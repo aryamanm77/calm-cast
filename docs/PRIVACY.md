@@ -13,3 +13,7 @@ The English model comes with the app. By default, when an episode plays without 
 You can clear searches, individual progress records, mood entries, downloads and the working copy of the speech model. The bundled model remains part of the installed app. Turning off a history preference stops new entries. Existing entries remain until you remove them. Privacy → Delete all local data resets the app. Android may reclaim cache files automatically. Your own JSON exports, which can contain sensitive notes, stay wherever you saved them. Remove those separately.
 
 Before publication, the owner must add an effective date, legal publisher identity, support and privacy contact, jurisdiction-specific disclosures and any required retention or rights information. Reassess all third-party services and SDKs before submitting the Play Data safety form.
+
+## CalmCast Codes
+
+Camera access is optional. Frames and selected images are decoded on this device. CalmCast does not upload them. Saving an image adds it to Pictures / CalmCast. Sharing grants the chosen app read access to a generated PNG. Codes and links identify the content you selected and, if you chose to share a moment, its playback time. Anyone who has a copy may read them. The preview may load existing podcast artwork. A confirmed podcast lookup can contact the existing directory or publisher. There is no code recognition server.

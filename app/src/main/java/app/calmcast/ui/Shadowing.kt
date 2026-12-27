@@ -1,5 +1,7 @@
 package app.calmcast.ui
 
+import app.calmcast.codes.*
+
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
@@ -254,6 +256,10 @@ internal fun RoundControls(n: Narration, dismiss: () -> Unit) {
         ItemAction("Repeat phrase", Symbols.Replay) { act { repeatLine(false) } }
         ItemAction("Repeat sentence", Symbols.Replay) { act { repeatLine(true) } }
         ItemAction("Repeat round", Symbols.RepeatOne) { act { repeatRound() } }
+    }
+    ItemAction("Share Code", Symbols.GraphicEq, detail = "Share this practice list") {
+        dismiss()
+        vm.shareCode { practiceCard(n.list) }
     }
     ItemAction("Skip round", Symbols.SkipNext) { act { skipRound() } }
     ItemAction("Stop practice", Symbols.Close) {

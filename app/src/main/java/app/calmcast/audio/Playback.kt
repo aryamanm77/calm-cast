@@ -69,6 +69,17 @@ class Sound @Inject constructor() {
     val checkIn = MutableStateFlow<String?>(null)
     var service: ListeningService? = null
 
+    internal val dismissals = MutableSharedFlow<Unit>(extraBufferCapacity = 1)
+
+    fun dismissNowPlaying() {
+        service?.dismissPlayback()
+        // A controller can disconnect while a drag is in progress.
+        now.value = Now()
+        wordsSelected.value = false
+        timer.value = GentleTimer()
+        dismissals.tryEmit(Unit)
+    }
+
     fun session(minutes: Int) {
         timer.update { it.copy(duration = minutes * 60000L, elapsed = 0) }
     }
@@ -212,6 +223,43 @@ class ListeningService : MediaSessionService() {
     private var failure: String? = null
 
     private var loadedPreferences = false
+    private var allowRestore = true
+
+    internal fun dismissPlayback() {
+        allowRestore = false
+        queueJob?.cancel()
+        textJob?.cancel()
+        reader.pause()
+        reader.sleep(0)
+        save()
+        player.pause()
+        player.stop()
+        player.clearMediaItems()
+        known.clear()
+        current = null
+        failure = null
+        if (sound.wordsSelected.value) {
+            player.setAudioAttributes(player.audioAttributes, true)
+            session.setPlayer(player)
+        }
+        // Keep the history and shadowing checkpoint, but never restore a dismissed bar.
+        val app = applicationContext
+        val options = settings
+        persist.launch {
+            prefs.clearCurrent()
+            if (sound.now.value.episode == null) PlayerWidgets.update(app, Now(), options)
+        }
+        pauseAllPlayersAndStopSelf()
+    }
+
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        // The icon alias uses a separate, transient task. Only dismiss the actual app task.
+        if (rootIntent?.component?.className == MainActivity::class.java.name) {
+            sound.dismissNowPlaying()
+        } else {
+            super.onTaskRemoved(rootIntent)
+        }
+    }
 
     private fun resolveText(e: Episode?) {
         textJob?.cancel()
@@ -246,6 +294,18 @@ class ListeningService : MediaSessionService() {
                 .build()
         session =
             MediaSession.Builder(this, player)
+                .setCallback(object : MediaSession.Callback {
+                    override fun onMediaButtonEvent(
+                        session: MediaSession,
+                        controllerInfo: MediaSession.ControllerInfo,
+                        intent: Intent,
+                    ): Boolean {
+                        if (!intent.getBooleanExtra(MediaNotification.NOTIFICATION_DISMISSED_EVENT_KEY, false))
+                            return false
+                        sound.dismissNowPlaying()
+                        return true
+                    }
+                })
                 .setSessionActivity(
                     PendingIntent.getActivity(
                         this,
@@ -273,7 +333,7 @@ class ListeningService : MediaSessionService() {
                     failure = null
                     retry = 0
                     current?.let { e ->
-                        scope.launch { prefs.set("Current", e.id) }
+                        persist.launch { prefs.set("Current", e.id) }
                         if (reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO)
                             scope.launch { dao.dequeue(PlaybackQueue(e.id)) }
                     }
@@ -405,7 +465,7 @@ class ListeningService : MediaSessionService() {
                 if (first)
                     p["Current"]
                         ?.let { dao.episode(it) }
-                        ?.let { if (player.mediaItemCount == 0) open(it, null, false) }
+                        ?.let { if (allowRestore && player.mediaItemCount == 0) open(it, null, false) }
             }
         }
         scope.launch { dao.queue().collectLatest { rebuild() } }

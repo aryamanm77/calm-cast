@@ -249,6 +249,9 @@ abstract class Store {
 
     @Query("SELECT MAX(checked) FROM SynchronizationState") abstract fun lastSync(): Flow<Long?>
 
+    @Query("SELECT * FROM Episode WHERE substr(id,1,16)=:key LIMIT 2")
+    abstract suspend fun codeEpisodes(key: String): List<Episode>
+
     @Query("SELECT * FROM Episode WHERE id=:id") abstract suspend fun episode(id: String): Episode?
 
     @Query("SELECT * FROM Podcast WHERE id=:id") abstract suspend fun podcast(id: String): Podcast?

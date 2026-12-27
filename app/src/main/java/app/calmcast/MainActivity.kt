@@ -4,6 +4,9 @@ import android.Manifest
 import android.app.ActivityManager
 import android.content.*
 import android.content.pm.PackageManager
+import android.net.ConnectivityManager
+import android.net.Network
+import android.net.NetworkCapabilities
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
@@ -37,6 +40,7 @@ class MainActivity : ComponentActivity() {
         }
 
     override fun onStart() {
+        (application as CalmCast).launcherIcons.windowStarted()
         super.onStart()
         lifecycleScope.launch {
             try {
@@ -47,6 +51,11 @@ class MainActivity : ComponentActivity() {
                 android.util.Log.w("CalmCast", "Launcher icon update deferred", failure)
             }
         }
+    }
+
+    override fun onStop() {
+        (application as CalmCast).launcherIcons.windowStopped()
+        super.onStop()
     }
 
     override fun onPostResume() {
@@ -63,6 +72,7 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        (application as CalmCast).launcherIcons.launching()
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
@@ -72,6 +82,40 @@ class MainActivity : ComponentActivity() {
         if (savedInstanceState == null)
             vm.acceptIntent(intent)
         setContent { CalmApp(vm) }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { watchFeeds() }
+        }
+    }
+
+    // Stop observing connectivity when this window is hidden. WorkManager handles background checks.
+    private suspend fun watchFeeds() {
+        val network = getSystemService(ConnectivityManager::class.java)
+        val online = kotlinx.coroutines.channels.Channel<Unit>(kotlinx.coroutines.channels.Channel.CONFLATED)
+        val listener = object : ConnectivityManager.NetworkCallback() {
+            private var ready = network.activeNetwork?.takeIf {
+                network.getNetworkCapabilities(it)?.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED) == true
+            }
+            override fun onCapabilitiesChanged(net: Network, capabilities: NetworkCapabilities) {
+                if (capabilities.hasCapability(NetworkCapabilities.NET_CAPABILITY_VALIDATED)) {
+                    if (ready != net) online.trySend(Unit)
+                    ready = net
+                } else if (ready == net) ready = null
+            }
+            override fun onLost(net: Network) {
+                if (ready == net) ready = null
+            }
+        }
+        val registered = runCatching { network.registerDefaultNetworkCallback(listener) }.isSuccess
+        try {
+            do {
+                vm.busy.first { !it }
+                vm.refresh(force = false)
+                withTimeoutOrNull(FEED_INTERVAL_MS) { online.receive() }
+            } while (currentCoroutineContext().isActive)
+        } finally {
+            if (registered) runCatching { network.unregisterNetworkCallback(listener) }
+            online.close()
+        }
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -101,7 +145,14 @@ constructor(
         kotlinx.coroutines.channels.Channel.CONFLATED
     )
 
+    internal val sharedCards = MutableStateFlow<app.calmcast.codes.Card?>(null)
+    internal val codeRoutes = kotlinx.coroutines.channels.Channel<String>(kotlinx.coroutines.channels.Channel.CONFLATED)
+
     fun acceptIntent(intent: Intent) {
+        if (intent.action == Intent.ACTION_VIEW) {
+            codeRoutes.trySend(intent.dataString?.takeIf { it.length <= 80 }.orEmpty())
+            return
+        }
         intent.widgetDestination()?.let { widgetRoutes.trySend(it) }
         Alerts.episodeId(intent)?.let { alertEpisodes.trySend(it) }
     }
@@ -151,7 +202,6 @@ constructor(
             ListeningService.cacheLimit = prefs.values.first()["Cache"]?.toLongOrNull() ?: 256L
             controller
         }
-        refresh(false)
     }
 
     fun launch(block: suspend CoroutineScope.() -> Unit) =

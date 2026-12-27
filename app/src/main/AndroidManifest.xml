@@ -1,4 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <uses-feature android:name="android.hardware.camera" android:required="false"/>
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false"/>
+    <uses-permission android:name="android.permission.CAMERA"/>
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
@@ -19,141 +22,156 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED"/>
             </intent-filter>
         </receiver>
-        <activity android:name=".MainActivity" android:theme="@style/LaunchTheme" android:exported="true" android:windowSoftInputMode="adjustResize"/>
-        <activity-alias android:name=".launcher.Original" android:targetActivity=".MainActivity"
+        <activity android:name=".MainActivity" android:theme="@style/LaunchTheme" android:exported="true" android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <category android:name="android.intent.category.BROWSABLE"/>
+                <data android:scheme="calmcast" android:host="code" android:pathPrefix="/v1/"/>
+            </intent-filter>
+        </activity>
+        <provider android:name="androidx.core.content.FileProvider" android:authorities="${applicationId}.codes"
+            android:exported="false" android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/shared_codes"/>
+        </provider>
+        <!-- Keep the actual app task independent of the replaceable launcher component. -->
+        <activity android:name=".LauncherEntry" android:theme="@android:style/Theme.NoDisplay"
+            android:exported="false" android:excludeFromRecents="true" android:noHistory="true"
+            android:taskAffinity="app.calmcast.launcher.entry"/>
+        <activity-alias android:name=".launcher.Original" android:targetActivity=".LauncherEntry"
             android:enabled="true" android:exported="true" android:icon="@mipmap/ic_launcher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Daybreak" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Daybreak" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_daybreak">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Studio" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Studio" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_studio">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Tide" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Tide" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_tide">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Vinyl" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Vinyl" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_vinyl">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Sprout" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Sprout" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_sprout">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Ember" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Ember" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_ember">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Bloom" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Bloom" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_bloom">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Moonrise" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Moonrise" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_moonrise">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Orbit" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Orbit" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_orbit">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Mocha" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Mocha" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_mocha">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Mixtape" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Mixtape" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_mixtape">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Pulse" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Pulse" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_pulse">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Frost" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Frost" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_frost">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Summit" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Summit" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_summit">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Idea" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Idea" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_idea">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Drift" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Drift" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_drift">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Pages" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Pages" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_pages">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Honey" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Honey" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_honey">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
         </activity-alias>
-        <activity-alias android:name=".launcher.Oasis" android:targetActivity=".MainActivity"
+        <activity-alias android:name=".launcher.Oasis" android:targetActivity=".LauncherEntry"
             android:enabled="false" android:exported="true" android:icon="@mipmap/ic_oasis">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>

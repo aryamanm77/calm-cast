@@ -1,5 +1,7 @@
 package app.calmcast.ui
 
+import app.calmcast.codes.*
+
 import android.net.Uri
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
@@ -79,6 +81,15 @@ fun CollocationScreen(filter: String = "") {
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().padding(horizontal = pageInset)) {
             Heading(heading, filter.isNotEmpty()) {
+                if (rows.isNotEmpty() && (verb || collection || filter.startsWith("category:") || filter == ALL)) {
+                    ShareAction {
+                        practiceCard(rows, when {
+                            verb -> Kind.Verb
+                            filter.startsWith("category:") -> Kind.Category
+                            else -> Kind.Practice
+                        })
+                    }
+                }
                 if (practiceHome) {
                     Action(Symbols.Search, "Search collocations") { nav.browse("Search") }
                     Action(Symbols.Tune, "Listening preferences") { panel = "Listening" }
